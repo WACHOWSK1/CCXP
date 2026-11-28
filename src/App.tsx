@@ -1,0 +1,254 @@
+import { useCallback, useEffect, useState } from 'react';
+import { AppHeader } from './components/shared/AppHeader';
+import { BottomNav } from './components/shared/BottomNav';
+import { DetailSheet, type DetailSelection } from './components/shared/DetailSheet';
+import { GlobalSearchModal } from './components/shared/GlobalSearchModal';
+import { InstallPwaModal } from './components/shared/InstallPwaModal';
+import { type TableFocusTarget } from './components/valley/ValleyMap';
+import { type ActivationFilterValue, ExploreView } from './components/views/ExploreView';
+import { ItineraryView } from './components/views/ItineraryView';
+import { ScheduleView } from './components/views/ScheduleView';
+import { TodayView } from './components/views/TodayView';
+import { ValleyView } from './components/views/ValleyView';
+import { usePwaInstall } from './hooks/usePwaInstall';
+import { useLiveClock, usePlanner } from './store/usePlanner';
+import type { EventDayId, ExploreSubTab, MainTab } from './types/ccxp';
+
+export default function App() {
+  const {
+    state: planner,
+    toggleSavedSession,
+    toggleDoneSession,
+    toggleSavedArtist,
+    toggleVisitedArtist,
+    toggleSavedActivation,
+    toggleDoneActivation,
+    toggleSavedOrg,
+    toggleGincanaStamp,
+    toggleChecklist,
+    setNotes,
+    setMeetingPoint,
+    toggleTheme,
+    mergeBatch,
+    importState,
+    clearSavedPlan
+  } = usePlanner();
+
+  const { clock, setIsSimulated, setSimDay, setSimMinutes } = useLiveClock();
+  const pwa = usePwaInstall();
+
+  const [activeTab, setActiveTab] = useState<MainTab>('hoje');
+  const [selectedDay, setSelectedDay] = useState<EventDayId>(() => clock.nowDay ?? '2026-12-04');
+  const [exploreSubTab, setExploreSubTab] = useState<ExploreSubTab>('ativacoes');
+  const [exploreAccessFilter, setExploreAccessFilter] = useState<ActivationFilterValue>('all');
+  const [valleyFocus, setValleyFocus] = useState<TableFocusTarget | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [detail, setDetail] = useState<DetailSelection>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 2800);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
+  // Keep simulation day synced when user switches days in the header
+  const handleSelectDay = useCallback(
+    (day: EventDayId) => {
+      setSelectedDay(day);
+      if (clock.isSimulated) {
+        setSimDay(day);
+      }
+    },
+    [clock.isSimulated, setSimDay]
+  );
+
+  // Keyboard shortcut `/` to open global search quickly on desktop
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.key === '/' &&
+        !searchOpen &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searchOpen]);
+
+  const handleNavigate = useCallback(
+    (tab: MainTab, exploreSub?: ExploreSubTab, actFilter?: 'reserva' | 'senhas') => {
+      setActiveTab(tab);
+      if (exploreSub) setExploreSubTab(exploreSub);
+      if (actFilter) setExploreAccessFilter(actFilter);
+      else if (tab === 'explorar' && !exploreSub) setExploreAccessFilter('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
+
+  const handleFocusValleyTable = useCallback((mesa: string | null) => {
+    setValleyFocus(mesa ? { mesa, nonce: Date.now() } : null);
+  }, []);
+
+  const handleJumpToValleyTable = useCallback((mesa: string) => {
+    setValleyFocus({ mesa, nonce: Date.now() });
+    setActiveTab('valley');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const savedBadgeCount =
+    planner.savedSessions.length +
+    planner.savedArtists.length +
+    planner.savedActivations.length +
+    planner.savedOrgs.length;
+
+  return (
+    <div className="min-h-screen pb-20">
+      <AppHeader
+        selectedDay={selectedDay}
+        onSelectDay={handleSelectDay}
+        onOpenSearch={() => setSearchOpen(true)}
+        theme={planner.theme}
+        onToggleTheme={toggleTheme}
+        isInstalled={pwa.isInstalled}
+        isOnline={pwa.isOnline}
+        onTriggerInstall={pwa.triggerInstall}
+        onGoHome={() => handleNavigate('hoje')}
+      />
+
+      <main>
+        {activeTab === 'hoje' && (
+          <TodayView
+            selectedDay={selectedDay}
+            onSelectDay={handleSelectDay}
+            clock={clock}
+            onToggleSim={setIsSimulated}
+            onSetSimDay={setSimDay}
+            onSetSimMinutes={setSimMinutes}
+            planner={planner}
+            onToggleSavedSession={toggleSavedSession}
+            onOpenSearch={() => setSearchOpen(true)}
+            onSelectDetail={setDetail}
+            onNavigate={handleNavigate}
+            isInstalled={pwa.isInstalled}
+            onTriggerInstall={pwa.triggerInstall}
+          />
+        )}
+
+        {activeTab === 'agenda' && (
+          <ScheduleView
+            selectedDay={selectedDay}
+            clock={clock}
+            planner={planner}
+            onToggleSavedSession={toggleSavedSession}
+            onToggleDoneSession={toggleDoneSession}
+            onSelectDetail={setDetail}
+          />
+        )}
+
+        {activeTab === 'valley' && (
+          <ValleyView
+            planner={planner}
+            focusTarget={valleyFocus}
+            onFocusTable={handleFocusValleyTable}
+            onSelectDetail={setDetail}
+            onToggleSavedArtist={toggleSavedArtist}
+            onToggleVisitedArtist={toggleVisitedArtist}
+            onToggleGincanaStamp={toggleGincanaStamp}
+          />
+        )}
+
+        {activeTab === 'explorar' && (
+          <ExploreView
+            subTab={exploreSubTab}
+            onChangeSubTab={setExploreSubTab}
+            accessFilter={exploreAccessFilter}
+            onChangeAccessFilter={setExploreAccessFilter}
+            planner={planner}
+            onToggleSavedActivation={toggleSavedActivation}
+            onToggleDoneActivation={toggleDoneActivation}
+            onToggleSavedOrg={toggleSavedOrg}
+            onToggleChecklist={toggleChecklist}
+            onSelectDetail={setDetail}
+            onJumpToValleyTable={handleJumpToValleyTable}
+          />
+        )}
+
+        {activeTab === 'roteiro' && (
+          <ItineraryView
+            selectedDay={selectedDay}
+            onSelectDay={handleSelectDay}
+            planner={planner}
+            onToggleSavedSession={toggleSavedSession}
+            onToggleDoneSession={toggleDoneSession}
+            onToggleSavedArtist={toggleSavedArtist}
+            onToggleVisitedArtist={toggleVisitedArtist}
+            onToggleSavedActivation={toggleSavedActivation}
+            onToggleDoneActivation={toggleDoneActivation}
+            onToggleSavedOrg={toggleSavedOrg}
+            onSetNotes={setNotes}
+            onSetMeetingPoint={setMeetingPoint}
+            onMergeBatch={mergeBatch}
+            onImportState={importState}
+            onClearPlan={clearSavedPlan}
+            onSelectDetail={setDetail}
+            onJumpToValleyTable={handleJumpToValleyTable}
+            onToast={showToast}
+          />
+        )}
+      </main>
+
+      <BottomNav
+        activeTab={activeTab}
+        onChangeTab={(tab) => handleNavigate(tab)}
+        savedCount={savedBadgeCount}
+      />
+
+      <GlobalSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelect={setDetail}
+      />
+
+      <DetailSheet
+        selection={detail}
+        onClose={() => setDetail(null)}
+        onSelect={setDetail}
+        onJumpToValleyTable={handleJumpToValleyTable}
+        planner={planner}
+        onToggleSavedSession={toggleSavedSession}
+        onToggleDoneSession={toggleDoneSession}
+        onToggleSavedArtist={toggleSavedArtist}
+        onToggleVisitedArtist={toggleVisitedArtist}
+        onToggleSavedActivation={toggleSavedActivation}
+        onToggleDoneActivation={toggleDoneActivation}
+        onToggleSavedOrg={toggleSavedOrg}
+        onToggleGincanaStamp={toggleGincanaStamp}
+      />
+
+      <InstallPwaModal
+        isOpen={pwa.showIosModal}
+        onClose={() => pwa.setShowIosModal(false)}
+        isIos={pwa.isIos}
+      />
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-950/95 px-4 py-2.5 text-xs font-extrabold text-white shadow-2xl ring-1 ring-[#EC3986]/50 backdrop-blur"
+        >
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}

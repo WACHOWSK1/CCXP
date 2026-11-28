@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ccxp-bg: #07080F;
+  --color-ccxp-surface: #0E111E;
+  --color-ccxp-elevated: #15192B;
+  --color-ccxp-magenta: #EC3986;
+  --color-ccxp-cyan: #38BDF8;
+  --color-ccxp-gold: #FFBA00;
+  --color-ccxp-orange: #FF6B00;
+  --color-ccxp-valley: #152E96;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #07080F;
+    color: #F1F5F9;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  html.light body {
+    background-color: #F4F6FB;
+    color: #0F172A;
+  }
+}
+
+/* Light mode clean surface overrides for outdoor high-contrast readability */
+html.light .surface-card {
+  background-color: #FFFFFF;
+  border-color: #E2E8F0;
+  color: #0F172A;
+}
+
+html.light .surface-subtle {
+  background-color: #EEF2F9;
+  border-color: #CBD5E1;
+  color: #1E293B;
+}
+
+html.light .surface-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: #E2E8F0;
+  color: #0F172A;
+}
+
+html.light .text-muted {
+  color: #475569;
+}
+
+/* Ensure soft pastel dark-mode badge text stays crisp and high-contrast on light surfaces */
+html.light .surface-card .text-amber-200,
+html.light .surface-card .text-amber-300,
+html.light .surface-card .text-amber-400 {
+  color: #B45309;
+}
+
+html.light .surface-card .text-sky-300,
+html.light .surface-card .text-sky-400 {
+  color: #0369A1;
+}
+
+html.light .surface-card .text-emerald-300,
+html.light .surface-card .text-emerald-400 {
+  color: #047857;
+}
+
+html.light .surface-card .text-rose-300,
+html.light .surface-card .text-rose-400 {
+  color: #BE123C;
+}
+
+html.light .surface-card .text-purple-300 {
+  color: #7E22CE;
+}
+
+html.light .surface-card .text-indigo-300 {
+  color: #4338CA;
+}
+
+html.light .surface-card .text-teal-300 {
+  color: #0F766E;
+}
+
+html.light .surface-card .text-orange-300 {
+  color: #C2410C;
+}
+
+html.light .surface-card .text-cyan-300 {
+  color: #0E7490;
+}
+
+html.light .surface-card .text-yellow-300 {
+  color: #A16207;
+}
+
+html.light .surface-card .text-red-300 {
+  color: #B91C1C;
+}
+
+html.light .surface-card .text-\[\#FF69AC\] {
+  color: #BE185D;
+}
+
+.surface-card {
+  background-color: #0E1220;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.surface-subtle {
+  background-color: #151A2D;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.surface-header {
+  background-color: rgba(7, 8, 15, 0.88);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.text-muted {
+  color: #94A3B8;
+}
+
+.surface-option {
+  background-color: #0E1220;
+  color: #F1F5F9;
+}
+
+html.light .surface-option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+/* Subtle dot-grid texture for hero & map areas */
+.bg-ccxp-grid {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(236, 57, 134, 0.16), transparent 40%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+html.light .bg-ccxp-grid {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(236, 57, 134, 0.12), transparent 40%),
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+/* Hide scrollbars cleanly on horizontal chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono-code {
+  font-family: var(--font-mono);
+}

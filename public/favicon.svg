@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#07080F"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#EC3986" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="32" y="34" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="16" letter-spacing="-0.5" fill="#FFFFFF">CCXP</text>
+  <text x="32" y="51" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" fill="#EC3986">26</text>
+  <rect x="14" y="55" width="17" height="3" rx="1.5" fill="#38BDF8"/>
+  <rect x="33" y="55" width="17" height="3" rx="1.5" fill="#EC3986"/>
+</svg>
