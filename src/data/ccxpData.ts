@@ -179,6 +179,7 @@ function buildSession(raw: RawSession, isComplementary: boolean): SessionItem {
     searchBlob: normalizeText(
       [
         raw.titulo,
+        raw.descricao,
         canonicalLocal,
         raw.nota,
         raw.mestre_rpg,
@@ -217,10 +218,16 @@ for (const s of ALL_SESSIONS) {
 }
 
 // Build Artists' Valley collection
+// Known alias where guest lineup uses full name while Valley table uses mononym
+const GUEST_VALLEY_ALIASES: Record<string, string> = {
+  'p-gabriel-picolo': 'av-picolo'
+};
+
 const guestByValleyId = new Map<string, string>();
 for (const g of db.convidados) {
-  if (g.artista_valley_id) {
-    guestByValleyId.set(g.artista_valley_id, g.id);
+  const valleyId = g.artista_valley_id ?? GUEST_VALLEY_ALIASES[g.id] ?? null;
+  if (valleyId) {
+    guestByValleyId.set(valleyId, g.id);
   }
 }
 
@@ -234,7 +241,15 @@ export const ALL_ARTISTS: ArtistItem[] = db.artistas_valley.map((a) => {
     slotEnd: end,
     guestId: guestByValleyId.get(a.id) ?? null,
     searchBlob: normalizeText(
-      [a.nome, a.nome_no_perfil, a.mesa, `fileira ${a.fileira}`, ...(a.generos || []), a.nota].join(' ')
+      [
+        a.nome,
+        a.nome_no_perfil,
+        a.mesa,
+        `fileira ${a.fileira}`,
+        a.descricao,
+        ...(a.generos || []),
+        a.nota
+      ].join(' ')
     )
   };
 });
@@ -295,7 +310,17 @@ export const ALL_ACTIVATIONS: ActivationItem[] = db.ativacoes.map((act) => ({
   tipos: (act.tipos || []).map((t) => t.trim()).filter(Boolean),
   accessCategory: classifyAccess(act.acesso),
   searchBlob: normalizeText(
-    [act.marca, act.titulo, act.resumo, act.local, act.acesso, ...(act.tipos || []), ...(act.horarios || [])].join(' ')
+    [
+      act.marca,
+      act.titulo,
+      act.resumo,
+      act.descricao,
+      act.local,
+      act.local_relacionado,
+      act.acesso,
+      ...(act.tipos || []),
+      ...(act.horarios || [])
+    ].join(' ')
   )
 }));
 
@@ -343,7 +368,8 @@ export const ALL_GUESTS: GuestItem[] = db.convidados.map((g) => {
   const normName = normalizeText(g.nome);
   const nameRegex =
     normName.length >= 4 ? new RegExp(`(?<![a-z0-9])${escapeRegex(normName)}(?![a-z0-9])`) : null;
-  const valleyArtist = g.artista_valley_id ? ARTISTS_BY_ID[g.artista_valley_id] : null;
+  const effectiveValleyId = g.artista_valley_id ?? GUEST_VALLEY_ALIASES[g.id] ?? null;
+  const valleyArtist = effectiveValleyId ? ARTISTS_BY_ID[effectiveValleyId] : null;
   const linkedSessions = ALL_SESSIONS.filter((s) => {
     if (s.pessoa_ids?.includes(g.id)) return true;
     if (nameRegex && nameRegex.test(normalizeText(s.titulo))) return true;
@@ -356,7 +382,14 @@ export const ALL_GUESTS: GuestItem[] = db.convidados.map((g) => {
     sessionIds: linkedSessions,
     photoPricing: pricingMap.get(normName) ?? null,
     searchBlob: normalizeText(
-      [g.nome, valleyArtist?.mesa ?? '', ...(g.locais || []), ...(g.categorias || []), g.nota].join(' ')
+      [
+        g.nome,
+        g.descricao,
+        valleyArtist?.mesa ?? '',
+        ...(g.locais || []),
+        ...(g.categorias || []),
+        g.nota
+      ].join(' ')
     )
   };
 });
@@ -485,50 +518,65 @@ export interface ConfirmedLandmark {
   location: string;
   details: string;
   orgId?: string;
+  mapPinId?: number;
 }
 
 export const CONFIRMED_LANDMARKS: ConfirmedLandmark[] = [
   {
     name: 'Panini',
-    location: 'Setor 5E',
+    location: 'Pin 80 • Setor 5E',
     details: 'Estande em formato de castelo com HQs, mangás e colecionáveis.',
-    orgId: 'org-panini'
+    orgId: 'org-panini',
+    mapPinId: 80
   },
   {
     name: 'SHEIN Style Lab',
-    location: '7B.1 • próximo ao Palco Universe',
+    location: 'Pin 84 • 7B.1 (perto Palco Universe)',
     details: 'Loja com provador, cabine de fotos de Friends e jogo da memória com brindes.',
-    orgId: 'org-shein'
+    orgId: 'org-shein',
+    mapPinId: 84
   },
   {
     name: 'Sanrio (Hello Kitty & Friends)',
-    location: '6E.2 • Pavilhão 6, entre Rua J e Epic Street',
+    location: 'Pin 71 • 6E.2 (Rua J × Epic Street)',
     details: 'Escultura de 2,5m, Meet & Greet com senhas, totem retrô e loja exclusiva.',
-    orgId: 'org-sanrio'
+    orgId: 'org-sanrio',
+    mapPinId: 71
   },
   {
     name: 'Capcom',
-    location: 'Rua 4, esquina com Rua F',
+    location: 'Pin 22 • Rua 4 × Rua F',
     details: 'Demos jogáveis de Mega Man e Monster Hunter Wilds, Street Fighter 6 e Escape Room de Resident Evil.',
-    orgId: 'org-capcom'
+    orgId: 'org-capcom',
+    mapPinId: 22
   },
   {
     name: 'Cup Noodles',
-    location: 'Epic Street (e venda na Praça de Alimentação)',
+    location: 'Pin 25 • Epic Street & Praça Alim.',
     details: 'Circuito Escape Room de copos gigantes em equipes de 4 com degustação ao final.',
-    orgId: 'org-cup-noodles'
+    orgId: 'org-cup-noodles',
+    mapPinId: 25
   },
   {
-    name: 'Bakebun',
-    location: 'Praça de Alimentação 1',
-    details: 'Coleção Sweet Season de Hello Kitty com itens para comer e colecionar.',
-    orgId: 'org-bakebun'
+    name: 'Harry Potter | HBO Max',
+    location: 'Pin 57 • Rua 1 / Estúdios',
+    details: 'Experiência imersiva de A Pedra Filosofal (agendamento oficial em hbomaxnaccxp.com.br).',
+    orgId: 'org-hbo-max',
+    mapPinId: 57
+  },
+  {
+    name: 'Zona de Descanso Audible',
+    location: 'Pin 52 • Zombie Free Zone',
+    details: 'Área de descanso pós-apocalíptica T-Zombii com recarga de celular e audiolivros.',
+    orgId: 'org-audible',
+    mapPinId: 52
   },
   {
     name: 'Guilda CCXP & Dimensão RPG',
-    location: 'Magic Market',
-    details: 'Ponto de Encontro para trocas, validação de missões das Guildas, Épico Matrimônio e mesas de RPG.',
-    orgId: 'org-guilda-ccxp'
+    location: 'Pin 9 • Magic Market',
+    details: 'Ponto de Encontro para trocas, validação de missões das Guildas, Épico Matrimônio (Pin 10) e mesas de RPG.',
+    orgId: 'org-guilda-ccxp',
+    mapPinId: 9
   }
 ];
 

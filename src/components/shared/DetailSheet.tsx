@@ -30,7 +30,9 @@ import {
   SESSIONS_BY_ACTIVATION_ID,
   SESSIONS_BY_ID
 } from '../../data/ccxpData';
+import { getMapPinForActivation, getMapPinsForOrg, MAP_GROUP_META } from '../../data/map26';
 import type { PlannerState } from '../../store/usePlanner';
+import { ArtworkPreview } from './ArtworkPreview';
 
 export type DetailSelection =
   | { type: 'session'; id: string }
@@ -46,6 +48,7 @@ interface DetailSheetProps {
   onClose: () => void;
   onSelect: (sel: DetailSelection) => void;
   onJumpToValleyTable: (mesa: string) => void;
+  onJumpToVenuePin: (pinId: number) => void;
   planner: PlannerState;
   onToggleSavedSession: (id: string) => void;
   onToggleDoneSession: (id: string) => void;
@@ -62,6 +65,7 @@ export function DetailSheet({
   onClose,
   onSelect,
   onJumpToValleyTable,
+  onJumpToVenuePin,
   planner,
   onToggleSavedSession,
   onToggleDoneSession,
@@ -179,6 +183,9 @@ export function DetailSheet({
                     <span className="font-mono-code">{formatTimeRange(s.inicio, s.fim)}</span>
                     <span className="text-xs font-normal text-muted">(Horário de Brasília)</span>
                   </div>
+                  {s.descricao && (
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{s.descricao}</p>
+                  )}
                 </div>
 
                 {pricing && (
@@ -204,6 +211,11 @@ export function DetailSheet({
                         </div>
                       ))}
                     </div>
+                    {pricing.descricao && (
+                      <p className="mt-2 border-t border-amber-400/20 pt-2 text-[11px] leading-relaxed text-muted">
+                        {pricing.descricao}
+                      </p>
+                    )}
                   </div>
                 )}
 
@@ -508,6 +520,12 @@ export function DetailSheet({
                           </div>
                         </div>
 
+                        {artist.descricao && (
+                          <p className="text-xs leading-relaxed text-muted sm:text-sm">{artist.descricao}</p>
+                        )}
+
+                        <ArtworkPreview artwork={artist.imagem_trabalho} subjectName={artist.nome} />
+
                         {artist.generos.length > 0 && (
                           <div className="flex flex-wrap gap-1.5">
                             {artist.generos.map((g) => (
@@ -598,7 +616,9 @@ export function DetailSheet({
             const org = act.marca_id ? ORGANIZATIONS_BY_ID[act.marca_id] : null;
             const needsBooking = act.accessCategory === 'reserva' || act.accessCategory === 'senhas';
             const linkedSessions = SESSIONS_BY_ACTIVATION_ID[act.id] || [];
-            const isHboMax = normalizeText(act.marca) === 'hbo max';
+            const bookingUrl =
+              act.reserva_url || (normalizeText(act.marca) === 'hbo max' ? FONTES.hboreserva.url : null);
+            const mapPin = getMapPinForActivation(act.marca_id, act.titulo);
             const isGincana = act.id === 'at-carimbo';
 
             return (
@@ -618,6 +638,19 @@ export function DetailSheet({
                         {act.marca}
                       </span>
                     )}
+                    {mapPin && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onJumpToVenuePin(mapPin.id);
+                          onClose();
+                        }}
+                        style={{ backgroundColor: MAP_GROUP_META[mapPin.group].color }}
+                        className="font-mono-code inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black text-white shadow"
+                      >
+                        <MapPin className="h-3 w-3" /> Mapa Nº {mapPin.id}
+                      </button>
+                    )}
                     {act.datas_confirmadas.length > 0 && (
                       <span className="surface-subtle rounded-full border px-2.5 py-1 text-xs font-bold">
                         {act.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
@@ -635,7 +668,7 @@ export function DetailSheet({
                 </div>
 
                 <h2 className="font-display text-xl font-bold leading-tight">{act.titulo}</h2>
-                <p className="text-sm leading-relaxed text-muted">{act.resumo}</p>
+                <p className="text-sm leading-relaxed text-muted">{act.descricao || act.resumo}</p>
 
                 <div className="space-y-2 rounded-2xl border border-slate-500/20 p-3.5 text-xs">
                   <div className="flex items-start gap-2">
@@ -647,12 +680,12 @@ export function DetailSheet({
                       </span>
                     </div>
                   </div>
-                  {act.local && (
+                  {(act.local || act.local_relacionado) && (
                     <div className="flex items-start gap-2">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
                       <div>
                         <span className="font-bold">Local: </span>
-                        <span>{act.local}</span>
+                        <span>{[act.local, act.local_relacionado].filter(Boolean).join(' • ')}</span>
                       </div>
                     </div>
                   )}
@@ -667,14 +700,28 @@ export function DetailSheet({
                   )}
                 </div>
 
-                {isHboMax && (
+                {mapPin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onJumpToVenuePin(mapPin.id);
+                      onClose();
+                    }}
+                    className="surface-subtle flex w-full items-center justify-center gap-2 rounded-2xl border border-sky-400/40 py-2.5 text-xs font-extrabold text-sky-400 transition hover:bg-sky-400/10"
+                  >
+                    <MapPin className="h-4 w-4" /> Ver Pin {mapPin.id} ({mapPin.name}) no Mapa Oficial CCXP26
+                  </button>
+                )}
+
+                {bookingUrl && (
                   <a
-                    href={FONTES.hboreserva.url}
+                    href={bookingUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-[#EC3986] py-3 text-xs font-extrabold text-white shadow-lg"
                   >
-                    <Ticket className="h-4 w-4" /> Abrir Site Oficial de Agendamento HBO Max <ExternalLink className="h-3.5 w-3.5" />
+                    <Ticket className="h-4 w-4" /> Abrir Site Oficial de Agendamento ({act.marca}){' '}
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
 
@@ -756,6 +803,7 @@ export function DetailSheet({
             if (!org) return null;
             const saved = planner.savedOrgs.includes(org.id);
             const brandActs = ALL_ACTIVATIONS.filter((a) => a.marca_id === org.id);
+            const orgPins = getMapPinsForOrg(org.id);
 
             return (
               <div className="space-y-4">
@@ -769,6 +817,20 @@ export function DetailSheet({
                         <ShoppingBag className="h-3 w-3" /> Venda no evento
                       </span>
                     )}
+                    {orgPins.map((pin) => (
+                      <button
+                        key={pin.id}
+                        type="button"
+                        onClick={() => {
+                          onJumpToVenuePin(pin.id);
+                          onClose();
+                        }}
+                        style={{ backgroundColor: MAP_GROUP_META[pin.group].color }}
+                        className="font-mono-code inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-black text-white shadow"
+                      >
+                        <MapPin className="h-3 w-3" /> Mapa Nº {pin.id}
+                      </button>
+                    ))}
                   </div>
                   <button
                     type="button"
@@ -790,6 +852,24 @@ export function DetailSheet({
                 </div>
 
                 {org.descricao && <p className="text-sm leading-relaxed text-muted">{org.descricao}</p>}
+
+                {orgPins.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {orgPins.map((pin) => (
+                      <button
+                        key={pin.id}
+                        type="button"
+                        onClick={() => {
+                          onJumpToVenuePin(pin.id);
+                          onClose();
+                        }}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#152E96] px-4 py-2.5 text-xs font-extrabold text-white shadow transition hover:brightness-110"
+                      >
+                        <MapPin className="h-4 w-4 text-amber-300" /> Localizar Pin {pin.id} ({pin.name}) no Mapa
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 {brandActs.length > 0 && (
                   <div>
@@ -889,7 +969,12 @@ export function DetailSheet({
                       ))}
                     </div>
                   )}
+                  {g.descricao && (
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{g.descricao}</p>
+                  )}
                 </div>
+
+                <ArtworkPreview artwork={g.imagem_trabalho} subjectName={g.nome} />
 
                 {g.valleyTable && (
                   <button
@@ -931,6 +1016,11 @@ export function DetailSheet({
                         </div>
                       ))}
                     </div>
+                    {g.photoPricing.descricao && (
+                      <p className="mt-2 border-t border-amber-400/20 pt-2 text-[11px] leading-relaxed text-muted">
+                        {g.photoPricing.descricao}
+                      </p>
+                    )}
                   </div>
                 )}
 

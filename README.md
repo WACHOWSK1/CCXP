@@ -4,17 +4,17 @@ Guia rápido, prático, responsivo e **100% funcional offline** para visitantes 
 
 ## Principais Recursos
 
-- **Instalável como App (PWA)**: suporte a instalação no celular (Android/Chrome e iOS/Safari) com ícones oficiais, modo tela cheia e cache completo offline via Service Worker (Workbox) — funciona mesmo com sinal fraco dentro do pavilhão.
-- **Hoje / Radar Ao Vivo**: painel rápido com destaques do dia, contagem regressiva, **Modo Simulação Ao Vivo** (para testar a visualização "Acontecendo Agora" e "Começa em Breve" antes do evento), atalhos rápidos e avisos oficiais de horários divergentes.
-- **Agenda Completa (283 sessões)**: 230 registros da grade oficial (palcos, Dimensão RPG, Fotos & Autógrafos, Autógrafos Valley) + 53 sessões complementares de estandes e comunidades (Hasbro, Red Bull, Guilda CCXP, Grok Games, Forge Geek), com visualização por horário ou por palco e **detecção automática de conflitos** no roteiro.
-- **Mapa Interativo do Artists’ Valley (369 artistas)**: planta interativa em SVG fiel ao mapa oficial (fileiras **A até N**, ilhas **C** e **L**, **Chiaroscuro Studios** e **Entrada Público**), com zoom, salto rápido por fileira, destaque de Convidados, rastreador da **Gincana do Carimbo (6 mesas → Ecobag)** e busca instantânea por artista ou número da mesa.
+- **Instalável como App (PWA) & Econômico na Netlify (Plano Gratuito)**: 100% estático (zero serverless/edge functions), mapa oficial otimizado em WebP (~235 KB), referências visuais dos artistas carregadas sob demanda direto dos servidores da CCXP (0 bytes de banda na Netlify) e cache agressivo via Service Worker (Workbox) + `Cache-Control: immutable`.
+- **Hoje / Radar Ao Vivo**: painel rápido com destaques do dia (com descrições), contagem regressiva, **Modo Simulação Ao Vivo** ("Acontecendo Agora" e "Começa em Breve"), atalhos rápidos e avisos oficiais de horários divergentes.
+- **Agenda Completa (283 sessões com descrições)**: 230 registros da grade oficial atualizada (incluindo *MEGA PAINEL DOS COLECIONÁVEIS*, *Hadestown*, *RENT 30 Anos* e *Miraculous*) + 53 sessões complementares de estandes e comunidades, com visualização por horário ou por palco e **detecção automática de conflitos** no roteiro.
+- **Mapa Oficial Interativo CCXP26 (88 pontos numerados + 5 Portões)**: planta oficial do pavilhão CCXP26 com zoom, tela cheia, filtros por categoria (*Acessos, Áreas CCXP, Experiências, Marcas, Estúdios, Lojas*), busca instantânea por nome ou número e vínculo direto com as fichas das marcas e ativações.
+- **Mapa Interativo do Artists’ Valley (369 artistas)**: planta interativa em SVG fiel ao mapa oficial (fileiras **A até N**, ilhas **C** e **L**, **Chiaroscuro Studios** e **Entrada Público**), com descrições, referência visual das obras com legenda, salto rápido por fileira, destaque de Convidados e rastreador da **Gincana do Carimbo (6 mesas → Ecobag)**.
 - **Explorar**:
-  - **104 Ativações & Experiências** filtráveis por forma de acesso (Reserva/QR/App, Senhas, Ordem de Chegada, Guildas).
-  - **115 Lojas, Editoras & Marcas** com destaque para os 24 pontos com venda documentada.
-  - **179 Convidados** com ficha unificada cruzando painéis, mesa do Valley e preços de Fotos & Autógrafos.
-  - **Guia & Mapas**: endereços confirmados da CCXP26, planta de referência do pavilhão com zoom, tabela de valores da Mundo Ticket, horários Regular vs Epic Pass e checklist de sobrevivência salvo offline.
-- **Meu Roteiro**: salva agenda, mesas do Valley (ordenadas automaticamente de `A → N` para evitar voltas), ativações, notas rápidas, ponto de encontro, **5 roteiros prontos em 1 toque**, cópia formatada para WhatsApp e backup/restauração em JSON.
-- **Modo Escuro & Modo Claro (Alto Contraste)**: alternância rápida no topo para economizar bateria no pavilhão ou melhorar leitura sob luz forte nas filas externas.
+  - **104 Ativações & Experiências** com descrições, nº oficial no mapa, link de agendamento (ex: HBO Max) e filtros por forma de acesso.
+  - **115 Lojas, Editoras & Marcas** com descrições completas, nº oficial no mapa e destaque para os 24 pontos com venda documentada.
+  - **211 Convidados** com descrições, referência visual de trabalhos (com legenda e fonte), painéis, mesa do Valley e preços de Fotos & Autógrafos.
+  - **Manual Oficial de Regras CCXP26**: o que levar, o que NÃO levar (alerta de squeezes proibidas e ausência de guarda-volumes para itens barrados), guia Cosplay, informações para PCDs, serviços do Térreo e Mezanino (acesso Portão 4) e checklist salvo offline.
+- **Meu Roteiro**: salva agenda, mesas do Valley (ordenadas automaticamente de `A → N`), ativações, lojas com nº no mapa, notas rápidas, ponto de encontro, **5 roteiros prontos em 1 toque**, cópia formatada para WhatsApp e backup/restauração em JSON.
 
 ## Desenvolvimento Local
 
@@ -25,7 +25,7 @@ npm run dev
 
 ## Publicação na Netlify
 
-O projeto já inclui `netlify.toml` e `public/_redirects` configurados para SPA + PWA:
+O projeto já inclui `netlify.toml` e `public/_redirects` configurados para SPA + PWA estático:
 
 1. Conecte o repositório na [Netlify](https://app.netlify.com/) (ou arraste a pasta `dist/` após rodar `npm run build`).
 2. **Build command**: `npm run build`

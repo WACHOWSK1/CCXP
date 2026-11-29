@@ -224,10 +224,10 @@ export function TodayView({
               ))}
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <span className="font-mono-code text-[11px] text-slate-400">11:00</span>
+              <span className="font-mono-code text-[11px] text-slate-400">10:00</span>
               <input
                 type="range"
-                min={11 * 60}
+                min={10 * 60}
                 max={21 * 60}
                 step={5}
                 value={clock.simMinutes}
@@ -248,10 +248,12 @@ export function TodayView({
         >
           <Search className="h-5 w-5 shrink-0 text-[#EC3986]" />
           <span className="flex-1 truncate text-sm font-medium text-muted">
-            Buscar palco, artista, mesa (ex: N29), loja ou brinde...
+            Buscar palco, artista, obra (ex: Spawn), mesa ou loja...
           </span>
           <span className="hidden rounded-lg bg-slate-500/15 px-2 py-0.5 text-[11px] font-bold text-muted sm:inline">
-            {METADADOS.contagens.artistas_com_mesa + METADADOS.contagens.experiencias + 283}+ itens
+            {METADADOS.contagens.artistas_com_mesa +
+              METADADOS.contagens.experiencias +
+              ALL_SESSIONS.length}+ itens
           </span>
         </button>
       </section>
@@ -305,11 +307,15 @@ export function TodayView({
                         </span>
                       </div>
                       <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug">{s.titulo}</h3>
-                      {s.participantsList.length > 0 && (
+                      {s.descricao ? (
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-muted">
+                          {s.descricao}
+                        </p>
+                      ) : s.participantsList.length > 0 ? (
                         <p className="mt-1 truncate text-xs text-muted">
                           {s.participantsList.slice(0, 3).join(', ')}
                         </p>
-                      )}
+                      ) : null}
                     </button>
                     <div className="mt-3 flex items-center justify-between border-t border-slate-500/15 pt-2.5">
                       <span className="font-mono-code text-xs text-muted">
@@ -465,8 +471,8 @@ export function TodayView({
             <MapPin className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-extrabold">Locais & Preços</div>
-            <div className="text-[11px] text-muted">Estandes, mapa & fotos</div>
+            <div className="text-sm font-extrabold">Mapa & Regras</div>
+            <div className="text-[11px] text-muted">Planta oficial 2026 & guia</div>
           </div>
         </button>
 
@@ -480,7 +486,7 @@ export function TodayView({
           </div>
           <div>
             <div className="text-sm font-extrabold">Grade Completa</div>
-            <div className="text-[11px] text-muted">283 sessões nos 2 dias</div>
+            <div className="text-[11px] text-muted">{ALL_SESSIONS.length} sessões nos 2 dias</div>
           </div>
         </button>
       </section>
@@ -523,8 +529,13 @@ export function TodayView({
                     </span>
                   </div>
                   <h3 className="mt-2 line-clamp-2 text-sm font-extrabold leading-snug">{s.titulo}</h3>
+                  {s.descricao && (
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {s.descricao}
+                    </p>
+                  )}
                   {s.participantsList.length > 0 && (
-                    <p className="mt-1.5 line-clamp-1 text-xs text-muted">
+                    <p className="mt-1.5 line-clamp-1 text-[11px] font-semibold text-sky-400/90">
                       {s.participantsList.join(', ')}
                     </p>
                   )}

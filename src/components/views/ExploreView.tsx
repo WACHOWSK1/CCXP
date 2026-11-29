@@ -1,23 +1,24 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
+  Accessibility,
   AlertTriangle,
+  Ban,
   Bookmark,
   CheckCircle2,
   Clock,
   ExternalLink,
+  Image as ImageIcon,
   Info,
   MapPin,
-  Minus,
   Navigation,
-  Plus,
   Search,
+  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Store,
   Ticket,
   User,
-  X,
-  ZoomIn
+  X
 } from 'lucide-react';
 import {
   ALL_ACTIVATIONS,
@@ -31,11 +32,27 @@ import {
   PHOTO_PRICING,
   SCHEDULE_ALERTS
 } from '../../data/ccxpData';
+import {
+  getMapPinForActivation,
+  getMapPinsForOrg,
+  MAP_GROUP_META,
+  OFFICIAL_BRING_LIST,
+  OFFICIAL_COSPLAY_RULES,
+  OFFICIAL_EVENT_TIPS,
+  OFFICIAL_PCD_INFO,
+  OFFICIAL_PROHIBITED_LIST,
+  OFFICIAL_SERVICES_MEZANINO,
+  OFFICIAL_SERVICES_TERREO
+} from '../../data/map26';
 import type { PlannerState } from '../../store/usePlanner';
 import type { AccessCategory, ExploreSubTab } from '../../types/ccxp';
+import { OfficialVenueMap, type VenuePinFocusTarget } from '../map/OfficialVenueMap';
+import { ArtworkPreview } from '../shared/ArtworkPreview';
 import type { DetailSelection } from '../shared/DetailSheet';
 
 export type ActivationFilterValue = AccessCategory | 'all' | 'located';
+
+type RulesTab = 'proibido' | 'levar' | 'cosplay' | 'pcd' | 'servicos';
 
 interface ExploreViewProps {
   subTab: ExploreSubTab;
@@ -49,6 +66,9 @@ interface ExploreViewProps {
   onToggleChecklist: (id: string) => void;
   onSelectDetail: (sel: DetailSelection) => void;
   onJumpToValleyTable: (mesa: string) => void;
+  focusPin: VenuePinFocusTarget | null;
+  onClearFocusPin: () => void;
+  onJumpToVenuePin: (pinId: number) => void;
 }
 
 export function ExploreView({
@@ -62,32 +82,23 @@ export function ExploreView({
   onToggleSavedOrg,
   onToggleChecklist,
   onSelectDetail,
-  onJumpToValleyTable
+  onJumpToValleyTable,
+  focusPin,
+  onClearFocusPin,
+  onJumpToVenuePin
 }: ExploreViewProps) {
   const [search, setSearch] = useState('');
   const [onlySales, setOnlySales] = useState(true);
   const [guestFilter, setGuestFilter] = useState<'all' | '04' | '05' | 'valley' | 'paid'>('all');
-  const [mapZoomOpen, setMapZoomOpen] = useState(false);
-  const [refMapWidth, setRefMapWidth] = useState(1800);
-
-  useEffect(() => {
-    if (!mapZoomOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMapZoomOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [mapZoomOpen]);
+  const [showGuestArt, setShowGuestArt] = useState(false);
+  const [rulesTab, setRulesTab] = useState<RulesTab>('proibido');
 
   const filteredActivations = useMemo(() => {
     const q = normalizeText(search);
     return ALL_ACTIVATIONS.filter((a) => {
-      if (accessFilter === 'located' && !a.local) return false;
+      if (accessFilter === 'located' && !a.local && !getMapPinForActivation(a.marca_id, a.titulo)) {
+        return false;
+      }
       if (accessFilter !== 'all' && accessFilter !== 'located' && a.accessCategory !== accessFilter) {
         return false;
       }
@@ -96,6 +107,11 @@ export function ExploreView({
     });
   }, [search, accessFilter]);
 
+  const salesOrgCount = useMemo(
+    () => ALL_ORGANIZATIONS.filter((o) => o.hasSales).length,
+    []
+  );
+
   const filteredOrgs = useMemo(() => {
     const q = normalizeText(search);
     return ALL_ORGANIZATIONS.filter((o) => {
@@ -103,6 +119,9 @@ export function ExploreView({
       if (q && !o.searchBlob.includes(q)) return false;
       return true;
     }).sort((a, b) => {
+      const aPin = getMapPinsForOrg(a.id).length > 0 ? 1 : 0;
+      const bPin = getMapPinsForOrg(b.id).length > 0 ? 1 : 0;
+      if (aPin !== bPin) return bPin - aPin;
       if (a.local && !b.local) return -1;
       if (!a.local && b.local) return 1;
       return a.nome.localeCompare(b.nome);
@@ -175,7 +194,7 @@ export function ExploreView({
           <div>
             <h1 className="font-display text-xl font-bold">Ativações, Brindes & Experiências</h1>
             <p className="text-xs text-muted">
-              104 experiências mapeadas — filtre por Reserva/Senhas para não perder vagas logo ao entrar!
+              {ALL_ACTIVATIONS.length} experiências mapeadas — toque no Pin para ver no Mapa Oficial CCXP26!
             </p>
           </div>
 
@@ -187,7 +206,7 @@ export function ExploreView({
                 { id: 'senhas', label: 'Distribuição de Senhas' },
                 { id: 'chegada', label: 'Ordem de Chegada' },
                 { id: 'validacao', label: 'Guildas & Gincana' },
-                { id: 'located', label: 'Com Local Confirmado' }
+                { id: 'located', label: 'Com Pin / Local' }
               ] as const
             ).map((f) => (
               <button
@@ -227,6 +246,7 @@ export function ExploreView({
             {filteredActivations.map((act) => {
               const saved = planner.savedActivations.includes(act.id);
               const done = planner.doneActivations.includes(act.id);
+              const mapPin = getMapPinForActivation(act.marca_id, act.titulo);
               return (
                 <div
                   key={act.id}
@@ -250,12 +270,15 @@ export function ExploreView({
                       )}
                     </div>
                     <h3 className="mt-1.5 text-sm font-extrabold leading-snug">{act.titulo}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{act.resumo}</p>
-                    {(act.local || act.horarios.length > 0) && (
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {act.descricao || act.resumo}
+                    </p>
+                    {(act.local || act.local_relacionado || act.horarios.length > 0) && (
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold">
-                        {act.local && (
+                        {(act.local || act.local_relacionado) && (
                           <span className="flex items-center gap-1 text-amber-400">
-                            <MapPin className="h-3 w-3" /> {act.local}
+                            <MapPin className="h-3 w-3" />{' '}
+                            {[act.local, act.local_relacionado].filter(Boolean).join(' • ')}
                           </span>
                         )}
                         {act.horarios.length > 0 && (
@@ -267,8 +290,18 @@ export function ExploreView({
                     )}
                   </button>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-500/15 pt-2.5">
-                    <div className="flex gap-1.5">
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-500/15 pt-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {mapPin && (
+                        <button
+                          type="button"
+                          onClick={() => onJumpToVenuePin(mapPin.id)}
+                          style={{ backgroundColor: MAP_GROUP_META[mapPin.group].color }}
+                          className="font-mono-code inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black text-white shadow-sm hover:brightness-110"
+                        >
+                          <MapPin className="h-2.5 w-2.5" /> Pin {mapPin.id}
+                        </button>
+                      )}
                       {act.datas_confirmadas.length > 0 ? (
                         <span className="rounded-md bg-slate-500/15 px-2 py-0.5 text-[10px] font-bold text-muted">
                           {act.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
@@ -314,7 +347,7 @@ export function ExploreView({
             <div>
               <h1 className="font-display text-xl font-bold">Lojas, Editoras & Expositores</h1>
               <p className="text-xs text-muted">
-                24 pontos com venda documentada + diretório completo de 115 marcas e estúdios.
+                {salesOrgCount} pontos com venda documentada + diretório completo de {ALL_ORGANIZATIONS.length} marcas com descrições e nº no mapa.
               </p>
             </div>
             <div className="surface-subtle flex rounded-xl border p-0.5 text-xs font-bold">
@@ -325,7 +358,7 @@ export function ExploreView({
                   onlySales ? 'bg-emerald-400 text-slate-950' : 'text-muted'
                 }`}
               >
-                Lojas / Vendas (24)
+                Lojas / Vendas ({salesOrgCount})
               </button>
               <button
                 type="button"
@@ -334,7 +367,7 @@ export function ExploreView({
                   !onlySales ? 'bg-sky-400 text-slate-950' : 'text-muted'
                 }`}
               >
-                Todas (115)
+                Todas ({ALL_ORGANIZATIONS.length})
               </button>
             </div>
           </div>
@@ -358,33 +391,54 @@ export function ExploreView({
           <div className="grid gap-2.5 sm:grid-cols-2">
             {filteredOrgs.map((org) => {
               const saved = planner.savedOrgs.includes(org.id);
+              const pins = getMapPinsForOrg(org.id);
               return (
                 <div key={org.id} className="surface-card flex items-start justify-between gap-3 rounded-2xl border p-4">
-                  <button
-                    type="button"
-                    onClick={() => onSelectDetail({ type: 'org', id: org.id })}
-                    className="min-w-0 flex-1 text-left"
-                  >
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="surface-subtle rounded-md border px-2 py-0.5 text-[10px] font-bold text-muted">
-                        {org.categoria}
-                      </span>
-                      {org.hasSales && (
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">
-                          <ShoppingBag className="h-2.5 w-2.5" /> Loja / Venda
+                  <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      onClick={() => onSelectDetail({ type: 'org', id: org.id })}
+                      className="w-full text-left"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="surface-subtle rounded-md border px-2 py-0.5 text-[10px] font-bold text-muted">
+                          {org.categoria}
                         </span>
+                        {org.hasSales && (
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">
+                            <ShoppingBag className="h-2.5 w-2.5" /> Loja / Venda
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-1.5 text-sm font-extrabold">{org.nome}</h3>
+                      {org.local && (
+                        <div className="mt-0.5 flex items-center gap-1 text-xs font-bold text-sky-400">
+                          <MapPin className="h-3 w-3" /> {org.local}
+                        </div>
                       )}
-                    </div>
-                    <h3 className="mt-1.5 text-sm font-extrabold">{org.nome}</h3>
-                    {org.local && (
-                      <div className="mt-0.5 flex items-center gap-1 text-xs font-bold text-sky-400">
-                        <MapPin className="h-3 w-3" /> {org.local}
+                      {org.descricao && (
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                          {org.descricao}
+                        </p>
+                      )}
+                    </button>
+
+                    {pins.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {pins.slice(0, 3).map((pin) => (
+                          <button
+                            key={pin.id}
+                            type="button"
+                            onClick={() => onJumpToVenuePin(pin.id)}
+                            style={{ backgroundColor: MAP_GROUP_META[pin.group].color }}
+                            className="font-mono-code inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black text-white shadow-sm hover:brightness-110"
+                          >
+                            <MapPin className="h-2.5 w-2.5" /> Mapa Nº {pin.id}
+                          </button>
+                        ))}
                       </div>
                     )}
-                    {org.descricao && (
-                      <p className="mt-1 line-clamp-2 text-xs text-muted">{org.descricao}</p>
-                    )}
-                  </button>
+                  </div>
 
                   <button
                     type="button"
@@ -406,11 +460,26 @@ export function ExploreView({
       {/* TAB 3: CONVIDADOS */}
       {subTab === 'convidados' && (
         <div className="space-y-3.5">
-          <div>
-            <h1 className="font-display text-xl font-bold">Convidados & Talentos ({ALL_GUESTS.length})</h1>
-            <p className="text-xs text-muted">
-              Toque em qualquer convidado para ver todos os painéis, mesa do Valley e valores de foto/autógrafo.
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h1 className="font-display text-xl font-bold">Convidados & Talentos ({ALL_GUESTS.length})</h1>
+              <p className="text-xs text-muted">
+                Toque em qualquer convidado para ver descrição, referência visual, painéis, mesa do Valley e valores.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowGuestArt((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold transition ${
+                showGuestArt
+                  ? 'bg-sky-400 text-slate-950'
+                  : 'surface-card border text-muted hover:text-current'
+              }`}
+              title="Exibe miniaturas externas direto dos servidores da CCXP (0 bytes de banda na hospedagem)"
+            >
+              <ImageIcon className="h-3.5 w-3.5" />
+              {showGuestArt ? 'Miniaturas: ON' : 'Ver miniaturas (Wi-Fi)'}
+            </button>
           </div>
 
           <div className="no-scrollbar -mx-3.5 flex gap-2 overflow-x-auto px-3.5 sm:mx-0 sm:px-0">
@@ -444,7 +513,7 @@ export function ExploreView({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar Stallone, Elijah Wood, Christopher Lloyd, Alok, dubladores..."
+              placeholder="Buscar Stallone, Elijah Wood, obra (ex: Tulsa King, Punpun), dubladores..."
               className="w-full bg-transparent text-xs font-medium outline-none placeholder:text-slate-500 sm:text-sm"
             />
             {search && (
@@ -454,6 +523,8 @@ export function ExploreView({
             )}
           </div>
 
+          <div className="text-xs font-semibold text-muted">{filteredGuests.length} convidados encontrados</div>
+
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredGuests.map((g) => (
               <button
@@ -462,32 +533,41 @@ export function ExploreView({
                 onClick={() => onSelectDetail({ type: 'guest', id: g.id })}
                 className="surface-card flex flex-col justify-between rounded-2xl border p-3.5 text-left transition hover:border-[#EC3986]/50"
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <div className="flex gap-1">
-                      {g.datas_confirmadas.map((d) => (
-                        <span
-                          key={d}
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                            d === '2026-12-04'
-                              ? 'bg-sky-400/20 text-sky-400'
-                              : 'bg-[#EC3986]/20 text-[#EC3986]'
-                          }`}
-                        >
-                          {d.slice(8)}/12
+                <div className="flex items-start gap-2.5">
+                  {showGuestArt && <ArtworkPreview artwork={g.imagem_trabalho} subjectName={g.nome} compact />}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex gap-1">
+                        {g.datas_confirmadas.map((d) => (
+                          <span
+                            key={d}
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                              d === '2026-12-04'
+                                ? 'bg-sky-400/20 text-sky-400'
+                                : 'bg-[#EC3986]/20 text-[#EC3986]'
+                            }`}
+                          >
+                            {d.slice(8)}/12
+                          </span>
+                        ))}
+                      </div>
+                      {g.valleyTable && (
+                        <span className="font-mono-code rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-slate-950">
+                          {g.valleyTable}
                         </span>
-                      ))}
+                      )}
                     </div>
-                    {g.valleyTable && (
-                      <span className="font-mono-code rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-slate-950">
-                        {g.valleyTable}
-                      </span>
+                    <h3 className="mt-1.5 text-sm font-extrabold">{g.nome}</h3>
+                    {g.descricao ? (
+                      <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-muted">
+                        {g.descricao}
+                      </p>
+                    ) : (
+                      <p className="mt-0.5 line-clamp-1 text-xs text-muted">
+                        {g.locais.slice(0, 2).join(' · ')}
+                      </p>
                     )}
                   </div>
-                  <h3 className="mt-2 text-sm font-extrabold">{g.nome}</h3>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-muted">
-                    {g.locais.slice(0, 2).join(' · ')}
-                  </p>
                 </div>
 
                 <div className="mt-2.5 flex items-center justify-between border-t border-slate-500/15 pt-2 text-[11px] font-semibold text-muted">
@@ -498,9 +578,11 @@ export function ExploreView({
                         ? 'Artists’ Valley'
                         : 'Line-up oficial'}
                   </span>
-                  {g.photoPricing && (
+                  {g.photoPricing ? (
                     <span className="font-extrabold text-amber-400">Foto/Autógrafo R$</span>
-                  )}
+                  ) : g.imagem_trabalho ? (
+                    <span className="text-[10px] font-bold text-sky-400">Ver obra →</span>
+                  ) : null}
                 </div>
               </button>
             ))}
@@ -508,9 +590,173 @@ export function ExploreView({
         </div>
       )}
 
-      {/* TAB 4: GUIA PRÁTICO, MAPA DE REFERÊNCIA & PREÇOS */}
+      {/* TAB 4: GUIA PRÁTICO, MAPA OFICIAL CCXP26, REGRAS & PREÇOS */}
       {subTab === 'guia' && (
         <div className="space-y-5">
+          {/* Interactive Official CCXP26 Pavilion Map (88 Pins!) */}
+          <OfficialVenueMap
+            focusPin={focusPin}
+            onClearFocus={onClearFocusPin}
+            onSelectDetail={onSelectDetail}
+            onJumpToValleyTable={onJumpToValleyTable}
+          />
+
+          {/* Official CCXP26 Rules & Survival Guide (Transcribed cleanly from official CCXP26 cards!) */}
+          <section className="surface-card rounded-3xl border p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display text-lg font-bold">Manual Oficial de Regras CCXP26</h2>
+                <p className="mt-0.5 text-xs text-muted">
+                  Orientações oficiais publicadas pela CCXP — confira antes de arrumar a mochila!
+                </p>
+              </div>
+              <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-[10px] font-black text-rose-400 uppercase">
+                Squeeze proibida!
+              </span>
+            </div>
+
+            <div className="no-scrollbar mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+              {(
+                [
+                  { id: 'proibido', label: 'O que NÃO levar', icon: Ban },
+                  { id: 'levar', label: 'O que levar', icon: ShieldCheck },
+                  { id: 'cosplay', label: 'Cosplay', icon: Sparkles },
+                  { id: 'pcd', label: 'PCD & Acesso', icon: Accessibility },
+                  { id: 'servicos', label: 'Serviços & Dicas', icon: Info }
+                ] as const
+              ).map((t) => {
+                const Icon = t.icon;
+                const active = rulesTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setRulesTab(t.id)}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                      active
+                        ? t.id === 'proibido'
+                          ? 'bg-rose-500 text-white shadow'
+                          : 'bg-sky-400 text-slate-950 shadow'
+                        : 'surface-subtle border text-muted hover:text-current'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-3">
+              {rulesTab === 'proibido' && (
+                <div className="space-y-3">
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                    <div>
+                      <div className="font-extrabold text-rose-400 uppercase">
+                        Atenção Crítica na Revista de Entrada
+                      </div>
+                      <p className="mt-0.5 leading-relaxed opacity-95">
+                        <strong>NÃO há guarda-volumes para itens barrados na revista!</strong> Deixe em casa{' '}
+                        <strong>squeezes</strong>, <strong>tupperware/potes rígidos</strong>,{' '}
+                        <strong>guarda-chuva</strong> e <strong>tripé/pau de selfie</strong> para não precisar descartar na porta.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid gap-1.5 sm:grid-cols-2">
+                    {OFFICIAL_PROHIBITED_LIST.map((item) => (
+                      <div
+                        key={item}
+                        className="surface-subtle flex items-start gap-2 rounded-xl border border-rose-500/15 px-3 py-2 text-xs"
+                      >
+                        <Ban className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {rulesTab === 'levar' && (
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {OFFICIAL_BRING_LIST.map((item) => (
+                    <div key={item.title} className="surface-subtle rounded-2xl border p-3 text-xs">
+                      <div className="font-extrabold">{item.title}</div>
+                      <p className="mt-0.5 leading-relaxed text-muted">{item.note}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {rulesTab === 'cosplay' && (
+                <div className="space-y-2">
+                  {OFFICIAL_COSPLAY_RULES.map((rule) => (
+                    <div key={rule} className="surface-subtle flex items-start gap-2.5 rounded-xl border p-3 text-xs">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-purple-400" />
+                      <span className="leading-relaxed">{rule}</span>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => onJumpToVenuePin(7)}
+                    className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-extrabold text-white"
+                  >
+                    <MapPin className="h-3.5 w-3.5" /> Localizar Camarins Cosplay / Coshelp (Pin 7)
+                  </button>
+                </div>
+              )}
+
+              {rulesTab === 'pcd' && (
+                <div className="space-y-2">
+                  {OFFICIAL_PCD_INFO.map((info) => (
+                    <div key={info} className="surface-subtle flex items-start gap-2.5 rounded-xl border p-3 text-xs">
+                      <Accessibility className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                      <span className="leading-relaxed">{info}</span>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => onJumpToVenuePin(3)}
+                    className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-extrabold text-slate-950"
+                  >
+                    <MapPin className="h-3.5 w-3.5" /> Localizar Entrada Preferencial (Pin 3)
+                  </button>
+                </div>
+              )}
+
+              {rulesTab === 'servicos' && (
+                <div className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="surface-subtle rounded-2xl border p-3.5 text-xs">
+                      <div className="font-extrabold text-sky-400 uppercase">Piso Térreo</div>
+                      <ul className="mt-2 space-y-1 text-muted">
+                        {OFFICIAL_SERVICES_TERREO.map((s) => (
+                          <li key={s}>• {s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="surface-subtle rounded-2xl border border-violet-400/30 p-3.5 text-xs">
+                      <div className="font-extrabold text-violet-400 uppercase">Mezanino (Portão 4)</div>
+                      <ul className="mt-2 space-y-1 text-muted">
+                        {OFFICIAL_SERVICES_MEZANINO.map((s) => (
+                          <li key={s}>• {s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="surface-subtle rounded-2xl border p-3.5 text-xs">
+                    <div className="font-extrabold text-amber-400 uppercase">Dicas Durante o Evento</div>
+                    <ul className="mt-2 space-y-1.5 text-muted">
+                      {OFFICIAL_EVENT_TIPS.map((t) => (
+                        <li key={t}>• {t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+
           {/* Venue & Opening Hours */}
           <section className="surface-card rounded-3xl border p-5">
             <h1 className="font-display text-xl font-bold">Localização, Acesso & Horários</h1>
@@ -554,6 +800,13 @@ export function ExploreView({
               >
                 <MapPin className="h-3.5 w-3.5 text-[#EC3986]" /> Abrir no Waze
               </a>
+              <button
+                type="button"
+                onClick={() => onJumpToVenuePin(5)}
+                className="surface-subtle inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold text-sky-400"
+              >
+                <MapPin className="h-3.5 w-3.5" /> Transfer Metrô (Pin 5)
+              </button>
               <a
                 href="https://ccxp.com.br/app-ccxp/"
                 target="_blank"
@@ -567,69 +820,42 @@ export function ExploreView({
 
           {/* Confirmed CCXP26 Booth Coordinates */}
           <section className="surface-card rounded-3xl border p-5">
-            <h2 className="font-display text-lg font-bold">Endereços Confirmados na CCXP26</h2>
+            <h2 className="font-display text-lg font-bold">Pontos de Referência Rápida na CCXP26</h2>
             <p className="mt-0.5 text-xs text-muted">
-              Pontos de referência com setor/rua já divulgados para a edição 2026:
+              Toque em qualquer card para abrir a marca ou no Pin para centralizar no mapa oficial:
             </p>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {CONFIRMED_LANDMARKS.map((lm) => (
-                <button
+                <div
                   key={lm.name}
-                  type="button"
-                  onClick={() => lm.orgId && onSelectDetail({ type: 'org', id: lm.orgId })}
-                  className="surface-subtle rounded-2xl border p-3.5 text-left transition hover:border-sky-400/50"
+                  className="surface-subtle flex flex-col justify-between rounded-2xl border p-3.5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold">{lm.name}</span>
-                    <span className="font-mono-code rounded-lg bg-sky-400/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
-                      {lm.location}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{lm.details}</p>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => lm.orgId && onSelectDetail({ type: 'org', id: lm.orgId })}
+                    className="text-left"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-extrabold">{lm.name}</span>
+                      <span className="font-mono-code rounded-lg bg-sky-400/15 px-2 py-0.5 text-[11px] font-bold text-sky-400">
+                        {lm.location}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{lm.details}</p>
+                  </button>
+                  {lm.mapPinId && (
+                    <div className="mt-2 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => onJumpToVenuePin(lm.mapPinId!)}
+                        className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#EC3986] hover:underline"
+                      >
+                        <MapPin className="h-3 w-3" /> Ver Pin {lm.mapPinId} no mapa ↑
+                      </button>
+                    </div>
+                  )}
+                </div>
               ))}
-            </div>
-          </section>
-
-          {/* Reference Pavilion Map (CCXP25 with clear disclaimer) */}
-          <section className="surface-card rounded-3xl border p-5">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <h2 className="font-display text-lg font-bold">Orientação do Pavilhão (Mapa de Referência)</h2>
-                <p className="mt-0.5 text-xs text-muted">
-                  A planta geral da CCXP26 ainda não teve publicação confirmada. Use esta planta da edição anterior como referência da distribuição clássica do São Paulo Expo (Magic Market à esquerda, Estúdios no centro, Artists’ Valley na frente, Palco Thunder à direita).
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMapZoomOpen(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#EC3986] px-3 py-2 text-xs font-extrabold text-white"
-              >
-                <ZoomIn className="h-4 w-4" /> Ampliar Mapa
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMapZoomOpen(true)}
-              className="mt-3 block w-full overflow-hidden rounded-2xl border border-slate-500/25 bg-[#FAF9F5]"
-            >
-              <img
-                src="/assets/ccxp25-mapa-ref.jpg"
-                alt="Planta de referência da CCXP no São Paulo Expo"
-                className="w-full object-contain"
-                loading="lazy"
-              />
-            </button>
-
-            <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => onJumpToValleyTable('F01-02')}
-                className="rounded-xl bg-[#152E96] px-3.5 py-2 font-extrabold text-white"
-              >
-                Abrir Mapa Oficial 2026 do Artists’ Valley →
-              </button>
             </div>
           </section>
 
@@ -648,7 +874,7 @@ export function ExploreView({
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950"
               >
-                <Ticket className="h-3.5 w-3.5" /> Reservar na Mundo Ticket <ExternalLink className="h-3 w-3" />
+                <Ticket className="h-3.5 w-3.5" /> Reservar na Mundo Ticket <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
 
@@ -661,6 +887,9 @@ export function ExploreView({
                       {p.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
                     </span>
                   </div>
+                  {p.descricao && (
+                    <p className="mt-1 text-[11px] leading-relaxed text-muted">{p.descricao}</p>
+                  )}
                   <div className="mt-2 space-y-1 text-xs">
                     {Object.entries(p.valores_divulgados).map(([mode, price]) => (
                       <div key={mode} className="flex items-center justify-between gap-2">
@@ -693,7 +922,7 @@ export function ExploreView({
           {/* Survival Packing Checklist */}
           <section className="surface-card rounded-3xl border p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold">Checklist de Sobrevivência CCXP</h2>
+              <h2 className="font-display text-lg font-bold">Checklist de Sobrevivência CCXP26</h2>
               <span className="font-mono-code text-xs font-extrabold text-emerald-400">
                 {planner.checklist.filter((c) => c.done).length}/{planner.checklist.length}
               </span>
@@ -730,7 +959,7 @@ export function ExploreView({
               Fontes e data da base ({METADADOS.versao} • {Object.keys(FONTES).length} fontes consultadas)
             </summary>
             <p className="mt-2 leading-relaxed text-muted">
-              Base consolidada em 28/11/2026 com a grade oficial da CCXP, listas numérica e alfabética do Artists’ Valley, catálogo de experiências, marcas e anúncios confirmados. Sujeito a alterações de última hora pela organização.
+              Base atualizada com descrições completas, 211 convidados, mapa oficial CCXP26 (88 pontos numerados), regras oficiais de entrada e referências visuais externas dos artistas. Sujeito a alterações de última hora pela organização.
             </p>
             <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
               {Object.entries(FONTES)
@@ -749,58 +978,6 @@ export function ExploreView({
                 ))}
             </div>
           </details>
-        </div>
-      )}
-
-      {/* Fullscreen Zoomable Venue Reference Map Modal */}
-      {mapZoomOpen && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col bg-black/95 p-3 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mapa de referência ampliado"
-        >
-          <div className="flex items-center justify-between gap-2 pb-2 text-white">
-            <div>
-              <div className="text-sm font-extrabold">Planta de Referência • São Paulo Expo</div>
-              <div className="text-[11px] text-slate-400">
-                Deslize para explorar o pavilhão • Referência CCXP25 (planta geral CCXP26 ainda não publicada)
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setRefMapWidth((w) => Math.max(1000, w - 350))}
-                className="rounded-xl bg-white/15 p-2 text-white"
-                aria-label="Reduzir zoom do mapa"
-              >
-                <Minus className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setRefMapWidth((w) => Math.min(3200, w + 350))}
-                className="rounded-xl bg-white/15 p-2 text-white"
-                aria-label="Aumentar zoom do mapa"
-              >
-                <Plus className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setMapZoomOpen(false)}
-                className="rounded-xl bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white"
-              >
-                Fechar ✕
-              </button>
-            </div>
-          </div>
-          <div className="flex-1 overflow-auto rounded-2xl bg-[#FAF9F5]">
-            <img
-              src="/assets/ccxp25-mapa-ref.jpg"
-              alt="Mapa de referência ampliado"
-              className="h-auto max-w-none"
-              style={{ width: `${refMapWidth}px` }}
-            />
-          </div>
         </div>
       )}
     </div>

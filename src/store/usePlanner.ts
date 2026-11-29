@@ -1,4 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import {
+  ACTIVATIONS_BY_ID,
+  ALL_SESSIONS,
+  ARTISTS_BY_ID,
+  ORGANIZATIONS_BY_ID,
+  SESSIONS_BY_ID
+} from '../data/ccxpData';
 import type { EventDayId } from '../types/ccxp';
 
 export interface ChecklistItem {
@@ -26,13 +33,54 @@ export interface PlannerState {
 const STORAGE_KEY = 'ccxp26_guia_planner_v1';
 
 const DEFAULT_CHECKLIST: ChecklistItem[] = [
-  { id: 'credencial', label: 'Credencial CCXP26 + Documento com foto', tip: 'Obrigatório na entrada e em ativações +18 (ex: Grey’s Anatomy).', done: false },
-  { id: 'powerbank', label: 'Power Bank carregado + cabo', tip: 'Há carregadores na zona Audible, mas levar o seu salva o dia.', done: false },
-  { id: 'agua', label: 'Garrafa d’água reutilizável', tip: 'Abasteça de graça nos Pontos de Hidratação do pavilhão.', done: false },
-  { id: 'tubo', label: 'Tubo rígido ou pasta para prints/HQs', tip: 'Essencial para proteger compras no Artists’ Valley.', done: false },
-  { id: 'pagamento', label: 'Cartão BB Visa / Pix / Dinheiro trocado', tip: 'BB Visa dá 10% na CCXP Store; alguns artistas preferem Pix/dinheiro.', done: false },
-  { id: 'reservas', label: 'Prints das reservas (Mundo Ticket / HBO Max)', tip: 'Sinal de celular oscila lá dentro — salve os QR Codes offline!', done: false },
-  { id: 'calcado', label: 'Tênis muito confortável + casaco leve', tip: 'São 9 a 10 horas andando e o ar-condicionado nos palcos é forte.', done: false }
+  {
+    id: 'credencial',
+    label: 'Credencial CCXP26 + Documento com foto',
+    tip: 'Obrigatório na entrada e em ativações +18 (ex: Grey’s Anatomy).',
+    done: false
+  },
+  {
+    id: 'powerbank',
+    label: 'Power Bank carregado + cabo extra',
+    tip: 'Há pontos na Zona de Descanso Audible (Pin 52), mas levar o seu salva o dia.',
+    done: false
+  },
+  {
+    id: 'agua',
+    label: 'Garrafa plástica descartável ou copinho (SEM squeeze!)',
+    tip: 'Regra oficial CCXP26: squeezes NÃO são permitidas! Reabasteça de graça nos Pontos de Hidratação.',
+    done: false
+  },
+  {
+    id: 'tubo',
+    label: 'Tubo/pasta p/ prints + sacolinhas extras',
+    tip: 'Protege compras no Artists’ Valley e brindes. Não leve potes rígidos (tupperware).',
+    done: false
+  },
+  {
+    id: 'pagamento',
+    label: 'Cartão BB Visa / Pix / Dinheiro trocado',
+    tip: 'BB Visa dá 10% na CCXP Store; alguns artistas preferem Pix/dinheiro.',
+    done: false
+  },
+  {
+    id: 'reservas',
+    label: 'Prints das reservas (Mundo Ticket / HBO Max)',
+    tip: 'Sinal de celular oscila lá dentro — salve os QR Codes offline!',
+    done: false
+  },
+  {
+    id: 'calcado',
+    label: 'Tênis confortável + casaco leve + snacks leves',
+    tip: 'Frutas/barrinhas em embalagem flexível. Sem guarda-chuva, cadeira ou tripé/pau de selfie!',
+    done: false
+  },
+  {
+    id: 'higiene',
+    label: 'Álcool em gel, desodorante, lenços e remédios pessoais',
+    tip: 'Inclua remédio para dor de cabeça/enjoo; há Posto Médico e Sala de Descompressão no térreo.',
+    done: false
+  }
 ];
 
 const DEFAULT_STATE: PlannerState = {
@@ -50,9 +98,42 @@ const DEFAULT_STATE: PlannerState = {
   theme: 'dark'
 };
 
+const REPLACED_SESSION_MAP = new Map<string, string>();
+for (const s of ALL_SESSIONS) {
+  if (s.substitui_id) {
+    REPLACED_SESSION_MAP.set(s.substitui_id, s.id);
+  }
+}
+
 function sanitizeStringArray(val: unknown): string[] {
   if (!Array.isArray(val)) return [];
   return Array.from(new Set(val.filter((x): x is string => typeof x === 'string' && x.length > 0)));
+}
+
+function sanitizeSessionIds(val: unknown): string[] {
+  const raw = sanitizeStringArray(val);
+  const mapped = raw
+    .map((id) => REPLACED_SESSION_MAP.get(id) ?? id)
+    .filter((id) => Boolean(SESSIONS_BY_ID[id]));
+  return Array.from(new Set(mapped));
+}
+
+function sanitizeExistingIds(val: unknown, lookup: Record<string, unknown>): string[] {
+  return sanitizeStringArray(val).filter((id) => Boolean(lookup[id]));
+}
+
+function migrateChecklist(savedList: ChecklistItem[] | undefined): ChecklistItem[] {
+  if (!Array.isArray(savedList) || savedList.length === 0) return DEFAULT_CHECKLIST;
+  const doneById = new Map<string, boolean>();
+  for (const item of savedList) {
+    if (item && typeof item.id === 'string') {
+      doneById.set(item.id, Boolean(item.done));
+    }
+  }
+  return DEFAULT_CHECKLIST.map((def) => ({
+    ...def,
+    done: doneById.get(def.id) ?? false
+  }));
 }
 
 function loadInitialState(): PlannerState {
@@ -62,21 +143,18 @@ function loadInitialState(): PlannerState {
     const parsed = JSON.parse(raw) as Partial<PlannerState>;
     return {
       ...DEFAULT_STATE,
-      savedSessions: sanitizeStringArray(parsed.savedSessions),
-      doneSessions: sanitizeStringArray(parsed.doneSessions),
-      savedArtists: sanitizeStringArray(parsed.savedArtists),
-      visitedArtists: sanitizeStringArray(parsed.visitedArtists),
-      savedActivations: sanitizeStringArray(parsed.savedActivations),
-      doneActivations: sanitizeStringArray(parsed.doneActivations),
-      savedOrgs: sanitizeStringArray(parsed.savedOrgs),
+      savedSessions: sanitizeSessionIds(parsed.savedSessions),
+      doneSessions: sanitizeSessionIds(parsed.doneSessions),
+      savedArtists: sanitizeExistingIds(parsed.savedArtists, ARTISTS_BY_ID),
+      visitedArtists: sanitizeExistingIds(parsed.visitedArtists, ARTISTS_BY_ID),
+      savedActivations: sanitizeExistingIds(parsed.savedActivations, ACTIVATIONS_BY_ID),
+      doneActivations: sanitizeExistingIds(parsed.doneActivations, ACTIVATIONS_BY_ID),
+      savedOrgs: sanitizeExistingIds(parsed.savedOrgs, ORGANIZATIONS_BY_ID),
       gincanaStamps: sanitizeStringArray(parsed.gincanaStamps),
       notes: typeof parsed.notes === 'string' ? parsed.notes : '',
       meetingPoint: typeof parsed.meetingPoint === 'string' ? parsed.meetingPoint : '',
       theme: parsed.theme === 'light' ? 'light' : 'dark',
-      checklist:
-        Array.isArray(parsed.checklist) && parsed.checklist.length > 0
-          ? parsed.checklist
-          : DEFAULT_CHECKLIST
+      checklist: migrateChecklist(parsed.checklist)
     };
   } catch {
     return DEFAULT_STATE;
@@ -181,13 +259,13 @@ export function usePlanner() {
       if (!parsed || typeof parsed !== 'object') return false;
       setState((prev) => ({
         ...prev,
-        savedSessions: Array.isArray(parsed.savedSessions) ? sanitizeStringArray(parsed.savedSessions) : prev.savedSessions,
-        doneSessions: Array.isArray(parsed.doneSessions) ? sanitizeStringArray(parsed.doneSessions) : prev.doneSessions,
-        savedArtists: Array.isArray(parsed.savedArtists) ? sanitizeStringArray(parsed.savedArtists) : prev.savedArtists,
-        visitedArtists: Array.isArray(parsed.visitedArtists) ? sanitizeStringArray(parsed.visitedArtists) : prev.visitedArtists,
-        savedActivations: Array.isArray(parsed.savedActivations) ? sanitizeStringArray(parsed.savedActivations) : prev.savedActivations,
-        doneActivations: Array.isArray(parsed.doneActivations) ? sanitizeStringArray(parsed.doneActivations) : prev.doneActivations,
-        savedOrgs: Array.isArray(parsed.savedOrgs) ? sanitizeStringArray(parsed.savedOrgs) : prev.savedOrgs,
+        savedSessions: Array.isArray(parsed.savedSessions) ? sanitizeSessionIds(parsed.savedSessions) : prev.savedSessions,
+        doneSessions: Array.isArray(parsed.doneSessions) ? sanitizeSessionIds(parsed.doneSessions) : prev.doneSessions,
+        savedArtists: Array.isArray(parsed.savedArtists) ? sanitizeExistingIds(parsed.savedArtists, ARTISTS_BY_ID) : prev.savedArtists,
+        visitedArtists: Array.isArray(parsed.visitedArtists) ? sanitizeExistingIds(parsed.visitedArtists, ARTISTS_BY_ID) : prev.visitedArtists,
+        savedActivations: Array.isArray(parsed.savedActivations) ? sanitizeExistingIds(parsed.savedActivations, ACTIVATIONS_BY_ID) : prev.savedActivations,
+        doneActivations: Array.isArray(parsed.doneActivations) ? sanitizeExistingIds(parsed.doneActivations, ACTIVATIONS_BY_ID) : prev.doneActivations,
+        savedOrgs: Array.isArray(parsed.savedOrgs) ? sanitizeExistingIds(parsed.savedOrgs, ORGANIZATIONS_BY_ID) : prev.savedOrgs,
         gincanaStamps: Array.isArray(parsed.gincanaStamps) ? sanitizeStringArray(parsed.gincanaStamps) : prev.gincanaStamps,
         notes: typeof parsed.notes === 'string' ? parsed.notes : prev.notes,
         meetingPoint: typeof parsed.meetingPoint === 'string' ? parsed.meetingPoint : prev.meetingPoint

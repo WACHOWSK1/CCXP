@@ -81,8 +81,11 @@ html.light .surface-card .text-rose-400 {
   color: #BE123C;
 }
 
-html.light .surface-card .text-purple-300 {
-  color: #7E22CE;
+html.light .surface-card .text-purple-300,
+html.light .surface-card .text-purple-400,
+html.light .surface-card .text-violet-300,
+html.light .surface-card .text-violet-400 {
+  color: #6D28D9;
 }
 
 html.light .surface-card .text-indigo-300 {

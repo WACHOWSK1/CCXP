@@ -4,6 +4,7 @@ import { BottomNav } from './components/shared/BottomNav';
 import { DetailSheet, type DetailSelection } from './components/shared/DetailSheet';
 import { GlobalSearchModal } from './components/shared/GlobalSearchModal';
 import { InstallPwaModal } from './components/shared/InstallPwaModal';
+import { type VenuePinFocusTarget } from './components/map/OfficialVenueMap';
 import { type TableFocusTarget } from './components/valley/ValleyMap';
 import { type ActivationFilterValue, ExploreView } from './components/views/ExploreView';
 import { ItineraryView } from './components/views/ItineraryView';
@@ -42,6 +43,7 @@ export default function App() {
   const [exploreSubTab, setExploreSubTab] = useState<ExploreSubTab>('ativacoes');
   const [exploreAccessFilter, setExploreAccessFilter] = useState<ActivationFilterValue>('all');
   const [valleyFocus, setValleyFocus] = useState<TableFocusTarget | null>(null);
+  const [venuePinFocus, setVenuePinFocus] = useState<VenuePinFocusTarget | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [detail, setDetail] = useState<DetailSelection>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -103,6 +105,12 @@ export default function App() {
     setValleyFocus({ mesa, nonce: Date.now() });
     setActiveTab('valley');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleJumpToVenuePin = useCallback((pinId: number) => {
+    setVenuePinFocus({ pinId, nonce: Date.now() });
+    setActiveTab('explorar');
+    setExploreSubTab('guia');
   }, []);
 
   const savedBadgeCount =
@@ -180,6 +188,9 @@ export default function App() {
             onToggleChecklist={toggleChecklist}
             onSelectDetail={setDetail}
             onJumpToValleyTable={handleJumpToValleyTable}
+            focusPin={venuePinFocus}
+            onClearFocusPin={() => setVenuePinFocus(null)}
+            onJumpToVenuePin={handleJumpToVenuePin}
           />
         )}
 
@@ -217,6 +228,7 @@ export default function App() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelect={setDetail}
+        onJumpToVenuePin={handleJumpToVenuePin}
       />
 
       <DetailSheet
@@ -224,6 +236,7 @@ export default function App() {
         onClose={() => setDetail(null)}
         onSelect={setDetail}
         onJumpToValleyTable={handleJumpToValleyTable}
+        onJumpToVenuePin={handleJumpToVenuePin}
         planner={planner}
         onToggleSavedSession={toggleSavedSession}
         onToggleDoneSession={toggleDoneSession}

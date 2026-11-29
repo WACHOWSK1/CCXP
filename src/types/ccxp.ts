@@ -15,6 +15,13 @@ export interface PersonRef {
   perfil_url?: string | null;
 }
 
+export interface ArtworkImage {
+  url: string;
+  fonte_url: string | null;
+  legenda: string | null;
+  fonte_tipo?: string;
+}
+
 export interface RawSession {
   id: string;
   origem: string;
@@ -26,6 +33,8 @@ export interface RawSession {
   mesa_sessao: string | null;
   titulo: string;
   titulo_na_grade: string | null;
+  descricao?: string | null;
+  substitui_id?: string | null;
   status: string;
   convidados: PersonRef[];
   convidados_em_texto: string | null;
@@ -61,6 +70,7 @@ export interface RawArtist {
   tipo_na_lista: 'expositor_do_valley' | 'convidado';
   datas_confirmadas: string[];
   status: 'datas_confirmadas' | 'datas_pendentes' | 'fora_do_recorte';
+  descricao?: string | null;
   nota: string | null;
   generos: string[];
   perfil_url: string | null;
@@ -68,6 +78,8 @@ export interface RawArtist {
   pagina_lista_numerica: number | null;
   pagina_lista_alfabetica: number | null;
   fontes: string[];
+  imagem_trabalho?: ArtworkImage | null;
+  status_imagem_trabalho?: string;
 }
 
 export interface ArtistItem extends RawArtist {
@@ -87,10 +99,13 @@ export interface RawActivation {
   marca: string;
   titulo: string;
   resumo: string;
+  descricao?: string | null;
   datas_confirmadas: string[];
   status: string;
   local: string | null;
+  local_relacionado?: string | null;
   acesso: string | null;
+  reserva_url?: string | null;
   horarios: string[];
   tipos: string[];
   fontes: string[];
@@ -135,7 +150,10 @@ export interface RawGuest {
   artista_valley_id: string | null;
   fontes: string[];
   origem: string;
+  descricao?: string | null;
   nota: string | null;
+  imagem_trabalho?: ArtworkImage | null;
+  status_imagem_trabalho?: string;
 }
 
 export interface GuestItem extends RawGuest {
@@ -149,6 +167,7 @@ export interface PhotoPricingItem {
   sessao: string;
   datas_confirmadas: string[];
   valores_divulgados: Record<string, string>;
+  descricao?: string | null;
   fontes: string[];
   reserva_url: string;
 }

@@ -201,8 +201,14 @@ export function ScheduleView({
               {s.titulo}
             </h3>
 
+            {s.descricao && (
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                {s.descricao}
+              </p>
+            )}
+
             {s.participantsList.length > 0 && (
-              <p className="mt-1 line-clamp-2 text-xs text-muted">
+              <p className="mt-1 line-clamp-1 text-[11px] font-semibold text-sky-400/90">
                 {s.participantsList.join(' • ')}
               </p>
             )}

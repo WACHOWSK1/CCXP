@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
   CheckCircle2,
+  Image as ImageIcon,
   List,
   Map as MapIcon,
   MapPin,
@@ -18,6 +19,7 @@ import {
   VALLEY_TOP_GENRES
 } from '../../data/ccxpData';
 import type { PlannerState } from '../../store/usePlanner';
+import { ArtworkPreview } from '../shared/ArtworkPreview';
 import type { DetailSelection } from '../shared/DetailSheet';
 import { type TableFocusTarget, ValleyMap } from '../valley/ValleyMap';
 
@@ -48,6 +50,7 @@ export function ValleyView({
   const [rowFilter, setRowFilter] = useState<string>('all');
   const [genreFilter, setGenreFilter] = useState<string>('all');
   const [visibleLimit, setVisibleLimit] = useState(60);
+  const [showCardArt, setShowCardArt] = useState(false);
 
   // Switch automatically to Map whenever a table jump is triggered (even if user was in List view)
   useEffect(() => {
@@ -79,6 +82,7 @@ export function ValleyView({
     });
   }, [search, filter, rowFilter, genreFilter, planner.savedArtists, planner.visitedArtists]);
 
+  const guestArtistCount = useMemo(() => ALL_ARTISTS.filter((a) => a.isGuest).length, []);
   const gincanaDoneCount = planner.gincanaStamps.length;
 
   return (
@@ -238,8 +242,8 @@ export function ValleyView({
             {(
               [
                 { id: 'all', label: `Todos (${ALL_ARTISTS.length})` },
-                { id: 'guests', label: 'Convidados ★ (46)' },
-                { id: 'gincana', label: 'Gincana (6)' },
+                { id: 'guests', label: `Convidados ★ (${guestArtistCount})` },
+                { id: 'gincana', label: `Gincana (${GINCANA_TABLES.length})` },
                 { id: 'saved', label: `Minha Lista (${planner.savedArtists.length})` },
                 { id: 'remaining', label: 'Faltam Visitar' }
               ] as const
@@ -273,7 +277,7 @@ export function ValleyView({
                     setSearch(e.target.value);
                     setVisibleLimit(60);
                   }}
-                  placeholder="Nome do artista, mesa (ex: N29) ou estilo..."
+                  placeholder="Nome, mesa (ex: N29), obra (ex: Spawn, Batman) ou estilo..."
                   className="w-full bg-transparent text-xs font-medium outline-none placeholder:text-slate-500 sm:text-sm"
                 />
                 {search && (
@@ -328,8 +332,23 @@ export function ValleyView({
             </div>
           </div>
 
-          <div className="text-xs font-semibold text-muted">
-            Mostrando {Math.min(visibleLimit, filteredArtists.length)} de {filteredArtists.length} artistas (ordenados por fileira A → N)
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-semibold text-muted">
+              Mostrando {Math.min(visibleLimit, filteredArtists.length)} de {filteredArtists.length} artistas (fileiras A → N)
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowCardArt((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                showCardArt
+                  ? 'bg-sky-400 text-slate-950'
+                  : 'surface-card border text-muted hover:text-current'
+              }`}
+              title="Exibe miniaturas externas direto dos servidores da CCXP (sem gastar banda da hospedagem)"
+            >
+              <ImageIcon className="h-3.5 w-3.5" />
+              {showCardArt ? 'Miniaturas: ON' : 'Ver miniaturas (Wi-Fi)'}
+            </button>
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-2">
@@ -346,45 +365,53 @@ export function ValleyView({
                   <button
                     type="button"
                     onClick={() => onSelectDetail({ type: 'artist', id: a.id })}
-                    className="min-w-0 flex-1 text-left"
+                    className="flex min-w-0 flex-1 items-start gap-3 text-left"
                   >
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`font-mono-code rounded-lg px-2 py-0.5 text-xs font-black ${
-                          a.isGuest
-                            ? 'bg-amber-400 text-slate-950'
-                            : 'bg-sky-500/20 text-sky-400 ring-1 ring-sky-400/30'
-                        }`}
-                      >
-                        {a.mesa}
-                      </span>
-                      {a.isGuest && (
-                        <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold text-amber-400">
-                          <Star className="h-3 w-3 fill-current" /> Convidado
+                    {showCardArt && <ArtworkPreview artwork={a.imagem_trabalho} subjectName={a.nome} compact />}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`font-mono-code rounded-lg px-2 py-0.5 text-xs font-black ${
+                            a.isGuest
+                              ? 'bg-amber-400 text-slate-950'
+                              : 'bg-sky-500/20 text-sky-400 ring-1 ring-sky-400/30'
+                          }`}
+                        >
+                          {a.mesa}
                         </span>
+                        {a.isGuest && (
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold text-amber-400">
+                            <Star className="h-3 w-3 fill-current" /> Convidado
+                          </span>
+                        )}
+                        {a.isGincana && (
+                          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+                            Gincana
+                          </span>
+                        )}
+                        {a.status === 'fora_do_recorte' && (
+                          <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-400">
+                            Só 03/12
+                          </span>
+                        )}
+                        {a.status === 'datas_pendentes' && (
+                          <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-400">
+                            Dia pendente
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-1.5 truncate text-sm font-extrabold">{a.nome}</h3>
+                      {a.descricao && (
+                        <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                          {a.descricao}
+                        </p>
                       )}
-                      {a.isGincana && (
-                        <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
-                          Gincana
-                        </span>
-                      )}
-                      {a.status === 'fora_do_recorte' && (
-                        <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-400">
-                          Só 03/12
-                        </span>
-                      )}
-                      {a.status === 'datas_pendentes' && (
-                        <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-400">
-                          Dia pendente
-                        </span>
+                      {a.generos.length > 0 && (
+                        <p className="mt-1 truncate text-[11px] font-semibold text-sky-400/80">
+                          {a.generos.slice(0, 4).join(' · ')}
+                        </p>
                       )}
                     </div>
-                    <h3 className="mt-1.5 truncate text-sm font-extrabold">{a.nome}</h3>
-                    {a.generos.length > 0 && (
-                      <p className="mt-0.5 truncate text-xs text-muted">
-                        {a.generos.slice(0, 4).join(' · ')}
-                      </p>
-                    )}
                   </button>
 
                   <div className="flex shrink-0 items-center gap-1.5">

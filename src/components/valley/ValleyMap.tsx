@@ -179,6 +179,7 @@ function buildValleyLayout(): {
 }
 
 const LAYOUT = buildValleyLayout();
+const GUEST_ARTIST_COUNT = ALL_ARTISTS.filter((a) => a.isGuest).length;
 const SVG_W = 2460;
 const SVG_H = 468;
 
@@ -620,7 +621,7 @@ export function ValleyMap({
       {/* Compact Legend */}
       <div className="surface-card flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border px-3.5 py-2.5 text-[11px] font-semibold">
         <span className="flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#FFBA00]" /> Convidado (46)
+          <span className="h-3 w-3 rounded bg-[#FFBA00]" /> Convidado ({GUEST_ARTIST_COUNT})
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-3 w-3 rounded border border-sky-400 bg-[#1E40AF]" /> Expositor

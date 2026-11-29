@@ -11,12 +11,14 @@ import {
   getStageStyle,
   normalizeText
 } from '../../data/ccxpData';
+import { getMapPinsForOrg, MAP_GROUP_META, OFFICIAL_MAP_PINS } from '../../data/map26';
 import type { DetailSelection } from './DetailSheet';
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelect: (sel: DetailSelection) => void;
+  onJumpToVenuePin: (pinId: number) => void;
 }
 
 const QUICK_SUGGESTIONS = [
@@ -24,7 +26,7 @@ const QUICK_SUGGESTIONS = [
   'Stallone',
   'Harry Potter',
   'One Piece',
-  'John Romita',
+  'Nintendo',
   'Capcom',
   'Panini',
   'Gincana do Carimbo',
@@ -32,7 +34,12 @@ const QUICK_SUGGESTIONS = [
   'Inio Asano'
 ];
 
-export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchModalProps) {
+export function GlobalSearchModal({
+  isOpen,
+  onClose,
+  onSelect,
+  onJumpToVenuePin
+}: GlobalSearchModalProps) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -66,7 +73,10 @@ export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchMod
       artists: ALL_ARTISTS.filter((a) => matches(a.searchBlob)).slice(0, 8),
       activations: ALL_ACTIVATIONS.filter((a) => matches(a.searchBlob)).slice(0, 8),
       orgs: ALL_ORGANIZATIONS.filter((o) => matches(o.searchBlob)).slice(0, 6),
-      guests: ALL_GUESTS.filter((g) => matches(g.searchBlob)).slice(0, 6)
+      guests: ALL_GUESTS.filter((g) => matches(g.searchBlob)).slice(0, 6),
+      mapPins: OFFICIAL_MAP_PINS.filter((p) =>
+        matches(normalizeText([String(p.id), `pin ${p.id}`, p.name, ...(p.aliases || [])].join(' ')))
+      ).slice(0, 6)
     };
   }, [query]);
 
@@ -77,7 +87,8 @@ export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchMod
       results.artists.length +
       results.activations.length +
       results.orgs.length +
-      results.guests.length
+      results.guests.length +
+      results.mapPins.length
     : 0;
 
   return (
@@ -175,7 +186,7 @@ export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchMod
                           <div className="truncate text-sm font-bold">{g.nome}</div>
                           <div className="truncate text-xs text-muted">
                             {g.valleyTable ? `Mesa ${g.valleyTable} • ` : ''}
-                            {g.locais.slice(0, 2).join(' · ')}
+                            {g.descricao || g.locais.slice(0, 2).join(' · ')}
                           </div>
                         </div>
                         <span className="shrink-0 rounded-full bg-[#EC3986]/15 px-2 py-0.5 text-[11px] font-bold text-[#EC3986]">
@@ -214,6 +225,9 @@ export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchMod
                               <span>•</span>
                               <span>{st.shortName}</span>
                             </div>
+                            {s.descricao && (
+                              <div className="mt-0.5 line-clamp-1 text-[11px] text-muted">{s.descricao}</div>
+                            )}
                           </div>
                         </button>
                       );
@@ -241,8 +255,7 @@ export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchMod
                         <div className="min-w-0">
                           <div className="truncate text-sm font-bold">{a.nome}</div>
                           <div className="truncate text-xs text-muted">
-                            {a.isGuest ? 'Artista Convidado • ' : ''}
-                            {a.generos.slice(0, 3).join(', ') || `Fileira ${a.fileira}`}
+                            {a.descricao || `${a.isGuest ? 'Artista Convidado • ' : ''}${a.generos.slice(0, 3).join(', ') || `Fileira ${a.fileira}`}`}
                           </div>
                         </div>
                         <span
@@ -304,27 +317,74 @@ export function GlobalSearchModal({ isOpen, onClose, onSelect }: GlobalSearchMod
                     <Store className="h-3.5 w-3.5" /> Lojas & Marcas ({results.orgs.length})
                   </h3>
                   <div className="space-y-1.5">
-                    {results.orgs.map((o) => (
+                    {results.orgs.map((o) => {
+                      const pins = getMapPinsForOrg(o.id);
+                      return (
+                        <button
+                          key={o.id}
+                          type="button"
+                          onClick={() => {
+                            onSelect({ type: 'org', id: o.id });
+                            onClose();
+                          }}
+                          className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-purple-400/50"
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-bold">{o.nome}</div>
+                            <div className="truncate text-xs text-muted">
+                              {o.descricao || o.local || o.categoria}
+                            </div>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {pins[0] && (
+                              <span className="font-mono-code rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold text-sky-400">
+                                Pin {pins[0].id}
+                              </span>
+                            )}
+                            {o.hasSales && (
+                              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">
+                                Loja
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {results.mapPins.length > 0 && (
+                <section>
+                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-sky-400 uppercase">
+                    <MapPin className="h-3.5 w-3.5" /> Mapa Oficial CCXP26 ({results.mapPins.length})
+                  </h3>
+                  <div className="space-y-1.5">
+                    {results.mapPins.map((pin) => (
                       <button
-                        key={o.id}
+                        key={pin.id}
                         type="button"
                         onClick={() => {
-                          onSelect({ type: 'org', id: o.id });
+                          onJumpToVenuePin(pin.id);
                           onClose();
                         }}
-                        className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-purple-400/50"
+                        className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-sky-400/50"
                       >
-                        <div className="min-w-0">
-                          <div className="truncate text-sm font-bold">{o.nome}</div>
-                          <div className="truncate text-xs text-muted">
-                            {o.local || o.categoria}
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            style={{ backgroundColor: MAP_GROUP_META[pin.group].color }}
+                            className="font-mono-code flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-black text-white"
+                          >
+                            {pin.id}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-bold">{pin.name}</div>
+                            <div className="truncate text-xs text-muted">
+                              {MAP_GROUP_META[pin.group].label} • Ver no mapa oficial
+                            </div>
                           </div>
                         </div>
-                        {o.hasSales && (
-                          <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">
-                            Venda confirmada
-                          </span>
-                        )}
+                        <span className="shrink-0 text-xs font-extrabold text-sky-400">Mapa →</span>
                       </button>
                     ))}
                   </div>

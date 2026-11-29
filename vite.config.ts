@@ -18,13 +18,13 @@ export default defineConfig({
         'assets/ccxp26-logo.png',
         'assets/ccxp26-wordmark.png',
         'assets/valley-mascot.png',
-        'assets/ccxp25-mapa-ref.jpg'
+        'assets/ccxp26-mapa-oficial.webp'
       ],
       manifest: {
         name: 'Guia CCXP26 • 04 e 05 de Dezembro',
         short_name: 'Guia CCXP26',
         description:
-          'Guia interativo offline da CCXP 2026: programação de palcos, mapa interativo do Artists’ Valley, ativações, lojas, convidados e roteiro pessoal.',
+          'Guia interativo offline da CCXP 2026: mapa oficial (88 pontos), programação com descrições, Artists’ Valley, regras oficiais, lojas, convidados e roteiro.',
         theme_color: '#07080F',
         background_color: '#07080F',
         display: 'standalone',
@@ -73,6 +73,20 @@ export default defineConfig({
               expiration: {
                 maxEntries: 10,
                 maxAgeSeconds: 60 * 60 * 24 * 365
+              }
+            }
+          },
+          {
+            urlPattern: /^https:\/\/(inscricoes\.ccxp\.com\.br|ccxp-production-files\.s3[.-].*\.amazonaws\.com)\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ccxp-external-artworks',
+              cacheableResponse: {
+                statuses: [0, 200]
+              },
+              expiration: {
+                maxEntries: 80,
+                maxAgeSeconds: 60 * 60 * 24 * 14
               }
             }
           }

@@ -25,6 +25,7 @@ import {
   SESSIONS_BY_ID,
   STARTER_ROUTES
 } from '../../data/ccxpData';
+import { getMapPinForActivation, getMapPinsForOrg } from '../../data/map26';
 import type { PlannerState } from '../../store/usePlanner';
 import type { EventDayId } from '../../types/ccxp';
 import type { DetailSelection } from '../shared/DetailSheet';
@@ -179,11 +180,21 @@ export function ItineraryView({
     if (savedActivations.length > 0) {
       lines.push(`\n✨ *Ativações (${savedActivations.length})*`);
       for (const act of savedActivations) {
-        lines.push(`• ${act.marca}: ${act.titulo}${act.acesso ? ` (${act.acesso})` : ''}`);
+        const pin = getMapPinForActivation(act.marca_id, act.titulo);
+        lines.push(
+          `• ${act.marca}${pin ? ` [Mapa Nº ${pin.id}]` : ''}: ${act.titulo}${act.acesso ? ` (${act.acesso})` : ''}`
+        );
       }
     }
     if (savedOrgs.length > 0) {
-      lines.push(`\n🛍️ *Lojas*: ${savedOrgs.map((o) => o.nome).join(', ')}`);
+      lines.push(
+        `\n🛍️ *Lojas*: ${savedOrgs
+          .map((o) => {
+            const p = getMapPinsForOrg(o.id)[0];
+            return p ? `${o.nome} [Pin ${p.id}]` : o.nome;
+          })
+          .join(', ')}`
+      );
     }
 
     try {
@@ -557,25 +568,29 @@ export function ItineraryView({
                     Lojas & Estandes Salvos ({savedOrgs.length})
                   </h2>
                   <div className="flex flex-wrap gap-2">
-                    {savedOrgs.map((org) => (
-                      <div
-                        key={org.id}
-                        className="surface-card flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold"
-                      >
-                        <button type="button" onClick={() => onSelectDetail({ type: 'org', id: org.id })}>
-                          {org.nome}
-                          {org.local ? ` • ${org.local}` : ''}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onToggleSavedOrg(org.id)}
-                          className="text-muted hover:text-rose-400"
-                          aria-label={`Remover ${org.nome}`}
+                    {savedOrgs.map((org) => {
+                      const pin = getMapPinsForOrg(org.id)[0];
+                      return (
+                        <div
+                          key={org.id}
+                          className="surface-card flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold"
                         >
-                          ×
-                        </button>
-                      </div>
-                    ))}
+                          <button type="button" onClick={() => onSelectDetail({ type: 'org', id: org.id })}>
+                            {pin ? `Pin ${pin.id} • ` : ''}
+                            {org.nome}
+                            {org.local ? ` (${org.local})` : ''}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onToggleSavedOrg(org.id)}
+                            className="text-muted hover:text-rose-400"
+                            aria-label={`Remover ${org.nome}`}
+                          >
+                            ×
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </section>
               )}
