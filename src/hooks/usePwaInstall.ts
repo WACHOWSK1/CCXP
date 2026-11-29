@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { detectPlatform } from './usePlatform';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -8,20 +9,15 @@ interface BeforeInstallPromptEvent extends Event {
 
 export function usePwaInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
-  const [isIos, setIsIos] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() => detectPlatform().isStandalone);
+  const [isIos, setIsIos] = useState(() => detectPlatform().isIos);
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
   const [showIosModal, setShowIosModal] = useState(false);
 
   useEffect(() => {
-    const standalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setIsInstalled(standalone);
-
-    const ua = window.navigator.userAgent.toLowerCase();
-    const iosDevice = /iphone|ipad|ipod/.test(ua);
-    setIsIos(iosDevice && !standalone);
+    const plat = detectPlatform();
+    setIsInstalled(plat.isStandalone);
+    setIsIos(plat.isIos);
 
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();

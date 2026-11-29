@@ -89,7 +89,7 @@ export function ExploreView({
 }: ExploreViewProps) {
   const [search, setSearch] = useState('');
   const [onlySales, setOnlySales] = useState(true);
-  const [guestFilter, setGuestFilter] = useState<'all' | '04' | '05' | 'valley' | 'paid'>('all');
+  const [guestFilter, setGuestFilter] = useState<'all' | '03' | '04' | '05' | 'valley' | 'paid'>('all');
   const [showGuestArt, setShowGuestArt] = useState(false);
   const [rulesTab, setRulesTab] = useState<RulesTab>('proibido');
 
@@ -131,6 +131,7 @@ export function ExploreView({
   const filteredGuests = useMemo(() => {
     const q = normalizeText(search);
     return ALL_GUESTS.filter((g) => {
+      if (guestFilter === '03' && !g.datas_confirmadas.includes('2026-12-03')) return false;
       if (guestFilter === '04' && !g.datas_confirmadas.includes('2026-12-04')) return false;
       if (guestFilter === '05' && !g.datas_confirmadas.includes('2026-12-05')) return false;
       if (guestFilter === 'valley' && !g.valleyTable) return false;
@@ -242,7 +243,7 @@ export function ExploreView({
 
           <div className="text-xs font-semibold text-muted">{filteredActivations.length} ativações encontradas</div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {filteredActivations.map((act) => {
               const saved = planner.savedActivations.includes(act.id);
               const done = planner.doneActivations.includes(act.id);
@@ -250,7 +251,7 @@ export function ExploreView({
               return (
                 <div
                   key={act.id}
-                  className={`surface-card flex flex-col justify-between rounded-2xl border p-4 transition ${
+                  className={`surface-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition ${
                     done ? 'border-emerald-400/35 opacity-70' : ''
                   }`}
                 >
@@ -388,12 +389,12 @@ export function ExploreView({
             )}
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {filteredOrgs.map((org) => {
               const saved = planner.savedOrgs.includes(org.id);
               const pins = getMapPinsForOrg(org.id);
               return (
-                <div key={org.id} className="surface-card flex items-start justify-between gap-3 rounded-2xl border p-4">
+                <div key={org.id} className="surface-card flex min-w-0 items-start justify-between gap-3 overflow-hidden rounded-2xl border p-4">
                   <div className="min-w-0 flex-1">
                     <button
                       type="button"
@@ -486,6 +487,7 @@ export function ExploreView({
             {(
               [
                 { id: 'all', label: `Todos (${ALL_GUESTS.length})` },
+                { id: '03', label: 'Quinta 03/12' },
                 { id: '04', label: 'Sexta 04/12' },
                 { id: '05', label: 'Sábado 05/12' },
                 { id: 'valley', label: 'Com Mesa no Valley' },
@@ -525,13 +527,13 @@ export function ExploreView({
 
           <div className="text-xs font-semibold text-muted">{filteredGuests.length} convidados encontrados</div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredGuests.map((g) => (
               <button
                 key={g.id}
                 type="button"
                 onClick={() => onSelectDetail({ type: 'guest', id: g.id })}
-                className="surface-card flex flex-col justify-between rounded-2xl border p-3.5 text-left transition hover:border-[#EC3986]/50"
+                className="surface-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-3.5 text-left transition hover:border-[#EC3986]/50"
               >
                 <div className="flex items-start gap-2.5">
                   {showGuestArt && <ArtworkPreview artwork={g.imagem_trabalho} subjectName={g.nome} compact />}
@@ -542,9 +544,11 @@ export function ExploreView({
                           <span
                             key={d}
                             className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                              d === '2026-12-04'
-                                ? 'bg-sky-400/20 text-sky-400'
-                                : 'bg-[#EC3986]/20 text-[#EC3986]'
+                              d === '2026-12-03'
+                                ? 'bg-amber-400/20 text-amber-400'
+                                : d === '2026-12-04'
+                                  ? 'bg-sky-400/20 text-sky-400'
+                                  : 'bg-[#EC3986]/20 text-[#EC3986]'
                             }`}
                           >
                             {d.slice(8)}/12
@@ -663,7 +667,7 @@ export function ExploreView({
                       </p>
                     </div>
                   </div>
-                  <div className="grid gap-1.5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                     {OFFICIAL_PROHIBITED_LIST.map((item) => (
                       <div
                         key={item}
@@ -678,7 +682,7 @@ export function ExploreView({
               )}
 
               {rulesTab === 'levar' && (
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {OFFICIAL_BRING_LIST.map((item) => (
                     <div key={item.title} className="surface-subtle rounded-2xl border p-3 text-xs">
                       <div className="font-extrabold">{item.title}</div>
@@ -726,7 +730,7 @@ export function ExploreView({
 
               {rulesTab === 'servicos' && (
                 <div className="space-y-3">
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="surface-subtle rounded-2xl border p-3.5 text-xs">
                       <div className="font-extrabold text-sky-400 uppercase">Piso Térreo</div>
                       <ul className="mt-2 space-y-1 text-muted">
@@ -762,7 +766,7 @@ export function ExploreView({
             <h1 className="font-display text-xl font-bold">Localização, Acesso & Horários</h1>
             <p className="mt-1 text-sm text-muted">{METADADOS.local}</p>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {EVENT_DAY_LIST.map((day) => (
                 <div
                   key={day.id}
@@ -824,7 +828,7 @@ export function ExploreView({
             <p className="mt-0.5 text-xs text-muted">
               Toque em qualquer card para abrir a marca ou no Pin para centralizar no mapa oficial:
             </p>
-            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {CONFIRMED_LANDMARKS.map((lm) => (
                 <div
                   key={lm.name}
@@ -878,7 +882,7 @@ export function ExploreView({
               </a>
             </div>
 
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {PHOTO_PRICING.map((p) => (
                 <div key={p.sessao} className="surface-subtle rounded-2xl border p-3.5">
                   <div className="flex items-center justify-between gap-2">
@@ -906,7 +910,7 @@ export function ExploreView({
           {/* Schedule Alerts */}
           <section className="surface-card rounded-3xl border p-5">
             <h2 className="font-display flex items-center gap-2 text-lg font-bold text-amber-400">
-              <AlertTriangle className="h-5 w-5" /> Três Horários que Merecem Conferência
+              <AlertTriangle className="h-5 w-5" /> Avisos Importantes da Grade ({SCHEDULE_ALERTS.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {SCHEDULE_ALERTS.map((a) => (
@@ -959,9 +963,9 @@ export function ExploreView({
               Fontes e data da base ({METADADOS.versao} • {Object.keys(FONTES).length} fontes consultadas)
             </summary>
             <p className="mt-2 leading-relaxed text-muted">
-              Base atualizada com descrições completas, 211 convidados, mapa oficial CCXP26 (88 pontos numerados), regras oficiais de entrada e referências visuais externas dos artistas. Sujeito a alterações de última hora pela organização.
+              Base unificada de 03, 04 e 05/12/2026 com descrições completas, {ALL_GUESTS.length} convidados, {ALL_ORGANIZATIONS.length} lojas e marcas, mapa oficial CCXP26 (88 pontos numerados), regras oficiais de entrada e referências visuais externas dos artistas. Sujeito a alterações de última hora pela organização.
             </p>
-            <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {Object.entries(FONTES)
                 .slice(0, 14)
                 .map(([key, info]) => (

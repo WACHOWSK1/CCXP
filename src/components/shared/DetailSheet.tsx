@@ -109,20 +109,25 @@ export function DetailSheet({
 
   return (
     <div
+      style={{ paddingTop: 'max(var(--safe-top, 0px), 14px)' }}
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="surface-card flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border shadow-2xl sm:rounded-3xl"
+        className="surface-card flex max-h-[86dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border shadow-2xl sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
           <div className="h-1 w-10 rounded-full bg-slate-500/40" />
         </div>
 
-        <div ref={scrollBodyRef} className="flex-1 overflow-y-auto px-5 pt-2 pb-6 sm:pt-5">
+        <div
+          ref={scrollBodyRef}
+          style={{ paddingBottom: 'calc(1.5rem + var(--safe-bottom, 0px))' }}
+          className="flex-1 overflow-y-auto px-5 pt-2 sm:pt-5"
+        >
           {selection.type === 'session' && (() => {
             const s = SESSIONS_BY_ID[selection.id];
             if (!s) return null;
@@ -248,11 +253,13 @@ export function DetailSheet({
                         ? 'Atenção: Horário Divergente'
                         : s.status === 'anuncio_complementar'
                           ? 'Anúncio Complementar'
-                          : s.status === 'a_confirmar'
-                            ? 'A Confirmar'
-                            : s.status === 'a_anunciar'
-                              ? 'Atração a Anunciar'
-                              : 'Observação'}
+                          : s.status === 'dia_sem_horario'
+                            ? 'Dia Confirmado • Horário a Definir'
+                            : s.status === 'a_confirmar'
+                              ? 'A Confirmar'
+                              : s.status === 'a_anunciar'
+                                ? 'Atração a Anunciar'
+                                : 'Observação'}
                     </div>
                     <p className="opacity-95">
                       {s.nota || 'Confira no aplicativo oficial da CCXP caso haja atualização de última hora.'}
@@ -426,7 +433,7 @@ export function DetailSheet({
                     </button>
                   </div>
                   <p className="text-sm text-muted">
-                    Esta mesa consta como <strong>RESERVADO</strong> na lista oficial do Artists’ Valley, sem expositor divulgado até 28/11/2026.
+                    Esta mesa consta como <strong>RESERVADO</strong> na lista oficial do Artists’ Valley, sem expositor divulgado até 29/11/2026.
                   </p>
                 </div>
               );
@@ -501,14 +508,14 @@ export function DetailSheet({
                           <div>
                             <h3 className="font-display text-lg font-bold leading-snug">{artist.nome}</h3>
                             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
-                              {artist.status === 'datas_confirmadas' && (
-                                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-400">
-                                  Confirmado 04 e 05/12
+                              {artist.status === 'datas_confirmadas' && artist.datas_confirmadas.length === 1 && artist.datas_confirmadas[0] === '2026-12-03' && (
+                                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 font-bold text-amber-400">
+                                  Somente Qui 03/12
                                 </span>
                               )}
-                              {artist.status === 'fora_do_recorte' && (
-                                <span className="rounded-full bg-rose-500/15 px-2 py-0.5 font-bold text-rose-400">
-                                  Atenção: Somente 03/12 (Quinta)
+                              {artist.status === 'datas_confirmadas' && !(artist.datas_confirmadas.length === 1 && artist.datas_confirmadas[0] === '2026-12-03') && (
+                                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-400">
+                                  Confirmado {artist.datas_confirmadas.map((d) => d.slice(8)).join(', ')}/12
                                 </span>
                               )}
                               {artist.status === 'datas_pendentes' && (
@@ -934,12 +941,14 @@ export function DetailSheet({
                       <span
                         key={d}
                         className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
-                          d === '2026-12-04'
-                            ? 'bg-sky-400/20 text-sky-400'
-                            : 'bg-[#EC3986]/20 text-[#EC3986]'
+                          d === '2026-12-03'
+                            ? 'bg-amber-400/20 text-amber-400'
+                            : d === '2026-12-04'
+                              ? 'bg-sky-400/20 text-sky-400'
+                              : 'bg-[#EC3986]/20 text-[#EC3986]'
                         }`}
                       >
-                        {d === '2026-12-04' ? 'Sex 04/12' : 'Sáb 05/12'}
+                        {d === '2026-12-03' ? 'Qui 03/12' : d === '2026-12-04' ? 'Sex 04/12' : 'Sáb 05/12'}
                       </span>
                     ))}
                     {g.valleyTable && (

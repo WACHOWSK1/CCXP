@@ -66,7 +66,7 @@ export const OFFICIAL_MAP_PINS: MapPinItem[] = [
   { id: 21, name: "BB | Visa", group: 'marcas', points: [{ x: 62.89, y: 45.96 }], orgId: "org-bb-visa", aliases: ["banco do brasil", "visa"] },
   { id: 22, name: "Capcom", group: 'marcas', points: [{ x: 53.12, y: 34.32 }], orgId: "org-capcom", aliases: ["resident evil", "street fighter", "monster hunter", "mega man"] },
   { id: 23, name: "CCG", group: 'marcas', points: [{ x: 34.63, y: 50.86 }], orgId: "org-city-class-games", aliases: ["city class games", "card game"] },
-  { id: 24, name: "Ciberland", group: 'marcas', points: [{ x: 35.8, y: 60.92 }], aliases: ["ciberland"] },
+  { id: 24, name: "Ciberland", group: 'marcas', points: [{ x: 35.8, y: 60.92 }], orgId: "org-ciberland", aliases: ["ciberland"] },
   { id: 25, name: "Cup Noodles", group: 'marcas', points: [{ x: 53.11, y: 39.24 }, { x: 32.58, y: 25.27 }], orgId: "org-cup-noodles", aliases: ["nissin", "escape room", "epic street"] },
   { id: 26, name: "Dan Da Dan", group: 'marcas', points: [{ x: 31.9, y: 39.25 }], orgId: "org-dan-dan-dan", aliases: ["dandadan", "anime"] },
   { id: 27, name: "Epic Patties Gotham City", group: 'marcas', points: [{ x: 28.91, y: 68.42 }], orgId: "org-patties-burger", aliases: ["patties", "burger", "hamburguer", "batman"] },
@@ -80,8 +80,8 @@ export const OFFICIAL_MAP_PINS: MapPinItem[] = [
   { id: 35, name: "KFC", group: 'marcas', points: [{ x: 58.78, y: 54.28 }], orgId: "org-kfc", aliases: ["comida", "frango"] },
   { id: 36, name: "LEGO®", group: 'marcas', points: [{ x: 42.48, y: 39.24 }], orgId: "org-lego", aliases: ["lego", "blocos"] },
   { id: 37, name: "Mentos", group: 'marcas', points: [{ x: 48.55, y: 45.96 }], orgId: "org-mentos", aliases: ["bala"] },
-  { id: 38, name: "Nintendo", group: 'marcas', points: [{ x: 67.38, y: 34.32 }], aliases: ["switch", "mario", "zelda", "games"] },
-  { id: 39, name: "Pokémon GO", group: 'marcas', points: [{ x: 35.23, y: 34.32 }], orgId: "org-pokemon", aliases: ["pokemon go", "niantic"] },
+  { id: 38, name: "Nintendo", group: 'marcas', points: [{ x: 67.38, y: 34.32 }], orgId: "org-nintendo", aliases: ["switch", "switch 2", "mario", "zelda", "games"] },
+  { id: 39, name: "Pokémon GO", group: 'marcas', points: [{ x: 35.23, y: 34.32 }], orgId: "org-pokemon-go", aliases: ["pokemon go", "niantic"] },
   { id: 40, name: "Prefeitura de São Paulo", group: 'marcas', points: [{ x: 36.44, y: 65.3 }], orgId: "org-prefeitura-de-sao-paulo-rede-ronaldo-games", aliases: ["sp", "prefeitura", "felipe folgosi"] },
   { id: 41, name: "Pringles", group: 'marcas', points: [{ x: 45.2, y: 29.01 }], orgId: "org-pringles", aliases: ["batata", "snack"] },
   { id: 42, name: "Rádio Disney | Rádio TMC", group: 'marcas', points: [{ x: 41.31, y: 34.32 }], orgId: "org-radio-disney", aliases: ["radio", "tmc"] },
@@ -93,7 +93,7 @@ export const OFFICIAL_MAP_PINS: MapPinItem[] = [
   { id: 48, name: "SESI - Custo Brasil", group: 'marcas', points: [{ x: 45.85, y: 34.32 }], orgId: "org-sesi", aliases: ["sesi"] },
   { id: 49, name: "SOS Mata Atlântica", group: 'marcas', points: [{ x: 61.39, y: 70.11 }], orgId: "org-sos-mata-atlantica" },
   { id: 50, name: "SP Invisível", group: 'marcas', points: [{ x: 44.78, y: 70.43 }], orgId: "org-sp-invisivel" },
-  { id: 51, name: "TuzzyCards", group: 'marcas', points: [{ x: 41.36, y: 39.24 }], aliases: ["cards", "tcg"] },
+  { id: 51, name: "TuzzyCards", group: 'marcas', points: [{ x: 41.36, y: 39.24 }], orgId: "org-tuzzycards", aliases: ["cards", "tcg"] },
   { id: 52, name: "Zona de Descanso T-Zombii da Audible", group: 'marcas', points: [{ x: 25.8, y: 34.32 }], orgId: "org-audible", aliases: ["audible", "zombie free zone", "descanso", "carregador"] },
   { id: 53, name: "Amazon Prime", group: 'estudios', points: [{ x: 62.85, y: 34.32 }], orgId: "org-amazon-prime", aliases: ["prime video", "the boys", "vought", "fallout"] },
   { id: 54, name: "Chiaroscuro Studios", group: 'estudios', points: [{ x: 47.97, y: 52.24 }], orgId: "org-chiaroscuro-studios", aliases: ["quadrinhos", "palco chiaroscuro"] },
@@ -117,10 +117,10 @@ export const OFFICIAL_MAP_PINS: MapPinItem[] = [
   { id: 72, name: "Jambô Editora", group: 'lojas', points: [{ x: 39.18, y: 50.86 }], orgId: "org-editora-jambo", aliases: ["tormenta20", "rpg", "ordem paranormal"] },
   { id: 73, name: "JBC - Mangá é Nossa Língua!", group: 'lojas', points: [{ x: 35.24, y: 39.25 }], orgId: "org-editora-jbc", aliases: ["editora jbc", "manga", "banzai"] },
   { id: 74, name: "Krispy Kreme", group: 'lojas', points: [{ x: 46.27, y: 29.01 }, { x: 28.72, y: 29.01 }, { x: 66.51, y: 29.01 }], orgId: "org-krispy-kreme", aliases: ["donuts", "comida"] },
-  { id: 75, name: "Loja Batman", group: 'lojas', points: [{ x: 32.78, y: 53.2 }], orgId: "org-warner-bros-consumer-products", aliases: ["batman", "dc", "warner"] },
-  { id: 76, name: "Loja Harry Potter", group: 'lojas', points: [{ x: 63.96, y: 63.04 }], orgId: "org-warner-bros-consumer-products", aliases: ["harry potter", "hogwarts", "warner"] },
-  { id: 77, name: "Loja Senhor dos Anéis", group: 'lojas', points: [{ x: 29.63, y: 37.53 }], orgId: "org-warner-bros-consumer-products", aliases: ["senhor dos aneis", "lotr", "warner"] },
-  { id: 78, name: "Marvel Store", group: 'lojas', points: [{ x: 57.22, y: 34.32 }], orgId: "org-disney", aliases: ["marvel", "vingadores", "loja"] },
+  { id: 75, name: "Loja Batman", group: 'lojas', points: [{ x: 32.78, y: 53.2 }], orgId: "org-loja-batman", aliases: ["batman", "dc", "warner"] },
+  { id: 76, name: "Loja Harry Potter", group: 'lojas', points: [{ x: 63.96, y: 63.04 }], orgId: "org-loja-harry-potter", aliases: ["harry potter", "hogwarts", "warner"] },
+  { id: 77, name: "Loja Senhor dos Anéis", group: 'lojas', points: [{ x: 29.63, y: 37.53 }], orgId: "org-loja-senhor-dos-aneis", aliases: ["senhor dos aneis", "lotr", "warner"] },
+  { id: 78, name: "Marvel Store", group: 'lojas', points: [{ x: 57.22, y: 34.32 }], orgId: "org-marvel-store-by-dream", aliases: ["marvel", "vingadores", "loja", "dream"] },
   { id: 79, name: "Mundo dos Colecionáveis", group: 'lojas', points: [{ x: 31.31, y: 34.32 }], orgId: "org-mundo-dos-colecionaveis", aliases: ["colecionaveis"] },
   { id: 80, name: "Panini", group: 'lojas', points: [{ x: 45.24, y: 45.96 }], orgId: "org-panini", aliases: ["quadrinhos", "hq", "manga", "setor 5e"] },
   { id: 81, name: "Piovesan Colecionáveis", group: 'lojas', points: [{ x: 31.33, y: 60.92 }], orgId: "org-piovesan", aliases: ["piovesan", "colecionaveis"] },
@@ -150,6 +150,7 @@ for (const pin of OFFICIAL_MAP_PINS) {
 const EXTRA_ORG_PIN_IDS: Record<string, number[]> = {
   'org-tmc': [42],
   'org-lenovo': [32],
+  'org-fundacion-mapfre': [24],
   'org-prefeitura-de-sao-paulo-felipe-folgosi': [40],
   'org-guilda-ccxp': [9, 12],
   'org-mago-dos-dados': [9]
@@ -209,6 +210,8 @@ export function getMapPinForActivation(marcaId: string | null | undefined, titul
   }
 
   // 3. Official CCXP areas & unmapped brands fallback by explicit area title
+  if (t.includes('ciberland')) return MAP_PIN_BY_ID[24];
+  if (t.includes('arena vingadores') || t.includes('doutor destino')) return MAP_PIN_BY_ID[14];
   if (t.includes('40 anos de batman') || t.includes('batman, a exposicao')) return MAP_PIN_BY_ID[15];
   if (t.includes('senhor dos aneis') || t.includes('lord of the rings')) return MAP_PIN_BY_ID[16];
   if (t.includes('one piece')) return MAP_PIN_BY_ID[17];

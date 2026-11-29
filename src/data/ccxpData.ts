@@ -59,6 +59,9 @@ export function canonicalizeVenue(local: string): string {
   ) {
     return 'Magic Market • Ponto de Encontro da Guilda';
   }
+  if (local === 'Fotos & Autógrafos') {
+    return 'Fotos & Autógrafos by Heineken 0.0';
+  }
   return local;
 }
 
@@ -78,6 +81,20 @@ export interface DayMeta {
 }
 
 export const EVENT_DAYS: Record<EventDayId, DayMeta> = {
+  '2026-12-03': {
+    id: '2026-12-03',
+    name: 'Quinta',
+    shortLabel: 'Qui 03/12',
+    dateLabel: '03/12',
+    fullLabel: 'Quinta-feira, 03 de Dezembro (Marvel Day)',
+    open: '12:00',
+    close: '21:00',
+    epicOpen: '11:00',
+    accentHex: '#FFBA00',
+    accentBgClass: 'bg-amber-400',
+    accentTextClass: 'text-amber-400',
+    accentBorderClass: 'border-amber-400/40'
+  },
   '2026-12-04': {
     id: '2026-12-04',
     name: 'Sexta',
@@ -108,7 +125,11 @@ export const EVENT_DAYS: Record<EventDayId, DayMeta> = {
   }
 };
 
-export const EVENT_DAY_LIST: DayMeta[] = [EVENT_DAYS['2026-12-04'], EVENT_DAYS['2026-12-05']];
+export const EVENT_DAY_LIST: DayMeta[] = [
+  EVENT_DAYS['2026-12-03'],
+  EVENT_DAYS['2026-12-04'],
+  EVENT_DAYS['2026-12-05']
+];
 
 export const GINCANA_TABLES = ['B11-12', 'B13', 'B23', 'B34', 'K35', 'K36'] as const;
 const gincanaSet = new Set<string>(GINCANA_TABLES);
@@ -405,6 +426,22 @@ export function getStageStyle(local: string): {
   borderClass: string;
 } {
   const n = normalizeText(local);
+  if (n.includes('marvel day')) {
+    return {
+      shortName: 'Marvel Day • Thunder/Omelete',
+      color: '#FFBA00',
+      badgeClass: 'bg-amber-400/15 text-amber-400 border-amber-400/40',
+      borderClass: 'border-l-amber-400'
+    };
+  }
+  if (n.includes('iron studios')) {
+    return {
+      shortName: 'Iron Studios • Pin 32',
+      color: '#F59E0B',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      borderClass: 'border-l-amber-400'
+    };
+  }
   if (n.includes('thunder')) {
     return {
       shortName: 'Palco Thunder',
@@ -523,6 +560,20 @@ export interface ConfirmedLandmark {
 
 export const CONFIRMED_LANDMARKS: ConfirmedLandmark[] = [
   {
+    name: 'Arena Vingadores & Marvel Store',
+    location: 'Pins 14 e 78 • Epic Street / Lojas',
+    details: 'Experiência oficial de Vingadores: Doutor Destino (Pin 14) e Marvel Store by Dream (Pin 78).',
+    orgId: 'org-marvel-store-by-dream',
+    mapPinId: 14
+  },
+  {
+    name: 'Nintendo (Switch 2)',
+    location: 'Pin 38 • Rua 4 / Estúdios',
+    details: 'Estações jogáveis de Nintendo Switch 2 e fotos temáticas com Mario, Luigi e a Espada Mestra.',
+    orgId: 'org-nintendo',
+    mapPinId: 38
+  },
+  {
     name: 'Panini',
     location: 'Pin 80 • Setor 5E',
     details: 'Estande em formato de castelo com HQs, mangás e colecionáveis.',
@@ -590,6 +641,14 @@ export interface ScheduleAlert {
 
 export const SCHEDULE_ALERTS: ScheduleAlert[] = [
   {
+    id: 'alert-marvel-day',
+    title: 'Marvel Day no Palco Thunder (Quinta 03/12)',
+    day: 'Quinta, 03/12 • Palco Thunder',
+    description:
+      'As 4 faixas “Em Breve” do Palco Thunder na quinta reservam as atrações já anunciadas do Marvel Day (Vingadores: Doutor Destino, Assemble! Talk Show e Ultimato Encore). Confira a ordem exata no App CCXP na manhã de 03/12!',
+    severity: 'info'
+  },
+  {
     id: 'alert-prime',
     title: 'Painel Prime Video (Road House 2 & Vought Rising)',
     day: 'Sábado, 05/12 • Palco Thunder',
@@ -608,7 +667,7 @@ export const SCHEDULE_ALERTS: ScheduleAlert[] = [
   {
     id: 'alert-hasbro',
     title: 'Atividades da Hasbro fora do horário regular',
-    day: 'Sexta e Sábado • HUB Central e Área Magic',
+    day: 'Quinta, Sexta e Sábado • HUB Central e Área Magic',
     description:
       'Algumas disputas de Magic e encontros publicados pela Hasbro começam antes da abertura geral (10h30/11h) ou passam das 21h. Confirme o acesso (Epic Pass / estande) no local.',
     severity: 'info'
@@ -628,6 +687,27 @@ export interface StarterRoute {
 }
 
 export const STARTER_ROUTES: StarterRoute[] = [
+  {
+    id: 'marvel-day-quinta',
+    title: 'Rota Marvel Day (Quinta 03/12)',
+    subtitle: 'Vingadores: Doutor Destino, Bendis, Brasileiros na Marvel, De Quinta Podcast, Julgamento de Steve Rogers e Howard Chaykin',
+    dayLabel: 'Qui 03/12',
+    targetDay: '2026-12-03',
+    color: '#FFBA00',
+    sessionMatchKeywords: [
+      { data: '2026-12-03', query: 'marvel: o som do multiverso' },
+      { data: '2026-12-03', query: 'brian michael bendis' },
+      { data: '2026-12-03', query: 'brasileiros na marvel comics' },
+      { data: '2026-12-03', query: 'o destino da marvel com peewee' },
+      { data: '2026-12-03', query: 'mega painel dos colecionaveis - especial ccxp marvel day' },
+      { data: '2026-12-03', query: 'de quinta podcast' },
+      { data: '2026-12-03', query: 'julgamento de steve rogers' },
+      { data: '2026-12-03', query: 'vingadores: doutor destino' },
+      { data: '2026-12-03', query: 'assemble! ccxp live talk show' }
+    ],
+    artistTables: ['F06-07', 'D39-40', 'F01-02', 'L01-02'],
+    activationKeywords: ['arena vingadores', 'jogos de nintendo switch 2']
+  },
   {
     id: 'lotr-sexta',
     title: 'Rota Terra-Média (Senhor dos Anéis)',
@@ -772,6 +852,14 @@ export function resolveStarterRoute(route: StarterRoute): {
 }
 
 export const DAY_HIGHLIGHTS: Record<EventDayId, string[]> = {
+  '2026-12-03': [
+    "Artists' Valley apresenta Brian Michael Bendis",
+    'Os Brasileiros na Marvel Comics',
+    'O DESTINO DA MARVEL com PeeWee',
+    'MEGA PAINEL DOS COLECIONÁVEIS - ESPECIAL CCXP MARVEL DAY',
+    'De Quinta Podcast',
+    'Mythos revela novidades com a participação de Howard Chaykin'
+  ],
   '2026-12-04': [
     'FELLOWSHIP FOREVER, uma celebração de O Senhor dos Anéis',
     'Christopher Lloyd',

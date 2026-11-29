@@ -340,7 +340,7 @@ function getSaoPauloNow(): { dateStr: string; minutes: number; dateObj: Date } {
 
 export function useLiveClock() {
   const [isSimulated, setIsSimulated] = useState(false);
-  const [simDay, setSimDay] = useState<EventDayId>('2026-12-04');
+  const [simDay, setSimDay] = useState<EventDayId>('2026-12-03');
   const [simMinutes, setSimMinutes] = useState(14 * 60 + 30); // 14:30 default demo
   const [tick, setTick] = useState(0);
 
@@ -352,9 +352,11 @@ export function useLiveClock() {
   void tick;
   const sp = getSaoPauloNow();
   const realEventDay: EventDayId | null =
-    sp.dateStr === '2026-12-04' || sp.dateStr === '2026-12-05' ? sp.dateStr : null;
+    sp.dateStr === '2026-12-03' || sp.dateStr === '2026-12-04' || sp.dateStr === '2026-12-05'
+      ? sp.dateStr
+      : null;
 
-  const eventStart = new Date('2026-12-04T12:00:00-03:00');
+  const eventStart = new Date('2026-12-03T12:00:00-03:00');
   const diffMs = eventStart.getTime() - sp.dateObj.getTime();
   const daysUntilEvent = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
 

@@ -26,7 +26,7 @@ export function InstallPwaModal({ isOpen, onClose, isIos }: InstallPwaModalProps
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-3 backdrop-blur-sm sm:items-center"
+      className="modal-safe-top fixed inset-0 z-50 flex items-end justify-center bg-black/75 px-3 backdrop-blur-sm sm:items-center"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

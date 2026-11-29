@@ -47,6 +47,8 @@ interface TodayViewProps {
 }
 
 const SIM_PRESETS: { label: string; day: EventDayId; mins: number }[] = [
+  { label: 'Qui 14:40', day: '2026-12-03', mins: 14 * 60 + 40 },
+  { label: 'Qui 16:30', day: '2026-12-03', mins: 16 * 60 + 30 },
   { label: 'Sex 13:15', day: '2026-12-04', mins: 13 * 60 + 15 },
   { label: 'Sex 18:10', day: '2026-12-04', mins: 18 * 60 + 10 },
   { label: 'Sáb 15:50', day: '2026-12-05', mins: 15 * 60 + 50 },
@@ -126,7 +128,7 @@ export function TodayView({
                   <Clock className="h-3 w-3" />
                   {clock.daysUntilEvent > 0
                     ? `Faltam ${clock.daysUntilEvent} dias para a CCXP26`
-                    : 'CCXP 2026 • 04 e 05 de Dezembro'}
+                    : 'CCXP 2026 • 03, 04 e 05 de Dezembro'}
                 </span>
               )}
             </div>
@@ -228,14 +230,14 @@ export function TodayView({
               <input
                 type="range"
                 min={10 * 60}
-                max={21 * 60}
+                max={21 * 60 + 30}
                 step={5}
                 value={clock.simMinutes}
                 onChange={(e) => onSetSimMinutes(Number(e.target.value))}
                 className="h-1.5 flex-1 accent-[#EC3986]"
                 aria-label="Ajustar horário simulado"
               />
-              <span className="font-mono-code text-[11px] text-slate-400">21:00</span>
+              <span className="font-mono-code text-[11px] text-slate-400">21:30</span>
             </div>
           </div>
         )}
@@ -343,7 +345,7 @@ export function TodayView({
               <div className="text-xs font-extrabold tracking-wider text-muted uppercase">
                 Começa nos próximos 60 min
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {comingSoon.slice(0, 4).map((s) => {
                   const st = getStageStyle(s.local);
                   const startsIn = Math.max(1, (s.startMinutes ?? 0) - clock.nowMinutes);
@@ -486,7 +488,7 @@ export function TodayView({
           </div>
           <div>
             <div className="text-sm font-extrabold">Grade Completa</div>
-            <div className="text-[11px] text-muted">{ALL_SESSIONS.length} sessões nos 2 dias</div>
+            <div className="text-[11px] text-muted">{ALL_SESSIONS.length} sessões nos 3 dias</div>
           </div>
         </button>
       </section>
@@ -506,14 +508,14 @@ export function TodayView({
           </button>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((s) => {
             const st = getStageStyle(s.local);
             const saved = planner.savedSessions.includes(s.id);
             return (
               <div
                 key={s.id}
-                className={`surface-card flex flex-col justify-between rounded-2xl border border-l-4 p-4 transition hover:border-slate-400/40 ${st.borderClass}`}
+                className={`surface-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-l-4 p-4 transition hover:border-slate-400/40 ${st.borderClass}`}
               >
                 <button
                   type="button"
@@ -571,7 +573,7 @@ export function TodayView({
       <section className="surface-card rounded-3xl border p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="font-display flex items-center gap-2 text-sm font-bold text-amber-400 uppercase">
-            <AlertTriangle className="h-4 w-4" /> 3 Horários que Merecem Conferência
+            <AlertTriangle className="h-4 w-4" /> Avisos Importantes da Grade ({SCHEDULE_ALERTS.length})
           </h2>
           <button
             type="button"
@@ -581,7 +583,7 @@ export function TodayView({
             Ver guia completo →
           </button>
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {SCHEDULE_ALERTS.map((alert) => (
             <div
               key={alert.id}

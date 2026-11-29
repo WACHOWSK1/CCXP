@@ -93,7 +93,7 @@ export function GlobalSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 p-3 pt-4 backdrop-blur-md sm:pt-14"
+      className="modal-safe-top fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-3 backdrop-blur-md sm:pt-14"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

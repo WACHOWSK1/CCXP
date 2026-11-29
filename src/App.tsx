@@ -11,6 +11,7 @@ import { ItineraryView } from './components/views/ItineraryView';
 import { ScheduleView } from './components/views/ScheduleView';
 import { TodayView } from './components/views/TodayView';
 import { ValleyView } from './components/views/ValleyView';
+import { usePlatform } from './hooks/usePlatform';
 import { usePwaInstall } from './hooks/usePwaInstall';
 import { useLiveClock, usePlanner } from './store/usePlanner';
 import type { EventDayId, ExploreSubTab, MainTab } from './types/ccxp';
@@ -36,10 +37,11 @@ export default function App() {
   } = usePlanner();
 
   const { clock, setIsSimulated, setSimDay, setSimMinutes } = useLiveClock();
+  const platform = usePlatform();
   const pwa = usePwaInstall();
 
   const [activeTab, setActiveTab] = useState<MainTab>('hoje');
-  const [selectedDay, setSelectedDay] = useState<EventDayId>(() => clock.nowDay ?? '2026-12-04');
+  const [selectedDay, setSelectedDay] = useState<EventDayId>(() => clock.nowDay ?? '2026-12-03');
   const [exploreSubTab, setExploreSubTab] = useState<ExploreSubTab>('ativacoes');
   const [exploreAccessFilter, setExploreAccessFilter] = useState<ActivationFilterValue>('all');
   const [valleyFocus, setValleyFocus] = useState<TableFocusTarget | null>(null);
@@ -120,7 +122,10 @@ export default function App() {
     planner.savedOrgs.length;
 
   return (
-    <div className="min-h-screen pb-20">
+    <div
+      className="min-h-screen"
+      style={{ paddingBottom: 'calc(5.25rem + var(--safe-bottom, 0px))' }}
+    >
       <AppHeader
         selectedDay={selectedDay}
         onSelectDay={handleSelectDay}
@@ -129,11 +134,12 @@ export default function App() {
         onToggleTheme={toggleTheme}
         isInstalled={pwa.isInstalled}
         isOnline={pwa.isOnline}
+        isIos={platform.isIos}
         onTriggerInstall={pwa.triggerInstall}
         onGoHome={() => handleNavigate('hoje')}
       />
 
-      <main>
+      <main className="app-main-offset">
         {activeTab === 'hoje' && (
           <TodayView
             selectedDay={selectedDay}
@@ -251,13 +257,14 @@ export default function App() {
       <InstallPwaModal
         isOpen={pwa.showIosModal}
         onClose={() => pwa.setShowIosModal(false)}
-        isIos={pwa.isIos}
+        isIos={platform.isIos}
       />
 
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-950/95 px-4 py-2.5 text-xs font-extrabold text-white shadow-2xl ring-1 ring-[#EC3986]/50 backdrop-blur"
+          style={{ bottom: 'calc(5rem + var(--safe-bottom, 0px))' }}
+          className="fixed left-1/2 z-50 w-max max-w-[92vw] -translate-x-1/2 rounded-full bg-slate-950/95 px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-2xl ring-1 ring-[#EC3986]/50 backdrop-blur"
         >
           {toast}
         </div>

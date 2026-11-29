@@ -223,7 +223,11 @@ export function OfficialVenueMap({
   );
 
   return (
-    <section ref={sectionRef} className="surface-card scroll-mt-16 rounded-3xl border p-4 sm:p-5">
+    <section
+      ref={sectionRef}
+      style={{ scrollMarginTop: 'calc(var(--app-header-h, 58px) + 12px)' }}
+      className="surface-card rounded-3xl border p-4 sm:p-5"
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -426,7 +430,7 @@ export function OfficialVenueMap({
       {/* Fullscreen Map Modal */}
       {isFullscreen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-black/95 p-3 backdrop-blur-md"
+          className="modal-safe-top fixed inset-0 z-50 flex flex-col bg-black/95 px-3 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label="Mapa Oficial CCXP26 em tela cheia"

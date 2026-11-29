@@ -1,4 +1,4 @@
-export type EventDayId = '2026-12-04' | '2026-12-05';
+export type EventDayId = '2026-12-03' | '2026-12-04' | '2026-12-05';
 
 export type MainTab = 'hoje' | 'agenda' | 'valley' | 'explorar' | 'roteiro';
 

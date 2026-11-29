@@ -78,7 +78,11 @@ export function ItineraryView({
   const dayMeta = EVENT_DAYS[selectedDay];
 
   const countByDay = useMemo(() => {
-    const counts: Record<EventDayId, number> = { '2026-12-04': 0, '2026-12-05': 0 };
+    const counts: Record<EventDayId, number> = {
+      '2026-12-03': 0,
+      '2026-12-04': 0,
+      '2026-12-05': 0
+    };
     for (const id of planner.savedSessions) {
       const s = SESSIONS_BY_ID[id];
       if (s) counts[s.data] += 1;
@@ -159,7 +163,7 @@ export function ItineraryView({
     if (planner.meetingPoint.trim()) {
       lines.push(`📍 Ponto de encontro: ${planner.meetingPoint.trim()}`);
     }
-    for (const dayId of ['2026-12-04', '2026-12-05'] as EventDayId[]) {
+    for (const dayId of ['2026-12-03', '2026-12-04', '2026-12-05'] as EventDayId[]) {
       const list = planner.savedSessions
         .map((id) => SESSIONS_BY_ID[id])
         .filter((s) => s && s.data === dayId)
@@ -347,9 +351,11 @@ export function ItineraryView({
                           onClick={() => onSelectDay(d.id)}
                           className={`rounded-full px-2.5 py-0.5 transition ${
                             selectedDay === d.id
-                              ? d.id === '2026-12-04'
-                                ? 'bg-sky-400 text-slate-950'
-                                : 'bg-[#EC3986] text-white'
+                              ? d.id === '2026-12-03'
+                                ? 'bg-amber-400 text-slate-950'
+                                : d.id === '2026-12-04'
+                                  ? 'bg-sky-400 text-slate-950'
+                                  : 'bg-[#EC3986] text-white'
                               : 'text-muted'
                           }`}
                         >
@@ -440,13 +446,13 @@ export function ItineraryView({
                     </h2>
                     <span className="text-[11px] font-semibold text-muted">Ordenado A → N</span>
                   </div>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {sortedArtists.map((a) => {
                       const visited = planner.visitedArtists.includes(a.id);
                       return (
                         <div
                           key={a.id}
-                          className={`surface-card flex items-center justify-between gap-2 rounded-2xl border p-3 ${
+                          className={`surface-card flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-2xl border p-3 ${
                             visited ? 'border-emerald-400/35 opacity-65' : ''
                           }`}
                         >
@@ -507,14 +513,14 @@ export function ItineraryView({
                   <h2 className="font-display flex items-center gap-1.5 text-base font-bold uppercase">
                     <Sparkles className="h-4 w-4 text-[#EC3986]" /> Ativações Salvas ({savedActivations.length})
                   </h2>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {savedActivations.map((act) => {
                       const done = planner.doneActivations.includes(act.id);
                       const urgent = act.accessCategory === 'reserva' || act.accessCategory === 'senhas';
                       return (
                         <div
                           key={act.id}
-                          className={`surface-card flex items-start justify-between gap-2 rounded-2xl border p-3.5 ${
+                          className={`surface-card flex min-w-0 items-start justify-between gap-2 overflow-hidden rounded-2xl border p-3.5 ${
                             done ? 'opacity-60' : ''
                           }`}
                         >
@@ -605,7 +611,7 @@ export function ItineraryView({
           <p className="text-xs text-muted">
             Não sabe por onde começar? Escolha um perfil abaixo para adicionar automaticamente painéis, mesas do Valley e ativações ao seu roteiro (você pode ajustar ou remover depois!):
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {STARTER_ROUTES.map((route) => {
               const resolved = resolveStarterRoute(route);
               const total =

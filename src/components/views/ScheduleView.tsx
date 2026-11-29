@@ -148,7 +148,7 @@ export function ScheduleView({
     return (
       <div
         key={s.id}
-        className={`surface-card relative rounded-2xl border border-l-4 p-3.5 transition ${st.borderClass} ${
+        className={`surface-card relative min-w-0 overflow-hidden rounded-2xl border border-l-4 p-3.5 transition ${st.borderClass} ${
           done ? 'opacity-65' : ''
         } ${isLive ? 'ring-2 ring-[#EC3986]/60' : ''}`}
       >
@@ -183,6 +183,16 @@ export function ScheduleView({
               {s.status === 'anuncio_complementar' && (
                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
                   Anúncio extra
+                </span>
+              )}
+              {s.status === 'dia_sem_horario' && (
+                <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-400">
+                  Horário a definir
+                </span>
+              )}
+              {s.status === 'a_confirmar' && (
+                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-400">
+                  A confirmar
                 </span>
               )}
               {s.status === 'a_anunciar' && (
@@ -407,14 +417,17 @@ export function ScheduleView({
         <div className="space-y-5">
           {groupedByTime.map((bucket) => (
             <section key={bucket.label} className="space-y-2.5">
-              <div className="sticky top-[57px] z-20 -mx-1 flex items-center gap-2 px-1 py-1">
+              <div
+                className="sticky z-20 -mx-1 flex items-center gap-2 px-1 py-1"
+                style={{ top: 'var(--app-header-h, 58px)' }}
+              >
                 <span className="surface-header font-mono-code rounded-full border border-sky-400/35 px-3 py-1 text-xs font-extrabold text-sky-400 shadow-sm backdrop-blur">
                   {bucket.label}
                 </span>
                 <div className="h-px flex-1 bg-slate-500/20" />
                 <span className="text-[11px] font-semibold text-muted">{bucket.items.length}</span>
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {bucket.items.map(renderCard)}
               </div>
             </section>
@@ -433,7 +446,7 @@ export function ScheduleView({
                   </h2>
                   <span className="text-xs font-bold text-muted">{items.length} sessões</span>
                 </div>
-                <div className="grid gap-2.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {items.map(renderCard)}
                 </div>
               </section>

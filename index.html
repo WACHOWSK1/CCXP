@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
     />
-    <title>Guia CCXP26 • 04 e 05 de Dezembro</title>
+    <title>Guia CCXP26 • 03, 04 e 05 de Dezembro</title>
     <meta
       name="description"
-      content="Guia interativo e offline da CCXP 2026 (04 e 05/12): mapa oficial CCXP26 (88 pontos), programação com descrições, Artists’ Valley, regras oficiais, lojas, convidados e roteiro."
+      content="Guia interativo e offline da CCXP 2026 (03, 04 e 05/12): mapa oficial CCXP26 (88 pontos), Marvel Day, programação com descrições, Artists’ Valley, regras oficiais, lojas, convidados e roteiro."
     />
     <meta name="theme-color" content="#07080F" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -24,6 +24,20 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var isIos =
+          /iphone|ipad|ipod/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = !isIos && /android/.test(ua);
+        var standalone =
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          navigator.standalone === true;
+        document.documentElement.dataset.platform = isIos ? 'ios' : isAndroid ? 'android' : 'desktop';
+        document.documentElement.dataset.standalone = standalone ? 'true' : 'false';
+      })();
+    </script>
   </head>
   <body class="bg-[#07080F] text-slate-100 antialiased selection:bg-[#EC3986]/30 selection:text-white">
     <div id="root"></div>

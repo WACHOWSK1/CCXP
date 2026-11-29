@@ -21,7 +21,7 @@ export default defineConfig({
         'assets/ccxp26-mapa-oficial.webp'
       ],
       manifest: {
-        name: 'Guia CCXP26 • 04 e 05 de Dezembro',
+        name: 'Guia CCXP26 • 03, 04 e 05 de Dezembro',
         short_name: 'Guia CCXP26',
         description:
           'Guia interativo offline da CCXP 2026: mapa oficial (88 pontos), programação com descrições, Artists’ Valley, regras oficiais, lojas, convidados e roteiro.',
