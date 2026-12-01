@@ -19,6 +19,7 @@ import {
   type MapPinItem,
   OFFICIAL_MAP_PINS
 } from '../../data/map26';
+import { usePinchZoom } from '../../hooks/usePinchZoom';
 import type { DetailSelection } from '../shared/DetailSheet';
 
 export interface VenuePinFocusTarget {
@@ -35,6 +36,8 @@ interface OfficialVenueMapProps {
 
 const GROUP_ORDER: MapPinGroup[] = ['acessos', 'areas', 'experiencias', 'marcas', 'estudios', 'lojas'];
 const DEFAULT_MAP_WIDTH = 1550;
+const MIN_MAP_WIDTH = 850;
+const MAX_MAP_WIDTH = 3400;
 
 export function OfficialVenueMap({
   focusPin,
@@ -51,6 +54,26 @@ export function OfficialVenueMap({
   const inlineContainerRef = useRef<HTMLDivElement>(null);
   const modalContainerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  const inlinePinch = usePinchZoom({
+    containerRef: inlineContainerRef,
+    scale: mapWidth,
+    minScale: MIN_MAP_WIDTH,
+    maxScale: MAX_MAP_WIDTH,
+    roundStep: 1,
+    onScaleChange: setMapWidth,
+    enabled: !isFullscreen
+  });
+
+  const modalPinch = usePinchZoom({
+    containerRef: modalContainerRef,
+    scale: mapWidth,
+    minScale: MIN_MAP_WIDTH,
+    maxScale: MAX_MAP_WIDTH,
+    roundStep: 1,
+    onScaleChange: setMapWidth,
+    enabled: isFullscreen
+  });
 
   const scrollPinIntoView = (pin: MapPinItem, widthPx: number, targetRef?: RefObject<HTMLDivElement | null>) => {
     const el = (targetRef ?? (isFullscreen ? modalContainerRef : inlineContainerRef)).current;
@@ -128,6 +151,7 @@ export function OfficialVenueMap({
   const selectedOrg = selectedPin?.orgId ? ORGANIZATIONS_BY_ID[selectedPin.orgId] ?? null : null;
 
   const handleSelectPin = (pin: MapPinItem) => {
+    if (inlinePinch.wasRecentlyPinching() || modalPinch.wasRecentlyPinching()) return;
     setSelectedPinId(pin.id);
     const nextWidth = Math.max(mapWidth, 1750);
     setMapWidth(nextWidth);
@@ -143,15 +167,18 @@ export function OfficialVenueMap({
 
   const isZoomedIn = mapWidth >= 1700;
 
+  const mapHeightPx = Math.round(mapWidth * (715 / 2200));
+  const zoomPercent = Math.round((mapWidth / DEFAULT_MAP_WIDTH) * 100);
+
   const renderMapViewport = (heightClass: string, refObj: RefObject<HTMLDivElement | null>) => (
     <div
       ref={refObj}
-      className={`relative overflow-auto rounded-2xl border border-amber-900/35 bg-[#F4E6C9] ${heightClass}`}
+      className={`pinch-map-viewport relative overflow-auto rounded-2xl border border-amber-900/35 bg-[#F4E6C9] ${heightClass}`}
       style={{ WebkitOverflowScrolling: 'touch' }}
     >
       <div
         className="relative select-none"
-        style={{ width: `${mapWidth}px`, aspectRatio: '2200 / 715' }}
+        style={{ width: `${mapWidth}px`, height: `${mapHeightPx}px` }}
       >
         <img
           src="/assets/ccxp26-mapa-oficial.webp"
@@ -238,22 +265,25 @@ export function OfficialVenueMap({
           </div>
           <h2 className="font-display mt-1 text-lg font-bold">Mapa Oficial do Pavilhão CCXP26</h2>
           <p className="mt-0.5 text-xs text-muted">
-            Arraste o mapa, dê zoom e toque em qualquer número para descobrir o estande ou buscar abaixo.
+            Arraste o mapa, faça pinça com 2 dedos (ou use +/−) para ampliar e toque em qualquer número.
           </p>
         </div>
 
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setMapWidth((w) => Math.max(950, w - 300))}
+            onClick={() => setMapWidth((w) => Math.max(MIN_MAP_WIDTH, w - 300))}
             className="surface-subtle rounded-xl border p-2 text-current hover:border-sky-400"
             aria-label="Reduzir zoom do mapa"
           >
             <Minus className="h-4 w-4" />
           </button>
+          <span className="font-mono-code min-w-[40px] text-center text-[11px] font-bold text-muted">
+            {zoomPercent}%
+          </span>
           <button
             type="button"
-            onClick={() => setMapWidth((w) => Math.min(2800, w + 300))}
+            onClick={() => setMapWidth((w) => Math.min(MAX_MAP_WIDTH, w + 300))}
             className="surface-subtle rounded-xl border p-2 text-current hover:border-sky-400"
             aria-label="Aumentar zoom do mapa"
           >
@@ -439,21 +469,24 @@ export function OfficialVenueMap({
             <div>
               <div className="text-sm font-extrabold">Mapa Oficial CCXP26 • São Paulo Expo</div>
               <div className="text-[11px] text-slate-400">
-                Arraste para explorar e toque nos números (1 a 88)
+                Use 2 dedos (pinça) para ampliar, arraste para navegar e toque nos números (1 a 88)
               </div>
             </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setMapWidth((w) => Math.max(1000, w - 350))}
+                onClick={() => setMapWidth((w) => Math.max(MIN_MAP_WIDTH, w - 350))}
                 className="rounded-xl bg-white/15 p-2 text-white"
                 aria-label="Reduzir zoom"
               >
                 <Minus className="h-4 w-4" />
               </button>
+              <span className="font-mono-code min-w-[40px] text-center text-[11px] font-bold text-slate-300">
+                {zoomPercent}%
+              </span>
               <button
                 type="button"
-                onClick={() => setMapWidth((w) => Math.min(2800, w + 350))}
+                onClick={() => setMapWidth((w) => Math.min(MAX_MAP_WIDTH, w + 350))}
                 className="rounded-xl bg-white/15 p-2 text-white"
                 aria-label="Aumentar zoom"
               >
@@ -469,7 +502,7 @@ export function OfficialVenueMap({
             </div>
           </div>
 
-          <div className="flex-1 overflow-hidden">{renderMapViewport('h-full', modalContainerRef)}</div>
+          <div className="min-h-0 flex-1 overflow-hidden">{renderMapViewport('h-full', modalContainerRef)}</div>
 
           {selectedPin && (
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-slate-900/95 px-3.5 py-2.5 text-white">

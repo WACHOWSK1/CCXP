@@ -7,6 +7,7 @@ import {
   parseTableSlot,
   VALLEY_ROWS
 } from '../../data/ccxpData';
+import { usePinchZoom } from '../../hooks/usePinchZoom';
 import type { PlannerState } from '../../store/usePlanner';
 
 export interface TableFocusTarget {
@@ -182,6 +183,8 @@ const LAYOUT = buildValleyLayout();
 const GUEST_ARTIST_COUNT = ALL_ARTISTS.filter((a) => a.isGuest).length;
 const SVG_W = 2460;
 const SVG_H = 468;
+const MIN_ZOOM = 0.32;
+const MAX_ZOOM = 2.2;
 
 export function ValleyMap({
   planner,
@@ -196,6 +199,16 @@ export function ValleyMap({
   const [mode, setMode] = useState<MapHighlightMode>('all');
   const [activeRow, setActiveRow] = useState<string | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
+
+  const { wasRecentlyPinching } = usePinchZoom({
+    containerRef: scrollRef,
+    scale: zoom,
+    minScale: MIN_ZOOM,
+    maxScale: MAX_ZOOM,
+    roundStep: 0.005,
+    onScaleChange: setZoom,
+    onInteract: () => setHasInteracted(true)
+  });
 
   const savedSet = useMemo(() => new Set(planner.savedArtists), [planner.savedArtists]);
   const visitedSet = useMemo(() => new Set(planner.visitedArtists), [planner.visitedArtists]);
@@ -300,7 +313,7 @@ export function ValleyMap({
         <div className="surface-card flex items-center gap-1 rounded-xl border p-1">
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.max(0.35, Number((z - 0.2).toFixed(2))))}
+            onClick={() => setZoom((z) => Math.max(MIN_ZOOM, Number((z - 0.2).toFixed(2))))}
             className="rounded-lg p-1.5 text-muted hover:bg-slate-500/15 hover:text-current"
             aria-label="Diminuir zoom"
           >
@@ -311,7 +324,7 @@ export function ValleyMap({
           </span>
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.2).toFixed(2))))}
+            onClick={() => setZoom((z) => Math.min(MAX_ZOOM, Number((z + 0.2).toFixed(2))))}
             className="rounded-lg p-1.5 text-muted hover:bg-slate-500/15 hover:text-current"
             aria-label="Aumentar zoom"
           >
@@ -367,14 +380,14 @@ export function ValleyMap({
         <div className="flex items-center justify-between gap-2 bg-[#152E96] px-4 py-2 text-xs font-extrabold text-white">
           <span>PLANTA DE MESAS • ARTISTS’ VALLEY CCXP26</span>
           <span className="hidden text-[11px] font-semibold text-sky-200 sm:inline">
-            Arraste ou toque numa fileira acima • Toque em qualquer mesa
+            Arraste, use pinça (2 dedos) ou toque numa fileira acima • Toque em qualquer mesa
           </span>
         </div>
 
         {!hasInteracted && (
           <div className="flex items-center justify-center gap-1.5 bg-[#0F1E5C] px-3 py-1 text-[11px] font-bold text-sky-200 sm:hidden">
             <MoveHorizontal className="h-3.5 w-3.5 text-amber-300" />
-            Arraste o mapa para os lados ou toque numa fileira (A–N)
+            Arraste, faça pinça com 2 dedos p/ ampliar ou toque em A–N
           </div>
         )}
 
@@ -383,7 +396,7 @@ export function ValleyMap({
           onScroll={() => {
             if (!hasInteracted) setHasInteracted(true);
           }}
-          className="max-h-[470px] w-full cursor-grab overflow-auto active:cursor-grabbing"
+          className="pinch-map-viewport max-h-[470px] w-full cursor-grab overflow-auto active:cursor-grabbing"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           <svg
@@ -513,7 +526,10 @@ export function ValleyMap({
               return (
                 <g
                   key={box.mesa}
-                  onClick={() => onSelectTable(box.mesa)}
+                  onClick={() => {
+                    if (wasRecentlyPinching()) return;
+                    onSelectTable(box.mesa);
+                  }}
                   className="cursor-pointer transition-opacity"
                   opacity={dimmed && !isFocused ? 0.16 : 1}
                 >

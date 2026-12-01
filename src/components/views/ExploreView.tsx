@@ -17,6 +17,7 @@ import {
   Sparkles,
   Store,
   Ticket,
+  Trophy,
   User,
   X
 } from 'lucide-react';
@@ -27,11 +28,17 @@ import {
   CONFIRMED_LANDMARKS,
   EVENT_DAY_LIST,
   FONTES,
+  formatDaysShort,
   METADADOS,
   normalizeText,
   PHOTO_PRICING,
   SCHEDULE_ALERTS
 } from '../../data/ccxpData';
+import {
+  GUILDA_ALL_GROUPS,
+  GUILDA_MISSIONS,
+  GUILDA_OFFICIAL_URL
+} from '../../data/guildaMissions';
 import {
   getMapPinForActivation,
   getMapPinsForOrg,
@@ -92,6 +99,15 @@ export function ExploreView({
   const [guestFilter, setGuestFilter] = useState<'all' | '03' | '04' | '05' | 'valley' | 'paid'>('all');
   const [showGuestArt, setShowGuestArt] = useState(false);
   const [rulesTab, setRulesTab] = useState<RulesTab>('proibido');
+  const [guildaDayFilter, setGuildaDayFilter] = useState<'all' | '03' | '04' | '05' | '06'>('all');
+
+  const filteredGuildaMissions = useMemo(
+    () =>
+      guildaDayFilter === 'all'
+        ? GUILDA_MISSIONS
+        : GUILDA_MISSIONS.filter((m) => m.dayCodes.includes(guildaDayFilter)),
+    [guildaDayFilter]
+  );
 
   const filteredActivations = useMemo(() => {
     const q = normalizeText(search);
@@ -305,7 +321,7 @@ export function ExploreView({
                       )}
                       {act.datas_confirmadas.length > 0 ? (
                         <span className="rounded-md bg-slate-500/15 px-2 py-0.5 text-[10px] font-bold text-muted">
-                          {act.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
+                          {formatDaysShort(act.datas_confirmadas)}
                         </span>
                       ) : (
                         <span className="text-[10px] font-semibold text-muted">Na edição</span>
@@ -761,6 +777,201 @@ export function ExploreView({
             </div>
           </section>
 
+          {/* Official Guilda CCXP Missions (NOVOS_02) */}
+          <section className="surface-card rounded-3xl border p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-black text-amber-400 uppercase">
+                    <Trophy className="h-3 w-3" /> Guilda CCXP • 03 a 06/12
+                  </span>
+                  <span className="text-[11px] font-bold text-muted">9 comunidades • 8 missões oficiais</span>
+                </div>
+                <h2 className="font-display mt-1 text-lg font-bold">Missões Oficiais da Guilda CCXP</h2>
+                <p className="mt-0.5 text-xs text-muted">
+                  Complete os desafios pelo pavilhão e valide no Ponto de Encontro da Guilda (Magic Market • Pin 9) para retirar brindes, fitas e prêmios colecionáveis.
+                </p>
+              </div>
+              <a
+                href={GUILDA_OFFICIAL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#EC3986] px-3 py-2 text-xs font-extrabold text-white"
+              >
+                Site da Guilda <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            {/* 9 Guilda Communities Pills */}
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {GUILDA_ALL_GROUPS.map((g) => (
+                <span
+                  key={g.name}
+                  className="surface-subtle inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: g.color }} />
+                  {g.name}
+                </span>
+              ))}
+            </div>
+
+            {/* Day Filter Pills */}
+            <div className="no-scrollbar mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+              {(
+                [
+                  { id: 'all', label: `Todas (${GUILDA_MISSIONS.length})` },
+                  { id: '03', label: 'Qui 03/12' },
+                  { id: '04', label: 'Sex 04/12' },
+                  { id: '05', label: 'Sáb 05/12' },
+                  { id: '06', label: 'Dom 06/12' }
+                ] as const
+              ).map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => setGuildaDayFilter(d.id)}
+                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                    guildaDayFilter === d.id
+                      ? 'bg-amber-400 text-slate-950 shadow'
+                      : 'surface-subtle border text-muted hover:text-current'
+                  }`}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {filteredGuildaMissions.map((m) => {
+                const primaryActId =
+                  m.id === 'gm-trilha-heroi'
+                    ? guildaDayFilter === '04'
+                      ? m.activationIds[1]
+                      : guildaDayFilter === '05'
+                        ? m.activationIds[2]
+                        : m.activationIds[0]
+                    : m.activationIds[0];
+                const isSaved = primaryActId ? planner.savedActivations.includes(primaryActId) : false;
+                const isDone = primaryActId ? planner.doneActivations.includes(primaryActId) : false;
+                return (
+                  <div
+                    key={m.id}
+                    className={`surface-subtle flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-3.5 transition ${
+                      isDone ? 'border-emerald-400/40 opacity-75' : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => primaryActId && onSelectDetail({ type: 'activation', id: primaryActId })}
+                      className="text-left"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase">
+                          <span
+                            className="h-2.5 w-2.5 rounded-full"
+                            style={{ backgroundColor: m.accentColor }}
+                          />
+                          Guilda {m.guild}
+                        </span>
+                        <span className="rounded-full bg-slate-500/15 px-2 py-0.5 text-[10px] font-extrabold text-sky-400">
+                          {m.daysLabel}
+                        </span>
+                      </div>
+                      <h3 className="mt-1.5 text-sm font-extrabold leading-snug">{m.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{m.summary}</p>
+                      <p className="mt-1.5 text-[11px] font-bold text-amber-400">{m.rewardHint}</p>
+                    </button>
+
+                    {m.id === 'gm-trilha-heroi' && (
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        {[
+                          { label: 'Dia 1 (03/12)', id: m.activationIds[0] },
+                          { label: 'Dia 2 (04/12)', id: m.activationIds[1] },
+                          { label: 'Dia 3 (05/12)', id: m.activationIds[2] }
+                        ].map((step) => (
+                          <button
+                            key={step.id}
+                            type="button"
+                            onClick={() => onSelectDetail({ type: 'activation', id: step.id })}
+                            className="surface-card rounded-lg border px-2 py-0.5 text-[10px] font-bold text-sky-400 hover:border-sky-400"
+                          >
+                            {step.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-500/15 pt-2">
+                      <span className="text-[10px] font-semibold text-muted">
+                        {m.validationHint}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {m.id === 'gm-caca-artes' && (
+                          <button
+                            type="button"
+                            onClick={() => onJumpToValleyTable('F01-02')}
+                            className="rounded-lg bg-[#152E96] px-2 py-1 text-[10px] font-extrabold text-white"
+                          >
+                            Mapa Valley
+                          </button>
+                        )}
+                        {primaryActId && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => onToggleSavedActivation(primaryActId)}
+                              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-extrabold transition ${
+                                isSaved
+                                  ? 'bg-[#EC3986] text-white'
+                                  : 'surface-card border text-muted hover:text-current'
+                              }`}
+                            >
+                              <Bookmark className={`h-3 w-3 ${isSaved ? 'fill-current' : ''}`} />
+                              {isSaved ? 'Salva' : 'Salvar'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onToggleDoneActivation(primaryActId)}
+                              className={`flex h-6 w-6 items-center justify-center rounded-lg transition ${
+                                isDone
+                                  ? 'bg-emerald-400 text-slate-950'
+                                  : 'surface-card border text-muted hover:border-emerald-400'
+                              }`}
+                              aria-label="Marcar missão como concluída"
+                              title={isDone ? 'Concluída' : 'Marcar Já fiz'}
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onJumpToVenuePin(9)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-extrabold text-white"
+              >
+                <MapPin className="h-3.5 w-3.5" /> Localizar Magic Market / Guilda (Pin 9)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeSubTab('ativacoes');
+                  onChangeAccessFilter('validacao');
+                }}
+                className="surface-subtle rounded-xl border px-3.5 py-2 text-xs font-extrabold text-sky-400"
+              >
+                Ver todas na aba Ativações →
+              </button>
+            </div>
+          </section>
+
           {/* Venue & Opening Hours */}
           <section className="surface-card rounded-3xl border p-5">
             <h1 className="font-display text-xl font-bold">Localização, Acesso & Horários</h1>
@@ -888,7 +1099,7 @@ export function ExploreView({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-extrabold">{p.sessao}</span>
                     <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
-                      {p.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
+                      {formatDaysShort(p.datas_confirmadas)}
                     </span>
                   </div>
                   {p.descricao && (

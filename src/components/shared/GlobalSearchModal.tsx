@@ -7,6 +7,7 @@ import {
   ALL_ORGANIZATIONS,
   ALL_SESSIONS,
   EVENT_DAYS,
+  formatDaysShort,
   formatTimeRange,
   getStageStyle,
   normalizeText
@@ -190,7 +191,7 @@ export function GlobalSearchModal({
                           </div>
                         </div>
                         <span className="shrink-0 rounded-full bg-[#EC3986]/15 px-2 py-0.5 text-[11px] font-bold text-[#EC3986]">
-                          {g.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
+                          {formatDaysShort(g.datas_confirmadas)}
                         </span>
                       </button>
                     ))}

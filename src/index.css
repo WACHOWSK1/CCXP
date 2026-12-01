@@ -60,6 +60,12 @@
     touch-action: manipulation;
   }
 
+  /* Inside pinchable map viewports, block browser page-zoom even if a finger lands on a pin button */
+  .pinch-map-viewport,
+  .pinch-map-viewport * {
+    touch-action: pan-x pan-y;
+  }
+
   html.light body {
     background-color: #F4F6FB;
     color: #0F172A;

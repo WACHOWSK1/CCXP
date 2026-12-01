@@ -21,6 +21,7 @@ import {
   ARTISTS_BY_TABLE,
   EVENT_DAYS,
   FONTES,
+  formatDaysShort,
   formatTimeRange,
   getPricingForSession,
   getStageStyle,
@@ -515,7 +516,7 @@ export function DetailSheet({
                               )}
                               {artist.status === 'datas_confirmadas' && !(artist.datas_confirmadas.length === 1 && artist.datas_confirmadas[0] === '2026-12-03') && (
                                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-400">
-                                  Confirmado {artist.datas_confirmadas.map((d) => d.slice(8)).join(', ')}/12
+                                  Confirmado {formatDaysShort(artist.datas_confirmadas)}
                                 </span>
                               )}
                               {artist.status === 'datas_pendentes' && (
@@ -627,6 +628,7 @@ export function DetailSheet({
               act.reserva_url || (normalizeText(act.marca) === 'hbo max' ? FONTES.hboreserva.url : null);
             const mapPin = getMapPinForActivation(act.marca_id, act.titulo);
             const isGincana = act.id === 'at-carimbo';
+            const isCacaArtes = act.id === 'at-lwgot7ng6qulnwdy34wzngx1';
 
             return (
               <div className="space-y-4">
@@ -660,7 +662,7 @@ export function DetailSheet({
                     )}
                     {act.datas_confirmadas.length > 0 && (
                       <span className="surface-subtle rounded-full border px-2.5 py-1 text-xs font-bold">
-                        {act.datas_confirmadas.map((d) => d.slice(8)).join(' e ')}/12
+                        {formatDaysShort(act.datas_confirmadas)}
                       </span>
                     )}
                   </div>
@@ -742,6 +744,19 @@ export function DetailSheet({
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-xs font-extrabold text-white shadow-lg"
                   >
                     <Stamp className="h-4 w-4 text-emerald-300" /> Ver as 6 Mesas da Gincana no Mapa do Valley
+                  </button>
+                )}
+
+                {isCacaArtes && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onJumpToValleyTable('F01-02');
+                      onClose();
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-xs font-extrabold text-white shadow-lg"
+                  >
+                    <MapPin className="h-4 w-4 text-amber-300" /> Abrir Mapa do Artists’ Valley para Caça às Artes
                   </button>
                 )}
 

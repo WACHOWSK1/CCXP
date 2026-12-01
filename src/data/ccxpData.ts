@@ -52,6 +52,14 @@ export function formatTimeRange(inicio: string | null, fim: string | null): stri
   return `${inicio} – ${fim}`;
 }
 
+export function formatDaysShort(dates: string[]): string {
+  const days = dates.map((d) => d.slice(8)).filter(Boolean);
+  if (days.length === 0) return '';
+  if (days.length === 1) return `${days[0]}/12`;
+  if (days.length === 2) return `${days[0]} e ${days[1]}/12`;
+  return `${days.slice(0, -1).join(', ')} e ${days[days.length - 1]}/12`;
+}
+
 export function canonicalizeVenue(local: string): string {
   if (
     local === 'Ponto de Encontro da Guilda, Magic Market' ||

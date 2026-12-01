@@ -39,7 +39,7 @@
       "registros_grade_sabado": 117,
       "registros_grade_somente_palcos": 181,
       "sessoes_complementares": 81,
-      "experiencias": 112,
+      "experiencias": 114,
       "organizacoes_total": 129,
       "vendas_documentadas": 38,
       "perfis_e_convidados_indexados": 304,
@@ -347,6 +347,11 @@
       "titulo": "Repórter Geek • atrações de Pokémon e acesso ao estande",
       "url": "https://reportergeek.com.br/2026/11/29/ccxp26-pokemon-pikachu-eevee-ativacoes/",
       "consultado_em": "2026-11-29"
+    },
+    "guilda_ccxp": {
+      "titulo": "CCXP Guilda • Missões Oficiais",
+      "url": "https://ccxp.com.br/guilda-ccxp/",
+      "consultado_em": "2026-11-30"
     }
   },
   "agenda_oficial": [
@@ -29797,7 +29802,7 @@
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda Colecionadores • Colecionadores de Memórias",
-      "resumo": "Valide os desafios da comunidade de colecionadores no Magic Market. A entrega das fitas depende do estoque.",
+      "resumo": "Participe da missão da Guilda Colecionadores, mostre sua paixão pelo hobby e valide no Magic Market para garantir sua fita/recompensa enquanto durar o estoque.",
       "datas_confirmadas": [
         "2026-12-05"
       ],
@@ -29818,14 +29823,14 @@
       "fonte_url": "https://ccxp.com.br/experiencias/?s=05%2F12+%7C+17%3A45+%C3%A0s+18%3A45+%7C+Guilda+Colecionadores+%7C+Colecionadores+de+Mem%C3%B3rias",
       "agendamento_cadastrado": [],
       "publicacao_ficha": "2026-11-28",
-      "descricao": "Valide os desafios da comunidade de colecionadores no Magic Market. A entrega das fitas depende do estoque."
+      "descricao": "Participe da missão da Guilda Colecionadores, mostre sua paixão pelo hobby e valide no Magic Market para garantir sua fita/recompensa enquanto durar o estoque."
     },
     {
       "id": "at-e86xvg48j7cplxk23gi0vrp8",
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda Fantasia • Fotos para Todos Premiar",
-      "resumo": "Missão de fantasia que pede três fotos relacionadas à Terra-Média. A validação acontece no ponto da Guilda.",
+      "resumo": "Tire 3 fotos para celebrar o Fellowship Forever e garanta um prêmio secreto e colecionável na validação com a Guilda CCXP Fantasia no Magic Market!",
       "datas_confirmadas": [
         "2026-12-04"
       ],
@@ -29848,14 +29853,14 @@
         "Não"
       ],
       "publicacao_ficha": "2026-11-28",
-      "descricao": "Missão de fantasia que pede três fotos relacionadas à Terra-Média. A validação acontece no ponto da Guilda."
+      "descricao": "Tire 3 fotos para celebrar o Fellowship Forever e garanta um prêmio secreto e colecionável na validação com a Guilda CCXP Fantasia no Magic Market!"
     },
     {
       "id": "at-lwgot7ng6qulnwdy34wzngx1",
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda Quadrinhos • Caça às Artes: Multiverso dos Quadrinhos",
-      "resumo": "Fotografe três artes no Artists’ Valley e apresente os registros no Magic Market. Temas incluem Senhor dos Anéis e quadrinhos.",
+      "resumo": "Explore o Artists’ Valley e encontre 3 artes: uma de Senhor dos Anéis, uma do Universo Absoluto da DC e uma obra autoral. Tire fotos e valide no Magic Market para garantir sua recompensa!",
       "datas_confirmadas": [
         "2026-12-05"
       ],
@@ -29878,14 +29883,14 @@
         "Não"
       ],
       "publicacao_ficha": "2026-11-28",
-      "descricao": "Fotografe três artes no Artists’ Valley e apresente os registros no Magic Market. Temas incluem Senhor dos Anéis e quadrinhos."
+      "descricao": "Explore o Artists’ Valley e encontre 3 artes: uma de Senhor dos Anéis, uma do Universo Absoluto da DC e uma obra autoral. Tire fotos e valide no Magic Market para garantir sua recompensa!"
     },
     {
       "id": "at-bnsak56gpayjl1027ei5xvnd",
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda RPG & Board • Trilha do Herói – Dia 2: Herói Encantado",
-      "resumo": "Complete pelo menos três tarefas da etapa Herói Encantado e valide a missão com a guilda.",
+      "resumo": "Missão com variação diária da Guilda RPG & Board Games (Dia 2: Herói Encantado). Complete pelo menos 3 tarefas da etapa e valide com a Guilda no Magic Market.",
       "datas_confirmadas": [
         "2026-12-04"
       ],
@@ -29908,14 +29913,14 @@
         "Não"
       ],
       "publicacao_ficha": "2026-11-28",
-      "descricao": "Complete pelo menos três tarefas da etapa Herói Encantado e valide a missão com a guilda."
+      "descricao": "Missão com variação diária da Guilda RPG & Board Games (Dia 2: Herói Encantado). Complete pelo menos 3 tarefas da etapa e valide com a Guilda no Magic Market."
     },
     {
       "id": "at-pppia8ma9azmvo76k04ex0l2",
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda RPG & Board • Trilha do Herói – Dia 3: Herói Cativante",
-      "resumo": "Validação da etapa Herói Cativante. Complete pelo menos três das cinco tarefas e apresente-as à guilda.",
+      "resumo": "Missão com variação diária da Guilda RPG & Board Games (Dia 3: Herói Cativante). Complete pelo menos 3 das 5 tarefas do dia e valide no Magic Market.",
       "datas_confirmadas": [
         "2026-12-05"
       ],
@@ -29938,7 +29943,7 @@
         "Não"
       ],
       "publicacao_ficha": "2026-11-28",
-      "descricao": "Validação da etapa Herói Cativante. Complete pelo menos três das cinco tarefas e apresente-as à guilda."
+      "descricao": "Missão com variação diária da Guilda RPG & Board Games (Dia 3: Herói Cativante). Complete pelo menos 3 das 5 tarefas do dia e valide no Magic Market."
     },
     {
       "id": "at-qgdkqozqhhpz5d8bv23o6ipx",
@@ -31706,8 +31711,8 @@
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda Fantasia • Do Trono ao Anel",
-      "resumo": "Publique três fotos com cosplays, objetos ou espaços de fantasia. Mostre a publicação no ponto da Guilda para validar e retirar o brinde enquanto houver estoque.",
-      "descricao": "Publique três fotos com cosplays, objetos ou espaços de fantasia. Mostre a publicação no ponto da Guilda para validar e retirar o brinde enquanto houver estoque.",
+      "resumo": "Três fotos, diferentes mundos de fantasia e um prêmio secreto e colecionável! De Westeros à Terra-Média, explore a magia da CCXP26 com a Guilda Fantasia.",
+      "descricao": "Três fotos, diferentes mundos de fantasia e um prêmio secreto e colecionável! De Westeros à Terra-Média, explore a magia da CCXP26 com a Guilda Fantasia.",
       "datas_confirmadas": [
         "2026-12-03"
       ],
@@ -31735,8 +31740,8 @@
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda Filmes & Séries • A Senha Está na Cena",
-      "resumo": "Fotografe duas cenas espalhadas pelo Magic Market e identifique um filme ou série na etapa final. Há recompensa para os 80 primeiros que concluírem.",
-      "descricao": "Fotografe duas cenas espalhadas pelo Magic Market e identifique um filme ou série na etapa final. Há recompensa para os 80 primeiros que concluírem.",
+      "resumo": "Encontre cenas, tire fotos e teste sua memória de filmes e séries no Magic Market! Os 80 primeiros a acertar a etapa final ganham um prêmio.",
+      "descricao": "Encontre cenas, tire fotos e teste sua memória de filmes e séries no Magic Market! Os 80 primeiros a acertar a etapa final ganham um prêmio.",
       "datas_confirmadas": [
         "2026-12-03"
       ],
@@ -31764,8 +31769,8 @@
       "marca_id": "org-guilda-ccxp",
       "marca": "Guilda CCXP",
       "titulo": "Guilda RPG & Board • Trilha do Herói – Dia 1: Herói Guerreiro",
-      "resumo": "Complete três de cinco tarefas, como fotografar cosplays ou recomendar obras, e mostre os registros à Guilda para obter a insígnia de Herói Guerreiro.",
-      "descricao": "Complete três de cinco tarefas, como fotografar cosplays ou recomendar obras, e mostre os registros à Guilda para obter a insígnia de Herói Guerreiro.",
+      "resumo": "Missão com variação diária da Guilda RPG & Board Games (Dia 1: Herói Guerreiro). Complete as tarefas do dia e valide no Magic Market para conquistar a insígnia.",
+      "descricao": "Missão com variação diária da Guilda RPG & Board Games (Dia 1: Herói Guerreiro). Complete as tarefas do dia e valide no Magic Market para conquistar a insígnia.",
       "datas_confirmadas": [
         "2026-12-03"
       ],
@@ -31853,6 +31858,58 @@
         "redbull_03"
       ],
       "fonte_url": "https://reportergeek.com.br/2026/11/26/ccxp26-red-bull-tera-controles-de-ps5-como-premio-saiba-tudo/"
+    },
+    {
+      "id": "at-guilda-passaporte-ccxpeiro",
+      "marca_id": "org-guilda-ccxp",
+      "marca": "Guilda CCXP",
+      "titulo": "Guilda CCXPeiros • Passaporte CCXPeiro",
+      "resumo": "Viva a CCXP por inteiro: registre 3 acontecimentos pelo pavilhão, sempre bem acompanhado, e ganhe a sua ribbon de CCXPeiro! (Missão oficial de domingo, 06/12.)",
+      "descricao": "Viva a CCXP por inteiro: registre 3 acontecimentos pelo pavilhão, sempre bem acompanhado, e ganhe a sua ribbon de CCXPeiro! (Missão oficial de domingo, 06/12.)",
+      "datas_confirmadas": [
+        "2026-12-06"
+      ],
+      "status": "datas_confirmadas",
+      "local": "Ponto de Encontro da Guilda, Magic Market",
+      "acesso": "Validação presencial (Dom 06/12)",
+      "horarios": [
+        "Consulte horário de validação em ccxp.com.br/guilda-ccxp"
+      ],
+      "tipos": [
+        "Missão",
+        "Guilda CCXP",
+        "Brinde"
+      ],
+      "fontes": [
+        "guilda_ccxp"
+      ],
+      "fonte_url": "https://ccxp.com.br/guilda-ccxp/"
+    },
+    {
+      "id": "at-guilda-passaporte-asia",
+      "marca_id": "org-guilda-ccxp",
+      "marca": "Guilda CCXP",
+      "titulo": "Guilda Otaku & K-Content • Passaporte Ásia: K-Content & Otaku",
+      "resumo": "Explore a CCXP pelos universos do K-Content e da Cultura Otaku! Escolha 3 entre 6 desafios, registre sua jornada pelo evento e complete a missão para conquistar sua recompensa. (Dom 06/12.)",
+      "descricao": "Explore a CCXP pelos universos do K-Content e da Cultura Otaku! Escolha 3 entre 6 desafios, registre sua jornada pelo evento e complete a missão para conquistar sua recompensa. (Dom 06/12.)",
+      "datas_confirmadas": [
+        "2026-12-06"
+      ],
+      "status": "datas_confirmadas",
+      "local": "Ponto de Encontro da Guilda, Magic Market",
+      "acesso": "Validação presencial (Dom 06/12)",
+      "horarios": [
+        "Consulte horário de validação em ccxp.com.br/guilda-ccxp"
+      ],
+      "tipos": [
+        "Missão",
+        "Guilda CCXP",
+        "Brinde"
+      ],
+      "fontes": [
+        "guilda_ccxp"
+      ],
+      "fonte_url": "https://ccxp.com.br/guilda-ccxp/"
     }
   ],
   "organizacoes": [
@@ -32884,9 +32941,9 @@
       "vinculo": "Expositor ou parceiro de atividade",
       "no_diretorio_ccxp": false,
       "venda_no_evento": "nao_verificada",
-      "local": null,
-      "descricao": "Rede de comunidades de fãs que organiza missões, trocas entre colecionadores e debates no Omni. O ponto de encontro fica no Magic Market.",
-      "site_marca": null,
+      "local": "Magic Market • Ponto de Encontro da Guilda (Pin 9)",
+      "descricao": "Comunidades oficiais da CCXP26 (Colecionadores, Ficção Científica, CCXPeiros, Filmes & Séries, RPG & Board Games, Fantasia, Quadrinhos, Otaku e K-Content) com missões diárias e brindes no Magic Market.",
+      "site_marca": "https://ccxp.com.br/guilda-ccxp/",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
@@ -32905,7 +32962,9 @@
         "at-lwgot7ng6qulnwdy34wzngx1",
         "at-eum4m2sinbvsr3ae5w65vbyr",
         "at-auuutkdk0dg67z9x9y6svmc5",
-        "at-rk0bk3ra5b9l8uv4ljhp1g1w"
+        "at-rk0bk3ra5b9l8uv4ljhp1g1w",
+        "at-guilda-passaporte-ccxpeiro",
+        "at-guilda-passaporte-asia"
       ]
     },
     {
