@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Download, Moon, Search, Sun, WifiOff } from 'lucide-react';
+import { ArrowLeft, Download, Moon, Search, Sun, WifiOff } from 'lucide-react';
 import { EVENT_DAY_LIST } from '../../data/ccxpData';
 import type { EventDayId } from '../../types/ccxp';
 
@@ -12,6 +12,8 @@ interface AppHeaderProps {
   isInstalled: boolean;
   isOnline: boolean;
   isIos: boolean;
+  showBackButton: boolean;
+  onGoBack: () => void;
   onTriggerInstall: () => void;
   onGoHome: () => void;
 }
@@ -25,6 +27,8 @@ export function AppHeader({
   isInstalled,
   isOnline,
   isIos,
+  showBackButton,
+  onGoBack,
   onTriggerInstall,
   onGoHome
 }: AppHeaderProps) {
@@ -97,26 +101,40 @@ export function AppHeader({
       className="app-header-bar surface-header sticky top-0 z-40 border-b backdrop-blur-xl"
     >
       <div className="mx-auto max-w-5xl px-3 py-2 sm:px-5 sm:py-2.5">
-        {/* Top Row: Logo + (Desktop Day Switcher) + Utility Actions */}
+        {/* Top Row: (Back) + Logo + (Desktop Day Switcher) + Utility Actions */}
         <div className="flex items-center justify-between gap-2">
-          {/* Official CCXP26 wordmark */}
-          <button
-            type="button"
-            onClick={onGoHome}
-            className="flex shrink-0 items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EC3986]"
-            aria-label="Ir para o início do Guia CCXP26"
-          >
-            <div className="flex items-center rounded-lg bg-[#07080F] px-2 py-1 ring-1 ring-white/10">
-              <img
-                src="/assets/ccxp26-wordmark.png"
-                alt="CCXP26"
-                className="h-5 w-auto sm:h-6"
-              />
-            </div>
-            <span className="hidden text-xs font-semibold tracking-wider text-muted uppercase md:inline">
-              Guia Rápido
-            </span>
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {showBackButton && (
+              <button
+                type="button"
+                onClick={onGoBack}
+                className={`surface-subtle flex ${iconBtnSize} items-center justify-center rounded-xl border text-current transition hover:border-[#EC3986]/50 active:scale-95`}
+                aria-label="Voltar para a tela anterior"
+                title="Voltar"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+            )}
+            {/* Official CCXP26 wordmark (always jumps to Home) */}
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="flex shrink-0 items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EC3986]"
+              aria-label="Ir para o início do Guia CCXP26"
+              title="Ir para o Início"
+            >
+              <div className="flex items-center rounded-lg bg-[#07080F] px-2 py-1 ring-1 ring-white/10">
+                <img
+                  src="/assets/ccxp26-wordmark.png"
+                  alt="CCXP26"
+                  className="h-5 w-auto sm:h-6"
+                />
+              </div>
+              <span className="hidden text-xs font-semibold tracking-wider text-muted uppercase md:inline">
+                Guia Rápido
+              </span>
+            </button>
+          </div>
 
           {/* Desktop 3-Day Switcher */}
           <div className="hidden sm:block">{renderDayButtons(false)}</div>
@@ -164,7 +182,17 @@ export function AppHeader({
                 aria-label="Instalar Guia CCXP26 na tela inicial"
               >
                 <Download className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden min-[360px]:inline">Instalar</span>
+                <span
+                  className={
+                    showBackButton && !isOnline
+                      ? 'hidden min-[420px]:inline'
+                      : showBackButton
+                        ? 'hidden min-[380px]:inline'
+                        : 'hidden min-[360px]:inline'
+                  }
+                >
+                  Instalar
+                </span>
               </button>
             )}
           </div>

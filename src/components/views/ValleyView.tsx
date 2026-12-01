@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowDownAZ,
   Bookmark,
@@ -25,6 +25,8 @@ import type { DetailSelection } from '../shared/DetailSheet';
 import { type TableFocusTarget, ValleyMap } from '../valley/ValleyMap';
 
 interface ValleyViewProps {
+  subView: 'map' | 'list';
+  onChangeSubView: (v: 'map' | 'list') => void;
   planner: PlannerState;
   focusTarget: TableFocusTarget | null;
   onFocusTable: (mesa: string | null) => void;
@@ -38,6 +40,8 @@ type ListFilter = 'all' | 'guests' | 'gincana' | 'saved' | 'remaining';
 type SortMode = 'row' | 'alpha';
 
 export function ValleyView({
+  subView,
+  onChangeSubView,
   planner,
   focusTarget,
   onFocusTable,
@@ -46,7 +50,6 @@ export function ValleyView({
   onToggleVisitedArtist,
   onToggleGincanaStamp
 }: ValleyViewProps) {
-  const [subView, setSubView] = useState<'map' | 'list'>('map');
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<ListFilter>('all');
   const [rowFilter, setRowFilter] = useState<string>('all');
@@ -54,13 +57,6 @@ export function ValleyView({
   const [sortMode, setSortMode] = useState<SortMode>('row');
   const [visibleLimit, setVisibleLimit] = useState(60);
   const [showCardArt, setShowCardArt] = useState(false);
-
-  // Switch automatically to Map whenever a table jump is triggered (even if user was in List view)
-  useEffect(() => {
-    if (focusTarget) {
-      setSubView('map');
-    }
-  }, [focusTarget]);
 
   const filteredArtists = useMemo(() => {
     const q = normalizeText(search);
@@ -119,7 +115,7 @@ export function ValleyView({
           <div className="flex rounded-xl bg-black/30 p-1 text-xs font-extrabold">
             <button
               type="button"
-              onClick={() => setSubView('map')}
+              onClick={() => onChangeSubView('map')}
               className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition ${
                 subView === 'map' ? 'bg-amber-400 text-slate-950 shadow' : 'text-sky-100 hover:text-white'
               }`}
@@ -128,7 +124,7 @@ export function ValleyView({
             </button>
             <button
               type="button"
-              onClick={() => setSubView('list')}
+              onClick={() => onChangeSubView('list')}
               className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition ${
                 subView === 'list' ? 'bg-amber-400 text-slate-950 shadow' : 'text-sky-100 hover:text-white'
               }`}
@@ -173,10 +169,7 @@ export function ValleyView({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSubView('map');
-                    onFocusTable(code);
-                  }}
+                  onClick={() => onFocusTable(code)}
                   className="bg-[#152E96]/80 px-2 py-1 text-[10px] font-bold text-sky-200 hover:bg-[#152E96]"
                   title={`Ver ${code} no mapa`}
                 >
@@ -451,10 +444,7 @@ export function ValleyView({
                   <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-500/15 pt-2.5">
                     <button
                       type="button"
-                      onClick={() => {
-                        setSubView('map');
-                        onFocusTable(a.mesa);
-                      }}
+                      onClick={() => onFocusTable(a.mesa)}
                       className="surface-subtle inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold text-sky-400 transition hover:border-sky-400"
                       aria-label={`Ver mesa ${a.mesa} no mapa`}
                     >

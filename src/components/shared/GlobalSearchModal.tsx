@@ -177,10 +177,7 @@ export function GlobalSearchModal({
                       <button
                         key={g.id}
                         type="button"
-                        onClick={() => {
-                          onSelect({ type: 'guest', id: g.id });
-                          onClose();
-                        }}
+                        onClick={() => onSelect({ type: 'guest', id: g.id })}
                         className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-[#EC3986]/50"
                       >
                         <div className="min-w-0">
@@ -211,10 +208,7 @@ export function GlobalSearchModal({
                         <button
                           key={s.id}
                           type="button"
-                          onClick={() => {
-                            onSelect({ type: 'session', id: s.id });
-                            onClose();
-                          }}
+                          onClick={() => onSelect({ type: 'session', id: s.id })}
                           className="surface-subtle flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-sky-400/50"
                         >
                           <div className="min-w-0">
@@ -247,10 +241,7 @@ export function GlobalSearchModal({
                       <button
                         key={a.id}
                         type="button"
-                        onClick={() => {
-                          onSelect({ type: 'artist', id: a.id });
-                          onClose();
-                        }}
+                        onClick={() => onSelect({ type: 'artist', id: a.id })}
                         className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-amber-400/50"
                       >
                         <div className="min-w-0">
@@ -284,10 +275,7 @@ export function GlobalSearchModal({
                       <button
                         key={act.id}
                         type="button"
-                        onClick={() => {
-                          onSelect({ type: 'activation', id: act.id });
-                          onClose();
-                        }}
+                        onClick={() => onSelect({ type: 'activation', id: act.id })}
                         className="surface-subtle flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-emerald-400/50"
                       >
                         <div className="min-w-0">
@@ -324,10 +312,7 @@ export function GlobalSearchModal({
                         <button
                           key={o.id}
                           type="button"
-                          onClick={() => {
-                            onSelect({ type: 'org', id: o.id });
-                            onClose();
-                          }}
+                          onClick={() => onSelect({ type: 'org', id: o.id })}
                           className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-purple-400/50"
                         >
                           <div className="min-w-0">
@@ -365,10 +350,7 @@ export function GlobalSearchModal({
                       <button
                         key={pin.id}
                         type="button"
-                        onClick={() => {
-                          onJumpToVenuePin(pin.id);
-                          onClose();
-                        }}
+                        onClick={() => onJumpToVenuePin(pin.id)}
                         className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-sky-400/50"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">

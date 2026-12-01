@@ -1,4 +1,4 @@
-import { Bookmark, Calendar, Compass, Map, Sparkles } from 'lucide-react';
+import { Bookmark, Calendar, Compass, Home, Map } from 'lucide-react';
 import type { MainTab } from '../../types/ccxp';
 
 interface BottomNavProps {
@@ -7,8 +7,8 @@ interface BottomNavProps {
   savedCount: number;
 }
 
-const NAV_ITEMS: { id: MainTab; label: string; icon: typeof Sparkles }[] = [
-  { id: 'hoje', label: 'Hoje', icon: Sparkles },
+const NAV_ITEMS: { id: MainTab; label: string; icon: typeof Home }[] = [
+  { id: 'hoje', label: 'Início', icon: Home },
   { id: 'agenda', label: 'Agenda', icon: Calendar },
   { id: 'valley', label: 'Valley', icon: Map },
   { id: 'explorar', label: 'Explorar', icon: Compass },

@@ -27,7 +27,7 @@ import {
   SESSIONS_BY_ID
 } from '../../data/ccxpData';
 import type { LiveClock, PlannerState } from '../../store/usePlanner';
-import type { EventDayId, ExploreSubTab, MainTab } from '../../types/ccxp';
+import type { EventDayId, ExploreSubTab, ItinerarySubTab, MainTab } from '../../types/ccxp';
 import type { DetailSelection } from '../shared/DetailSheet';
 
 interface TodayViewProps {
@@ -41,7 +41,12 @@ interface TodayViewProps {
   onToggleSavedSession: (id: string) => void;
   onOpenSearch: () => void;
   onSelectDetail: (sel: DetailSelection) => void;
-  onNavigate: (tab: MainTab, exploreSub?: ExploreSubTab, activationFilter?: 'reserva' | 'senhas') => void;
+  onNavigate: (
+    tab: MainTab,
+    exploreSub?: ExploreSubTab,
+    activationFilter?: 'reserva' | 'senhas',
+    itinerarySub?: ItinerarySubTab
+  ) => void;
   isInstalled: boolean;
   onTriggerInstall: () => void;
 }
@@ -425,7 +430,7 @@ export function TodayView({
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('roteiro')}
+              onClick={() => onNavigate('roteiro', undefined, undefined, 'modelos')}
               className="shrink-0 rounded-xl bg-[#EC3986] px-4 py-2.5 text-xs font-extrabold text-white shadow-md shadow-[#EC3986]/25 transition hover:brightness-110"
             >
               Ver Roteiros Prontos

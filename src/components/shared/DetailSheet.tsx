@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   Bookmark,
   Calendar,
   CheckCircle2,
@@ -47,6 +48,8 @@ export type DetailSelection =
 interface DetailSheetProps {
   selection: DetailSelection;
   onClose: () => void;
+  canGoBack?: boolean;
+  onStepBack?: () => void;
   onSelect: (sel: DetailSelection) => void;
   onJumpToValleyTable: (mesa: string) => void;
   onJumpToVenuePin: (pinId: number) => void;
@@ -64,6 +67,8 @@ interface DetailSheetProps {
 export function DetailSheet({
   selection,
   onClose,
+  canGoBack = false,
+  onStepBack,
   onSelect,
   onJumpToValleyTable,
   onJumpToVenuePin,
@@ -79,8 +84,18 @@ export function DetailSheet({
 }: DetailSheetProps) {
   const scrollBodyRef = useRef<HTMLDivElement>(null);
 
+  const isValidSelection = Boolean(
+    selection &&
+      (selection.type === 'table' ||
+        (selection.type === 'session' && SESSIONS_BY_ID[selection.id]) ||
+        (selection.type === 'artist' && ARTISTS_BY_ID[selection.id]) ||
+        (selection.type === 'activation' && ACTIVATIONS_BY_ID[selection.id]) ||
+        (selection.type === 'org' && ORGANIZATIONS_BY_ID[selection.id]) ||
+        (selection.type === 'guest' && GUESTS_BY_ID[selection.id]))
+  );
+
   useEffect(() => {
-    if (!selection) return;
+    if (!isValidSelection) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
@@ -91,7 +106,7 @@ export function DetailSheet({
       document.body.style.overflow = prev;
       window.removeEventListener('keydown', onKey);
     };
-  }, [selection, onClose]);
+  }, [isValidSelection, onClose]);
 
   useEffect(() => {
     if (scrollBodyRef.current) {
@@ -99,7 +114,7 @@ export function DetailSheet({
     }
   }, [selection]);
 
-  if (!selection) return null;
+  if (!selection || !isValidSelection) return null;
 
   const findLinkedGuest = (pessoaIds: string[], name: string) => {
     const target = normalizeText(name);
@@ -123,6 +138,25 @@ export function DetailSheet({
         <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
           <div className="h-1 w-10 rounded-full bg-slate-500/40" />
         </div>
+
+        {canGoBack && onStepBack && (
+          <div className="flex items-center justify-between gap-2 border-b border-slate-500/15 px-5 py-2">
+            <button
+              type="button"
+              onClick={onStepBack}
+              className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs font-extrabold text-sky-400 transition hover:bg-sky-400/10"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Voltar ao item anterior
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-[11px] font-bold text-muted hover:text-current"
+            >
+              Fechar tudo
+            </button>
+          </div>
+        )}
 
         <div
           ref={scrollBodyRef}
@@ -604,10 +638,7 @@ export function DetailSheet({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    onJumpToValleyTable(mesa);
-                    onClose();
-                  }}
+                  onClick={() => onJumpToValleyTable(mesa)}
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-sm font-extrabold text-white shadow-lg transition hover:brightness-110"
                 >
                   <MapPin className="h-4 w-4 text-amber-300" /> Localizar Mesa {mesa} no Mapa do Valley
@@ -650,10 +681,7 @@ export function DetailSheet({
                     {mapPin && (
                       <button
                         type="button"
-                        onClick={() => {
-                          onJumpToVenuePin(mapPin.id);
-                          onClose();
-                        }}
+                        onClick={() => onJumpToVenuePin(mapPin.id)}
                         style={{ backgroundColor: MAP_GROUP_META[mapPin.group].color }}
                         className="font-mono-code inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black text-white shadow"
                       >
@@ -712,10 +740,7 @@ export function DetailSheet({
                 {mapPin && (
                   <button
                     type="button"
-                    onClick={() => {
-                      onJumpToVenuePin(mapPin.id);
-                      onClose();
-                    }}
+                    onClick={() => onJumpToVenuePin(mapPin.id)}
                     className="surface-subtle flex w-full items-center justify-center gap-2 rounded-2xl border border-sky-400/40 py-2.5 text-xs font-extrabold text-sky-400 transition hover:bg-sky-400/10"
                   >
                     <MapPin className="h-4 w-4" /> Ver Pin {mapPin.id} ({mapPin.name}) no Mapa Oficial CCXP26
@@ -737,10 +762,7 @@ export function DetailSheet({
                 {isGincana && (
                   <button
                     type="button"
-                    onClick={() => {
-                      onJumpToValleyTable('B11-12');
-                      onClose();
-                    }}
+                    onClick={() => onJumpToValleyTable('B11-12')}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-xs font-extrabold text-white shadow-lg"
                   >
                     <Stamp className="h-4 w-4 text-emerald-300" /> Ver as 6 Mesas da Gincana no Mapa do Valley
@@ -750,10 +772,7 @@ export function DetailSheet({
                 {isCacaArtes && (
                   <button
                     type="button"
-                    onClick={() => {
-                      onJumpToValleyTable('F01-02');
-                      onClose();
-                    }}
+                    onClick={() => onJumpToValleyTable('F01-02')}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-xs font-extrabold text-white shadow-lg"
                   >
                     <MapPin className="h-4 w-4 text-amber-300" /> Abrir Mapa do Artists’ Valley para Caça às Artes
@@ -843,10 +862,7 @@ export function DetailSheet({
                       <button
                         key={pin.id}
                         type="button"
-                        onClick={() => {
-                          onJumpToVenuePin(pin.id);
-                          onClose();
-                        }}
+                        onClick={() => onJumpToVenuePin(pin.id)}
                         style={{ backgroundColor: MAP_GROUP_META[pin.group].color }}
                         className="font-mono-code inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-black text-white shadow"
                       >
@@ -881,10 +897,7 @@ export function DetailSheet({
                       <button
                         key={pin.id}
                         type="button"
-                        onClick={() => {
-                          onJumpToVenuePin(pin.id);
-                          onClose();
-                        }}
+                        onClick={() => onJumpToVenuePin(pin.id)}
                         className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#152E96] px-4 py-2.5 text-xs font-extrabold text-white shadow transition hover:brightness-110"
                       >
                         <MapPin className="h-4 w-4 text-amber-300" /> Localizar Pin {pin.id} ({pin.name}) no Mapa
@@ -1003,10 +1016,7 @@ export function DetailSheet({
                 {g.valleyTable && (
                   <button
                     type="button"
-                    onClick={() => {
-                      onJumpToValleyTable(g.valleyTable!);
-                      onClose();
-                    }}
+                    onClick={() => onJumpToValleyTable(g.valleyTable!)}
                     className="flex w-full items-center justify-between rounded-2xl bg-[#152E96] px-4 py-3 text-left text-white shadow-lg transition hover:brightness-110"
                   >
                     <div>

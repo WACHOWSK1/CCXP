@@ -4,6 +4,8 @@ export type MainTab = 'hoje' | 'agenda' | 'valley' | 'explorar' | 'roteiro';
 
 export type ExploreSubTab = 'ativacoes' | 'lojas' | 'convidados' | 'guia';
 
+export type ItinerarySubTab = 'plano' | 'modelos' | 'notas';
+
 export interface FonteInfo {
   titulo: string;
   url: string;

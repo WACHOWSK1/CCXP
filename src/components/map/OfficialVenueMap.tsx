@@ -32,6 +32,10 @@ interface OfficialVenueMapProps {
   onClearFocus: () => void;
   onSelectDetail: (sel: DetailSelection) => void;
   onJumpToValleyTable: (mesa: string) => void;
+  isFullscreen: boolean;
+  onOpenFullscreen: () => void;
+  onCloseFullscreen: () => void;
+  onOpenOrgFromFullscreen: (orgId: string) => void;
 }
 
 const GROUP_ORDER: MapPinGroup[] = ['acessos', 'areas', 'experiencias', 'marcas', 'estudios', 'lojas'];
@@ -43,13 +47,16 @@ export function OfficialVenueMap({
   focusPin,
   onClearFocus,
   onSelectDetail,
-  onJumpToValleyTable
+  onJumpToValleyTable,
+  isFullscreen,
+  onOpenFullscreen,
+  onCloseFullscreen,
+  onOpenOrgFromFullscreen
 }: OfficialVenueMapProps) {
   const [groupFilter, setGroupFilter] = useState<'all' | MapPinGroup>('all');
   const [query, setQuery] = useState('');
   const [selectedPinId, setSelectedPinId] = useState<number | null>(null);
   const [mapWidth, setMapWidth] = useState<number>(DEFAULT_MAP_WIDTH);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const inlineContainerRef = useRef<HTMLDivElement>(null);
   const modalContainerRef = useRef<HTMLDivElement>(null);
@@ -93,7 +100,6 @@ export function OfficialVenueMap({
     if (!focusPin) return;
     const pin = MAP_PIN_BY_ID[focusPin.pinId];
     if (!pin) return;
-    setIsFullscreen(false);
     setGroupFilter('all');
     setQuery('');
     setSelectedPinId(pin.id);
@@ -110,7 +116,7 @@ export function OfficialVenueMap({
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsFullscreen(false);
+      if (e.key === 'Escape') onCloseFullscreen();
     };
     window.addEventListener('keydown', onKey);
     // Center currently selected pin inside the fullscreen viewport when opening
@@ -126,7 +132,7 @@ export function OfficialVenueMap({
       window.removeEventListener('keydown', onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isFullscreen]);
+  }, [isFullscreen, onCloseFullscreen]);
 
   const matchingPinIds = useMemo(() => {
     const q = normalizeText(query);
@@ -161,8 +167,11 @@ export function OfficialVenueMap({
 
   const handleOpenSelectedOrg = () => {
     if (!selectedOrg) return;
-    if (isFullscreen) setIsFullscreen(false);
-    onSelectDetail({ type: 'org', id: selectedOrg.id });
+    if (isFullscreen) {
+      onOpenOrgFromFullscreen(selectedOrg.id);
+    } else {
+      onSelectDetail({ type: 'org', id: selectedOrg.id });
+    }
   };
 
   const isZoomedIn = mapWidth >= 1700;
@@ -306,7 +315,7 @@ export function OfficialVenueMap({
           </button>
           <button
             type="button"
-            onClick={() => setIsFullscreen(true)}
+            onClick={onOpenFullscreen}
             className="inline-flex items-center gap-1 rounded-xl bg-[#EC3986] px-3 py-2 text-xs font-extrabold text-white"
           >
             <Maximize2 className="h-3.5 w-3.5" /> Tela cheia
@@ -494,7 +503,7 @@ export function OfficialVenueMap({
               </button>
               <button
                 type="button"
-                onClick={() => setIsFullscreen(false)}
+                onClick={onCloseFullscreen}
                 className="inline-flex items-center gap-1 rounded-xl bg-[#EC3986] px-3 py-1.5 text-xs font-extrabold text-white"
               >
                 <Minimize2 className="h-3.5 w-3.5" /> Fechar

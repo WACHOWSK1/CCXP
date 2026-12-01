@@ -27,10 +27,12 @@ import {
 } from '../../data/ccxpData';
 import { getMapPinForActivation, getMapPinsForOrg } from '../../data/map26';
 import type { PlannerState } from '../../store/usePlanner';
-import type { EventDayId } from '../../types/ccxp';
+import type { EventDayId, ItinerarySubTab } from '../../types/ccxp';
 import type { DetailSelection } from '../shared/DetailSheet';
 
 interface ItineraryViewProps {
+  section: ItinerarySubTab;
+  onChangeSection: (section: ItinerarySubTab, replace?: boolean) => void;
   selectedDay: EventDayId;
   onSelectDay: (day: EventDayId) => void;
   planner: PlannerState;
@@ -52,6 +54,8 @@ interface ItineraryViewProps {
 }
 
 export function ItineraryView({
+  section,
+  onChangeSection,
   selectedDay,
   onSelectDay,
   planner,
@@ -71,7 +75,6 @@ export function ItineraryView({
   onJumpToValleyTable,
   onToast
 }: ItineraryViewProps) {
-  const [section, setSection] = useState<'plano' | 'modelos' | 'notas'>('plano');
   const [copied, setCopied] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -290,7 +293,7 @@ export function ItineraryView({
         <div className="surface-subtle mt-4 grid grid-cols-3 gap-1 rounded-2xl border p-1 text-xs font-extrabold">
           <button
             type="button"
-            onClick={() => setSection('plano')}
+            onClick={() => onChangeSection('plano')}
             className={`rounded-xl py-2 transition ${
               section === 'plano' ? 'bg-[#EC3986] text-white' : 'text-muted'
             }`}
@@ -299,7 +302,7 @@ export function ItineraryView({
           </button>
           <button
             type="button"
-            onClick={() => setSection('modelos')}
+            onClick={() => onChangeSection('modelos')}
             className={`flex items-center justify-center gap-1 rounded-xl py-2 transition ${
               section === 'modelos' ? 'bg-sky-400 text-slate-950' : 'text-muted'
             }`}
@@ -308,7 +311,7 @@ export function ItineraryView({
           </button>
           <button
             type="button"
-            onClick={() => setSection('notas')}
+            onClick={() => onChangeSection('notas')}
             className={`rounded-xl py-2 transition ${
               section === 'notas' ? 'bg-amber-400 text-slate-950' : 'text-muted'
             }`}
@@ -330,7 +333,7 @@ export function ItineraryView({
               </p>
               <button
                 type="button"
-                onClick={() => setSection('modelos')}
+                onClick={() => onChangeSection('modelos')}
                 className="mt-4 inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#EC3986] to-[#FF6B00] px-5 py-3 text-xs font-extrabold text-white shadow-lg"
               >
                 <Wand2 className="h-4 w-4" /> Explorar Roteiros Prontos
@@ -656,7 +659,7 @@ export function ItineraryView({
                     onClick={() => {
                       onMergeBatch(resolved);
                       if (route.targetDay) onSelectDay(route.targetDay);
-                      setSection('plano');
+                      onChangeSection('plano', true);
                       onToast(`Roteiro "${route.title}" adicionado ao seu plano!`);
                     }}
                     className="mt-4 w-full rounded-2xl bg-[#EC3986] py-2.5 text-xs font-extrabold text-white shadow transition hover:brightness-110"

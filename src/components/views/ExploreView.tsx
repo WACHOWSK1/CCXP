@@ -76,6 +76,10 @@ interface ExploreViewProps {
   focusPin: VenuePinFocusTarget | null;
   onClearFocusPin: () => void;
   onJumpToVenuePin: (pinId: number) => void;
+  venueMapFullscreen: boolean;
+  onOpenVenueMapFullscreen: () => void;
+  onCloseVenueMapFullscreen: () => void;
+  onOpenOrgFromMapFullscreen: (orgId: string) => void;
 }
 
 export function ExploreView({
@@ -92,7 +96,11 @@ export function ExploreView({
   onJumpToValleyTable,
   focusPin,
   onClearFocusPin,
-  onJumpToVenuePin
+  onJumpToVenuePin,
+  venueMapFullscreen,
+  onOpenVenueMapFullscreen,
+  onCloseVenueMapFullscreen,
+  onOpenOrgFromMapFullscreen
 }: ExploreViewProps) {
   const [search, setSearch] = useState('');
   const [onlySales, setOnlySales] = useState(true);
@@ -619,6 +627,10 @@ export function ExploreView({
             onClearFocus={onClearFocusPin}
             onSelectDetail={onSelectDetail}
             onJumpToValleyTable={onJumpToValleyTable}
+            isFullscreen={venueMapFullscreen}
+            onOpenFullscreen={onOpenVenueMapFullscreen}
+            onCloseFullscreen={onCloseVenueMapFullscreen}
+            onOpenOrgFromFullscreen={onOpenOrgFromMapFullscreen}
           />
 
           {/* Official CCXP26 Rules & Survival Guide (Transcribed cleanly from official CCXP26 cards!) */}

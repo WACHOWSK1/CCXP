@@ -12,7 +12,6 @@ export function usePwaInstall() {
   const [isInstalled, setIsInstalled] = useState(() => detectPlatform().isStandalone);
   const [isIos, setIsIos] = useState(() => detectPlatform().isIos);
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
-  const [showIosModal, setShowIosModal] = useState(false);
 
   useEffect(() => {
     const plat = detectPlatform();
@@ -45,7 +44,7 @@ export function usePwaInstall() {
     };
   }, []);
 
-  const triggerInstall = useCallback(async () => {
+  const triggerInstall = useCallback(async (): Promise<'native' | 'modal'> => {
     if (deferredPrompt) {
       await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
@@ -53,9 +52,9 @@ export function usePwaInstall() {
         setIsInstalled(true);
       }
       setDeferredPrompt(null);
-      return;
+      return 'native';
     }
-    setShowIosModal(true);
+    return 'modal';
   }, [deferredPrompt]);
 
   return {
@@ -63,8 +62,6 @@ export function usePwaInstall() {
     isInstalled,
     isIos,
     isOnline,
-    showIosModal,
-    setShowIosModal,
     triggerInstall
   };
 }
