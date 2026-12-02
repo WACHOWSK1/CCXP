@@ -450,6 +450,14 @@ export function getStageStyle(local: string): {
       borderClass: 'border-l-amber-400'
     };
   }
+  if (n.includes('thunder / omelete')) {
+    return {
+      shortName: 'Thunder / Omelete • A confirmar',
+      color: '#EC3986',
+      badgeClass: 'bg-[#EC3986]/15 text-[#FF69AC] border-[#EC3986]/35',
+      borderClass: 'border-l-[#EC3986]'
+    };
+  }
   if (n.includes('thunder')) {
     return {
       shortName: 'Palco Thunder',
@@ -498,12 +506,28 @@ export function getStageStyle(local: string): {
       borderClass: 'border-l-indigo-400'
     };
   }
+  if (n.includes('estande chiaroscuro')) {
+    return {
+      shortName: 'Estande Chiaroscuro • Pin 54',
+      color: '#F59E0B',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      borderClass: 'border-l-amber-400'
+    };
+  }
   if (n.includes('chiaroscuro')) {
     return {
       shortName: 'Palco Chiaroscuro',
       color: '#F59E0B',
       badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
       borderClass: 'border-l-amber-400'
+    };
+  }
+  if (n.includes('estande panini')) {
+    return {
+      shortName: 'Estande Panini • Pin 80',
+      color: '#EAB308',
+      badgeClass: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/35',
+      borderClass: 'border-l-yellow-400'
     };
   }
   if (n.includes('rpg')) {
@@ -577,14 +601,14 @@ export const CONFIRMED_LANDMARKS: ConfirmedLandmark[] = [
   {
     name: 'Nintendo (Switch 2)',
     location: 'Pin 38 • Rua 4 / Estúdios',
-    details: 'Estações jogáveis de Nintendo Switch 2 e fotos temáticas com Mario, Luigi e a Espada Mestra.',
+    details: 'Demos de Switch 2 (incl. Pokémon Pokopia), fotos com Mario/Luigi e sacochila Switch Sports Resort via QR My Nintendo (enquanto durar o estoque).',
     orgId: 'org-nintendo',
     mapPinId: 38
   },
   {
     name: 'Panini',
     location: 'Pin 80 • Setor 5E',
-    details: 'Estande em formato de castelo com HQs, mangás e colecionáveis.',
+    details: 'Castelo com Cabine de Vento, 4 capas exclusivas da feira, descontos até 80% (4 Marvel/DC por R$ 99,90) e autógrafos com pulseiras.',
     orgId: 'org-panini',
     mapPinId: 80
   },
@@ -650,11 +674,35 @@ export interface ScheduleAlert {
 export const SCHEDULE_ALERTS: ScheduleAlert[] = [
   {
     id: 'alert-marvel-day',
-    title: 'Marvel Day no Palco Thunder (Quinta 03/12)',
+    title: 'Marvel Day no Palco Thunder — Horários Definidos! (Quinta 03/12)',
     day: 'Quinta, 03/12 • Palco Thunder',
     description:
-      'As 4 faixas “Em Breve” do Palco Thunder na quinta reservam as atrações já anunciadas do Marvel Day (Vingadores: Doutor Destino, Assemble! Talk Show e Ultimato Encore). Confira a ordem exata no App CCXP na manhã de 03/12!',
+      'Grade atualizada em 01/12: 12h30–15h30 Vingadores: Ultimato Encore • 16h00–18h15 ASSEMBLE! Live Talk Show • 19h00–20h00 Marvel Studios: Vingadores – Doutor Destino (a faixa genérica de 12h15 saiu da grade).',
     severity: 'info'
+  },
+  {
+    id: 'alert-sony-sexta',
+    title: 'Sony Pictures confirmada na Sexta (Aranhaverso & Jumanji)',
+    day: 'Sexta, 04/12 • Palcos Thunder e Omelete',
+    description:
+      'A Sony confirmou Homem-Aranha: Além do Aranhaverso e Jumanji: Mundo Real com os diretores Bob Persichetti e Justin K. Thompson. Os horários individuais seguem a confirmar (a faixa das 17h no Thunder segue como “Em Breve”).',
+    severity: 'info'
+  },
+  {
+    id: 'alert-percy-jackson',
+    title: 'Screening Percy Jackson — Horário Divergente',
+    day: 'Sábado, 05/12 • Palco Thunder',
+    description:
+      'A grade oficial da CCXP registra início às 12h30 (fim 12h45), mas o comunicado inicial do Disney+ de 25/11 indicava 11h. Confirme o horário exato e a duração no App CCXP no sábado de manhã!',
+    severity: 'warning'
+  },
+  {
+    id: 'alert-magic-hadestown-sab',
+    title: 'Sábado: Conflitos de local/horário no Magic e Hadestown',
+    day: 'Sábado, 05/12 • Palcos Magic, Blast! e Omelete',
+    description:
+      'A grade de 01/12 registra Musicaos e Corrida do Dragão ambos às 15h–15h45 no Palco Magic. Já Hadestown tem ficha no Blast! (17h) e uma ficha adicional no Omelete (18h25) cuja descrição cita o Blast!. Valide no dia.',
+    severity: 'warning'
   },
   {
     id: 'alert-prime',
@@ -674,10 +722,10 @@ export const SCHEDULE_ALERTS: ScheduleAlert[] = [
   },
   {
     id: 'alert-hasbro',
-    title: 'Atividades da Hasbro fora do horário regular',
-    day: 'Quinta, Sexta e Sábado • HUB Central e Área Magic',
+    title: 'Turnos antecipados (Hasbro e Chiaroscuro)',
+    day: 'Quinta, Sexta e Sábado • Estandes Pin 54 e 69',
     description:
-      'Algumas disputas de Magic e encontros publicados pela Hasbro começam antes da abertura geral (10h30/11h) ou passam das 21h. Confirme o acesso (Epic Pass / estande) no local.',
+      'O 1º turno de artistas da Chiaroscuro (11h qui/sex; 10h sáb) e algumas mesas da Hasbro começam 1h antes do público geral (acesso antecipado Epic Pass) ou passam das 21h. Confirme no local.',
     severity: 'info'
   }
 ];
@@ -703,6 +751,7 @@ export const STARTER_ROUTES: StarterRoute[] = [
     targetDay: '2026-12-03',
     color: '#FFBA00',
     sessionMatchKeywords: [
+      { data: '2026-12-03', query: 'ultimato encore' },
       { data: '2026-12-03', query: 'marvel: o som do multiverso' },
       { data: '2026-12-03', query: 'brian michael bendis' },
       { data: '2026-12-03', query: 'brasileiros na marvel comics' },
@@ -710,7 +759,7 @@ export const STARTER_ROUTES: StarterRoute[] = [
       { data: '2026-12-03', query: 'mega painel dos colecionaveis - especial ccxp marvel day' },
       { data: '2026-12-03', query: 'de quinta podcast' },
       { data: '2026-12-03', query: 'julgamento de steve rogers' },
-      { data: '2026-12-03', query: 'vingadores: doutor destino' },
+      { data: '2026-12-03', query: 'doutor destino' },
       { data: '2026-12-03', query: 'assemble! ccxp live talk show' }
     ],
     artistTables: ['F06-07', 'D39-40', 'F01-02', 'L01-02'],
@@ -724,6 +773,7 @@ export const STARTER_ROUTES: StarterRoute[] = [
     targetDay: '2026-12-04',
     color: '#38BDF8',
     sessionMatchKeywords: [
+      { data: '2026-12-04', query: 'a sociedade do anel' },
       { data: '2026-12-04', query: 'como o senhor dos aneis mudou' },
       { data: '2026-12-04', query: 'guilda fantasia' },
       { data: '2026-12-04', query: 'vozes do condado' },
@@ -800,7 +850,7 @@ export const STARTER_ROUTES: StarterRoute[] = [
       'L01-02',
       'N29-30'
     ],
-    activationKeywords: ['40 anos de batman', 'arte colaborativa: viloes da dc']
+    activationKeywords: ['batman: a exposicao', 'arte colaborativa: viloes da dc']
   },
   {
     id: 'brindes-reservas',
@@ -812,6 +862,8 @@ export const STARTER_ROUTES: StarterRoute[] = [
     artistTables: ['B11-12', 'B13', 'B23', 'B34', 'K35', 'K36'],
     activationKeywords: [
       'harry potter e a pedra filosofal',
+      'pokemon go',
+      'bb visa spending',
       'crunchyroll station',
       'gincana do carimbo',
       'kawaii mission',
@@ -861,27 +913,27 @@ export function resolveStarterRoute(route: StarterRoute): {
 
 export const DAY_HIGHLIGHTS: Record<EventDayId, string[]> = {
   '2026-12-03': [
+    'VINGADORES – DOUTOR DESTINO',
+    'ASSEMBLE! CCXP Live Talk Show',
+    'Vingadores: Ultimato Encore',
     "Artists' Valley apresenta Brian Michael Bendis",
-    'Os Brasileiros na Marvel Comics',
-    'O DESTINO DA MARVEL com PeeWee',
     'MEGA PAINEL DOS COLECIONÁVEIS - ESPECIAL CCXP MARVEL DAY',
-    'De Quinta Podcast',
     'Mythos revela novidades com a participação de Howard Chaykin'
   ],
   '2026-12-04': [
     'FELLOWSHIP FOREVER, uma celebração de O Senhor dos Anéis',
+    'SCREENING O SENHOR DOS ANÉIS: A SOCIEDADE DO ANEL',
     'Christopher Lloyd',
     'Todd McFarlane',
     '30 anos de Sailor Moon',
-    'Show da Banda Santoryu',
     'Banzai JBC'
   ],
   '2026-12-05': [
     'A Corte do Rei',
     'Road House 2 e Vought Rising',
-    'Free Fire: Daybreak',
+    'SCREENING PERCY JACKSON',
     'Globoplay na CCXP',
-    "Artists' Valley apresenta: Inio Asano",
+    'Absolute DC',
     'Choque de Cultura: 10 anos na estrada'
   ]
 };

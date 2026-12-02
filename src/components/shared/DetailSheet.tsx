@@ -117,10 +117,10 @@ export function DetailSheet({
   if (!selection || !isValidSelection) return null;
 
   const findLinkedGuest = (pessoaIds: string[], name: string) => {
-    const target = normalizeText(name);
+    const target = normalizeText(name).replace(/\./g, '');
     return pessoaIds
       .map((pid) => GUESTS_BY_ID[pid])
-      .find((g) => g && normalizeText(g.nome) === target);
+      .find((g) => g && normalizeText(g.nome).replace(/\./g, '') === target);
   };
 
   return (
@@ -468,7 +468,7 @@ export function DetailSheet({
                     </button>
                   </div>
                   <p className="text-sm text-muted">
-                    Esta mesa consta como <strong>RESERVADO</strong> na lista oficial do Artists’ Valley, sem expositor divulgado até 29/11/2026.
+                    Esta mesa consta como <strong>RESERVADO</strong> na lista oficial do Artists’ Valley, sem expositor divulgado até 01/12/2026.
                   </p>
                 </div>
               );
