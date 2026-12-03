@@ -8,6 +8,7 @@ import {
   Clock,
   ExternalLink,
   Flame,
+  Gift,
   Image as ImageIcon,
   Info,
   MapPin,
@@ -54,9 +55,11 @@ import {
   OFFICIAL_SERVICES_TERREO
 } from '../../data/map26';
 import {
+  BOOKING_QUEUE_RULES,
   FOOD_PRICES_SOURCE_URL,
   PAVILION_BUDGET_REFS,
   PAVILION_FOOD_PRICES,
+  PRIORITY_FREEBIES,
   WORTH_VISITING_ACTIVATIONS,
   WORTH_VISITING_ORGS
 } from '../../data/worthVisiting';
@@ -116,6 +119,7 @@ export function ExploreView({
   const [guestFilter, setGuestFilter] = useState<'all' | '03' | '04' | '05' | 'valley' | 'paid'>('all');
   const [showGuestArt, setShowGuestArt] = useState(false);
   const [rulesTab, setRulesTab] = useState<RulesTab>('proibido');
+  const [fieldGuideTab, setFieldGuideTab] = useState<'brindes' | 'filas'>('brindes');
   const [guildaDayFilter, setGuildaDayFilter] = useState<'all' | '03' | '04' | '05' | '06'>('all');
 
   const filteredGuildaMissions = useMemo(
@@ -718,6 +722,125 @@ export function ExploreView({
             onCloseFullscreen={onCloseVenueMapFullscreen}
             onOpenOrgFromFullscreen={onOpenOrgFromMapFullscreen}
           />
+
+          {/* Field Guide Post-Day 1 (03/12 evening): Priority Freebies & Booking/Queue Rules */}
+          <section className="surface-card rounded-3xl border border-amber-400/25 p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-black text-amber-400 uppercase">
+                    <Flame className="h-3 w-3 fill-current" /> Pós-Dia 1 • 04 e 05/12
+                  </span>
+                  <span className="text-[11px] font-bold text-muted">Conferido em 03/12 às 19h34</span>
+                </div>
+                <h2 className="font-display mt-1 text-lg font-bold">Guia Rápido: Melhores Brindes & Regras de Fila</h2>
+                <p className="mt-0.5 text-xs text-muted">
+                  Top 3 paradas indicadas: <strong>Vought Rising (Pin 53)</strong>, <strong>Duna (Pin 60)</strong> e <strong>Artists’ Valley</strong>.
+                </p>
+              </div>
+              <div className="surface-subtle flex rounded-xl border p-0.5 text-xs font-extrabold">
+                <button
+                  type="button"
+                  onClick={() => setFieldGuideTab('brindes')}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 transition ${
+                    fieldGuideTab === 'brindes' ? 'bg-amber-400 text-slate-950 shadow' : 'text-muted hover:text-current'
+                  }`}
+                >
+                  <Gift className="h-3.5 w-3.5" /> Top 10 Brindes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFieldGuideTab('filas')}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 transition ${
+                    fieldGuideTab === 'filas' ? 'bg-[#EC3986] text-white shadow' : 'text-muted hover:text-current'
+                  }`}
+                >
+                  <Ticket className="h-3.5 w-3.5" /> Reservas & Filas
+                </button>
+              </div>
+            </div>
+
+            {fieldGuideTab === 'brindes' ? (
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {PRIORITY_FREEBIES.map((fb, idx) => (
+                  <div
+                    key={fb.id}
+                    className="surface-subtle flex min-w-0 flex-col justify-between rounded-2xl border p-3 text-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSelectDetail(fb.target)}
+                      className="text-left"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-extrabold text-amber-400">
+                          #{idx + 1} · {fb.spot}
+                        </span>
+                        <span className="shrink-0 text-[10px] font-bold text-sky-400">Abrir →</span>
+                      </div>
+                      <div className="mt-0.5 text-sm font-extrabold leading-snug">{fb.gift}</div>
+                      <p className="mt-1 leading-relaxed text-muted">{fb.howToGet}</p>
+                    </button>
+                    {fb.pinId ? (
+                      <div className="mt-2 flex justify-end border-t border-slate-500/15 pt-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToVenuePin(fb.pinId!)}
+                          className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#EC3986] hover:underline"
+                        >
+                          <MapPin className="h-3 w-3" /> Ver Pin {fb.pinId} no mapa ↑
+                        </button>
+                      </div>
+                    ) : fb.id === 'fb-absolute' ? (
+                      <div className="mt-2 flex justify-end border-t border-slate-500/15 pt-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToValleyTable('F01-02')}
+                          className="inline-flex items-center gap-1 text-[11px] font-extrabold text-sky-400 hover:underline"
+                        >
+                          <MapPin className="h-3 w-3" /> Abrir Mapa do Valley →
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {BOOKING_QUEUE_RULES.map((qr) => (
+                  <div
+                    key={qr.id}
+                    className="surface-subtle flex min-w-0 flex-col justify-between rounded-2xl border p-3 text-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSelectDetail(qr.target)}
+                      className="text-left"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="text-sm font-extrabold">{qr.spot}</span>
+                        <span className="rounded-full bg-[#EC3986]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#EC3986]">
+                          {qr.mode}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 leading-relaxed text-muted">{qr.details}</p>
+                    </button>
+                    {qr.pinId && (
+                      <div className="mt-2 flex justify-end border-t border-slate-500/15 pt-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onJumpToVenuePin(qr.pinId!)}
+                          className="inline-flex items-center gap-1 text-[11px] font-extrabold text-sky-400 hover:underline"
+                        >
+                          <MapPin className="h-3 w-3" /> Ver Pin {qr.pinId} no mapa ↑
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
 
           {/* Official CCXP26 Rules & Survival Guide (Transcribed cleanly from official CCXP26 cards!) */}
           <section className="surface-card rounded-3xl border p-5">

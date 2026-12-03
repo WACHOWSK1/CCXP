@@ -42,7 +42,7 @@ const DEFAULT_CHECKLIST: ChecklistItem[] = [
   {
     id: 'powerbank',
     label: 'Power Bank carregado + cabo extra',
-    tip: 'Há pontos na Zona de Descanso Audible (Pin 52), mas levar o seu salva o dia.',
+    tip: 'Há recarga na Zona de Descanso Audible (Pin 52) e aluguel JET na Chiaroscuro (Pin 54), mas levar o seu salva o dia.',
     done: false
   },
   {
@@ -65,8 +65,8 @@ const DEFAULT_CHECKLIST: ChecklistItem[] = [
   },
   {
     id: 'reservas',
-    label: 'Prints das reservas e QR Codes (Mundo Ticket / HBO / Warner / My Nintendo)',
-    tip: 'Sinal de celular oscila lá dentro — salve seus QR Codes e cadastros offline (Hogwarts exige QR até na fila física)!',
+    label: 'Prints das reservas e QR Codes (Mundo Ticket / HBO / Fanta / Warner / My Nintendo)',
+    tip: 'Sinal de celular oscila lá dentro — salve seus QR Codes offline (Hogwarts exige QR até na fila física; Fanta abre 30 min antes on-line ou 10 min no balcão)!',
     done: false
   },
   {

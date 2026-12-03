@@ -718,6 +718,7 @@ export function DetailSheet({
             const actWorth = WORTH_VISITING_ACTIVATIONS[act.id];
             const isGincana = act.id === 'at-carimbo';
             const isCacaArtes = act.id === 'at-lwgot7ng6qulnwdy34wzngx1';
+            const isAbsolutePoster = act.id === 'at-nov04-poster-absolute';
 
             return (
               <div className="space-y-4">
@@ -844,6 +845,16 @@ export function DetailSheet({
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-xs font-extrabold text-white shadow-lg"
                   >
                     <MapPin className="h-4 w-4 text-amber-300" /> Abrir Mapa do Artists’ Valley para Caça às Artes
+                  </button>
+                )}
+
+                {isAbsolutePoster && (
+                  <button
+                    type="button"
+                    onClick={() => onJumpToValleyTable('F01-02')}
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-3 text-xs font-extrabold text-white shadow-lg"
+                  >
+                    <MapPin className="h-4 w-4 text-amber-300" /> Abrir Mapa do Artists’ Valley (Autógrafos • Mesa 1)
                   </button>
                 )}
 

@@ -283,7 +283,7 @@ export function TodayView({
             <button
               type="button"
               onClick={() => onNavigate('agenda')}
-              className="text-xs font-bold text-sky-400 hover:underline"
+              className="light-sky-text text-xs font-bold text-sky-400 hover:underline"
             >
               Ver grade completa →
             </button>
@@ -469,7 +469,7 @@ export function TodayView({
           </div>
           <div>
             <div className="text-sm font-extrabold">Reservas & Senhas</div>
-            <div className="text-[11px] text-muted">HBO, Warner, Crunchyroll…</div>
+            <div className="text-[11px] text-muted">HBO, Fanta, Warner…</div>
           </div>
         </button>
 
@@ -507,7 +507,7 @@ export function TodayView({
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display flex items-center gap-1.5 text-base font-bold uppercase">
             <Flame className="light-amber-text h-4 w-4 fill-amber-400/30 text-amber-400" />
-            Vale a Visita • Pós-Spoiler Night (03/12)
+            Vale a Fila • Pós-Dia 1 (04 e 05/12)
           </h2>
           <button
             type="button"
@@ -549,7 +549,7 @@ export function TodayView({
           <button
             type="button"
             onClick={() => onNavigate('agenda')}
-            className="text-xs font-bold text-sky-400 hover:underline"
+            className="light-sky-text text-xs font-bold text-sky-400 hover:underline"
           >
             Ver todos →
           </button>

@@ -136,12 +136,14 @@ html.light .surface-card .text-amber-300,
 html.light .surface-card .text-amber-400,
 html.light .surface-card.text-amber-400,
 html.light .surface-subtle .text-amber-400,
+html.light .surface-subtle.text-amber-400,
 html.light .light-amber-text {
   color: #B45309;
 }
 
 html.light .surface-card .text-sky-300,
-html.light .surface-card .text-sky-400 {
+html.light .surface-card .text-sky-400,
+html.light .light-sky-text {
   color: #0369A1;
 }
 
@@ -188,6 +190,25 @@ html.light .surface-card .text-red-300 {
 
 html.light .surface-card .text-\[\#FF69AC\] {
   color: #BE185D;
+}
+
+html.light .surface-card .text-slate-300 {
+  color: #334155;
+}
+
+/* Preserve bright accents on dark navy (#152E96) action buttons inside light-mode cards */
+html.light .surface-card .bg-\[\#152E96\].text-sky-300,
+html.light .surface-card .bg-\[\#152E96\] .text-sky-300 {
+  color: #7DD3FC;
+}
+
+html.light .surface-card .bg-\[\#152E96\] .text-amber-300,
+html.light .surface-card .bg-\[\#152E96\]\/95 .text-amber-300 {
+  color: #FCD34D;
+}
+
+html.light .surface-card .bg-\[\#152E96\] .text-emerald-300 {
+  color: #6EE7B7;
 }
 
 .surface-card {

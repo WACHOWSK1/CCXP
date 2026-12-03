@@ -29,16 +29,16 @@ interface GlobalSearchModalProps {
 }
 
 const QUICK_SUGGESTIONS = [
+  'Sony Pictures',
   'Vought Rising',
-  'Doutor Destino',
-  'Brian Bendis',
+  'Fanta',
   'Inio Asano',
   'Harry Potter',
-  'Sketch Robot',
+  'Duna',
+  'Brian Bendis',
   'Capcom',
   'Senhor dos Anéis',
-  'Pôster Absolute',
-  'Patties'
+  'Pôster Absolute'
 ];
 
 export function GlobalSearchModal({

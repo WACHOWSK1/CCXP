@@ -590,6 +590,14 @@ export function getStageStyle(local: string): {
       borderClass: 'border-l-red-400'
     };
   }
+  if (n.includes('grok')) {
+    return {
+      shortName: 'Estande Grok • Pin 68',
+      color: '#06B6D4',
+      badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+      borderClass: 'border-l-cyan-400'
+    };
+  }
   if (n.includes('guilda') || n.includes('magic market')) {
     return {
       shortName: 'Magic Market • Guilda',
@@ -674,9 +682,16 @@ export const CONFIRMED_LANDMARKS: ConfirmedLandmark[] = [
   {
     name: 'Warner Bros. (Monarch & Duna)',
     location: 'Pin 60 • Estúdios',
-    details: 'Godzilla e Kong: Supernova com vagas por hora em warnernaccxp.com.br; Duna com brinde na compra de ingresso e foto cosplay sáb 13h30.',
+    details: 'Duna com trono, foto da íris e ecobag relatada sem compra (+ foto cosplay sáb 13h30); Godzilla/Monarch com vagas por hora em warnernaccxp.com.br.',
     orgId: 'org-warner-bros-pictures',
     mapPinId: 60
+  },
+  {
+    name: 'Fábrica Assombrada de Fanta',
+    location: 'Pin 28 • Praça de Alim.',
+    details: 'Escape room em 4 salas + game digital com copo LED e tirantes anunciados. Reserva on-line 30 min antes ou no tablet do balcão 10 min antes (+13).',
+    orgId: 'org-fanta',
+    mapPinId: 28
   },
   {
     name: 'Editora JBC / Cia. das Letras',
@@ -718,19 +733,35 @@ export interface ScheduleAlert {
 
 export const SCHEDULE_ALERTS: ScheduleAlert[] = [
   {
-    id: 'alert-marvel-day',
-    title: 'Marvel Day (Qui 03/12) — Novo Horário no Omelete às 20h!',
-    day: 'Quinta, 03/12 • Palcos Thunder, Omelete e Blast!',
+    id: 'alert-sony-sexta',
+    title: 'CONFIRMADO: Sony Pictures na Sexta às 17h no Thunder!',
+    day: 'Sexta, 04/12 • 17h00–17h45 • Palco Thunder',
     description:
-      'Grade revista em 02/12: além de Vingadores: Doutor Destino no Thunder às 19h (fãs acampados desde a véspera; auditório não esvazia entre sessões), a Marvel ganhou apresentação no Palco Omelete às 20h. Anthony Mackie, Simu Liu, Letitia Wright e Rebecca Romijn desembarcaram em SP.',
+      'A faixa antes marcada como “Em Breve” foi confirmada em 03/12: Homem-Aranha: Além do Aranhaverso e Jumanji: Mundo Real com Bob Persichetti e Justin K. Thompson. Como o Thunder não esvazia, quem entrar às 17h pode ficar para Lloyd (18h), McFarlane (19h) e Fellowship Forever (20h)!',
     severity: 'info'
   },
   {
-    id: 'alert-reservas-fila',
-    title: 'Reservas & Filas Pós-Spoiler Night (Hogwarts, Warner e Capcom)',
-    day: 'Todos os dias • Pins 57, 60 e 22',
+    id: 'alert-marvel-day',
+    title: 'Regra do Palco Thunder (comprovada na abertura de 03/12)',
+    day: 'Sexta 04/12 e Sábado 05/12 • Thunder vs Omelete',
     description:
-      'Hogwarts (Pin 57) exige cadastro + QR Code mesmo na fila física e teve espera de 1h+ na prévia. Godzilla e Kong (Pin 60) libera vagas por hora em warnernaccxp.com.br. Capcom (Pin 22) opera toda por ordem de chegada.',
+      'Na quinta, a fila externa bateu ~3 mil pessoas às 09h16 antes da abertura, e o auditório mantém a plateia entre sessões (vagas só surgem quando alguém sai). Se lotar, use o Palco Omelete como 2ª chance: Fellowship Forever (sex 19h), Road House 2 (sáb 19h), Vought Rising (sáb 19h20) e A Corte do Rei (sáb 20h45).',
+    severity: 'warning'
+  },
+  {
+    id: 'alert-reservas-fila',
+    title: 'Reservas & Filas (Hogwarts, Fanta, Warner e Capcom)',
+    day: 'Todos os dias • Pins 57, 28, 60 e 22',
+    description:
+      'Hogwarts (Pin 57) exige cadastro + QR até na fila física (chegue 10 min antes c/ reserva; fila de 1h+ na prévia). Fábrica da Fanta (Pin 28) abre on-line 30 min antes e no balcão 10 min antes (+13). Monarch/Warner (Pin 60) solta vagas por hora; Capcom (Pin 22) é toda por chegada.',
+    severity: 'warning'
+  },
+  {
+    id: 'alert-sabado-esgotado',
+    title: 'Sábado (05/12) Esgotado • Janela Crítica 12h15–13h30',
+    day: 'Sábado, 05/12 • Blast!, Pin 73 e Pin 60',
+    description:
+      'Ingresso diário de sábado esgotado (espere pavilhão cheio). Transformers 40 anos no Blast! (12h15, pôster numerado) disputa a mesma janela da retirada de senha de Inio Asano (13h no Pin 73) e da foto coletiva de Duna (13h30 no Pin 60) — escolha sua prioridade cedo!',
     severity: 'warning'
   },
   {
@@ -738,15 +769,7 @@ export const SCHEDULE_ALERTS: ScheduleAlert[] = [
     title: 'Senhas de Inio Asano no Estande JBC (Pin 73)',
     day: 'Sexta 04/12 (15h30) e Sábado 05/12 (13h00)',
     description:
-      'Para autógrafos de Mujina into the Deep (1 por pessoa), retire senha no Pin 73: Sexta às 15h30 (sessão 18h30) e Sábado às 13h00 (sessão 16h30). Combine com os painéis no Omni (sex 17h) e Omelete (sáb 14h45).',
-    severity: 'info'
-  },
-  {
-    id: 'alert-sony-sexta',
-    title: 'Sony Pictures na Sexta — Horário Ainda Pendente',
-    day: 'Sexta, 04/12 • Palcos Thunder e Omelete',
-    description:
-      'Sony confirmou Homem-Aranha: Além do Aranhaverso e Jumanji: Mundo Real para 04/12, mas a grade de 02/12 ainda mantém “Em Breve” às 17h no Thunder. Acompanhe o App CCXP.',
+      'Para autógrafos de Mujina into the Deep (1 por pessoa), retire senha no Pin 73: Sexta às 15h30 (sessão 18h30 — concorre com o filme de O Senhor dos Anéis) e Sábado às 13h00 (sessão 16h30). Painéis no Omni (sex 17h) e Omelete (sáb 14h45).',
     severity: 'info'
   },
   {
@@ -754,15 +777,15 @@ export const SCHEDULE_ALERTS: ScheduleAlert[] = [
     title: 'Screening Percy Jackson — Divergência Mantida (11h vs 12h30)',
     day: 'Sábado, 05/12 • Palco Thunder',
     description:
-      'O Disney+ repetiu 11h em comunicado de 02/12, enquanto a grade oficial da CCXP mantém 12h30–12h45 no Thunder. Confirme com a equipe ou no App CCXP logo na abertura do sábado!',
+      'A grade de 03/12 mantém 12h30–12h45 no Thunder, enquanto a Disney+ informa 11h. Se for sua prioridade, confirme o horário direto com o staff ao entrar no sábado!',
     severity: 'warning'
   },
   {
     id: 'alert-hadestown-sab',
-    title: 'Sábado: Conferir Palco de Hadestown (Corrida do Dragão Resolvida)',
+    title: 'Sábado: Conferir 2ª Faixa de Hadestown (17h Blast! vs 18h25 Omelete)',
     day: 'Sábado, 05/12 • Palcos Blast! e Omelete',
     description:
-      'Conflito do Magic resolvido (Corrida do Dragão foi para 15h45–16h05, após MusiCAOS). Já Hadestown segue no Blast! (17h) e no Omelete (18h25, citando o Blast! no texto) — confirme no dia.',
+      'Hadestown segue confirmado às 17h no Blast! e mantém uma 2ª ficha às 18h25 no Omelete cuja descrição cita o Blast!. Valide no App CCXP no dia.',
     severity: 'warning'
   },
   {
@@ -836,7 +859,7 @@ export const STARTER_ROUTES: StarterRoute[] = [
       { data: '2026-12-04', query: 'uma celebracao de o senhor dos aneis' }
     ],
     artistTables: [],
-    activationKeywords: ['guilda fantasia', 'ccxp store']
+    activationKeywords: ['the lord of the rings', 'guilda fantasia', 'ccxp store']
   },
   {
     id: 'cinema-sabado',
@@ -916,6 +939,8 @@ export const STARTER_ROUTES: StarterRoute[] = [
     artistTables: ['B11-12', 'B13', 'B23', 'B34', 'K35', 'K36'],
     activationKeywords: [
       'harry potter e a pedra filosofal',
+      'fabrica assombrada de fanta',
+      'duna: parte tres',
       'godzilla e kong: supernova',
       'vought rising',
       'pokemon go',
@@ -980,10 +1005,10 @@ export const DAY_HIGHLIGHTS: Record<EventDayId, string[]> = {
   ],
   '2026-12-04': [
     'FELLOWSHIP FOREVER, uma celebração de O Senhor dos Anéis',
+    'SONY PICTURES',
     'SCREENING O SENHOR DOS ANÉIS: A SOCIEDADE DO ANEL',
     'Christopher Lloyd',
     'Todd McFarlane',
-    '30 anos de Sailor Moon',
     'Banzai JBC'
   ],
   '2026-12-05': [
