@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Flame,
   Maximize2,
   MapPin,
   Minimize2,
@@ -19,6 +20,7 @@ import {
   type MapPinItem,
   OFFICIAL_MAP_PINS
 } from '../../data/map26';
+import { WORTH_VISITING_ORGS } from '../../data/worthVisiting';
 import { usePinchZoom } from '../../hooks/usePinchZoom';
 import type { DetailSelection } from '../shared/DetailSheet';
 
@@ -436,6 +438,7 @@ export function OfficialVenueMap({
         <div className="mt-2.5 grid max-h-60 grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
           {filteredList.map((pin) => {
             const active = selectedPinId === pin.id;
+            const isWorth = Boolean(pin.orgId && WORTH_VISITING_ORGS[pin.orgId]);
             return (
               <button
                 key={pin.id}
@@ -444,7 +447,9 @@ export function OfficialVenueMap({
                 className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition ${
                   active
                     ? 'border-[#EC3986] bg-[#EC3986]/15 font-extrabold'
-                    : 'surface-subtle hover:border-sky-400/50'
+                    : isWorth
+                      ? 'surface-subtle border-amber-400/35 hover:border-amber-400/70'
+                      : 'surface-subtle hover:border-sky-400/50'
                 }`}
               >
                 <span
@@ -454,6 +459,12 @@ export function OfficialVenueMap({
                   {pin.id}
                 </span>
                 <span className="min-w-0 flex-1 truncate font-semibold">{pin.name}</span>
+                {isWorth && (
+                  <Flame
+                    className="h-3.5 w-3.5 shrink-0 fill-amber-400/30 text-amber-400"
+                    aria-label="Vale a visita"
+                  />
+                )}
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-muted" />
               </button>
             );

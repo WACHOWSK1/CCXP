@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Copy,
   Download,
+  Flame,
   MapPin,
   Palette,
   Sparkles,
@@ -26,6 +27,11 @@ import {
   STARTER_ROUTES
 } from '../../data/ccxpData';
 import { getMapPinForActivation, getMapPinsForOrg } from '../../data/map26';
+import {
+  WORTH_VISITING_ACTIVATIONS,
+  WORTH_VISITING_ARTISTS,
+  WORTH_VISITING_SESSIONS
+} from '../../data/worthVisiting';
 import type { PlannerState } from '../../store/usePlanner';
 import type { EventDayId, ItinerarySubTab } from '../../types/ccxp';
 import type { DetailSelection } from '../shared/DetailSheet';
@@ -403,6 +409,11 @@ export function ItineraryView({
                               <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${st.badgeClass}`}>
                                 {st.shortName}
                               </span>
+                              {WORTH_VISITING_SESSIONS[s.id] && (
+                                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-400">
+                                  <Flame className="h-2.5 w-2.5 fill-current" /> Destaque
+                                </span>
+                              )}
                               {conflict && (
                                 <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold text-rose-400">
                                   Sobrepõe outro item
@@ -474,6 +485,12 @@ export function ItineraryView({
                             <span className={`truncate text-sm font-bold ${visited ? 'line-through' : ''}`}>
                               {a.nome}
                             </span>
+                            {WORTH_VISITING_ARTISTS[a.id] && (
+                              <Flame
+                                className="h-3.5 w-3.5 shrink-0 fill-amber-400/30 text-amber-400"
+                                aria-label="Destaque"
+                              />
+                            )}
                           </button>
                           <div className="flex shrink-0 gap-1">
                             <button
@@ -534,6 +551,12 @@ export function ItineraryView({
                           >
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-[10px] font-extrabold text-sky-400 uppercase">{act.marca}</span>
+                              {WORTH_VISITING_ACTIVATIONS[act.id] && (
+                                <Flame
+                                  className="h-3 w-3 shrink-0 fill-amber-400/30 text-amber-400"
+                                  aria-label="Vale a visita"
+                                />
+                              )}
                               {urgent && (
                                 <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
                                   Fazer cedo: {act.acesso}

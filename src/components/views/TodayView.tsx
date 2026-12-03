@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Clock,
   Download,
+  Flame,
   Map,
   MapPin,
   PlayCircle,
@@ -16,6 +17,7 @@ import {
   WifiOff
 } from 'lucide-react';
 import {
+  ALL_ARTISTS,
   ALL_SESSIONS,
   EVENT_DAYS,
   formatMinutes,
@@ -26,9 +28,11 @@ import {
   SCHEDULE_ALERTS,
   SESSIONS_BY_ID
 } from '../../data/ccxpData';
+import { POST_SPOILER_PRIORITIES, WORTH_VISITING_SESSIONS } from '../../data/worthVisiting';
 import type { LiveClock, PlannerState } from '../../store/usePlanner';
 import type { EventDayId, ExploreSubTab, ItinerarySubTab, MainTab } from '../../types/ccxp';
 import type { DetailSelection } from '../shared/DetailSheet';
+import type { ActivationFilterValue } from './ExploreView';
 
 interface TodayViewProps {
   selectedDay: EventDayId;
@@ -44,7 +48,7 @@ interface TodayViewProps {
   onNavigate: (
     tab: MainTab,
     exploreSub?: ExploreSubTab,
-    activationFilter?: 'reserva' | 'senhas',
+    activationFilter?: ActivationFilterValue,
     itinerarySub?: ItinerarySubTab
   ) => void;
   isInstalled: boolean;
@@ -451,7 +455,7 @@ export function TodayView({
           </div>
           <div>
             <div className="text-sm font-extrabold">Mapa do Valley</div>
-            <div className="text-[11px] text-muted">369 artistas • A até N</div>
+            <div className="text-[11px] text-muted">{ALL_ARTISTS.length} artistas • A até N</div>
           </div>
         </button>
 
@@ -465,7 +469,7 @@ export function TodayView({
           </div>
           <div>
             <div className="text-sm font-extrabold">Reservas & Senhas</div>
-            <div className="text-[11px] text-muted">HBO, Crunchyroll, Sanrio…</div>
+            <div className="text-[11px] text-muted">HBO, Warner, Crunchyroll…</div>
           </div>
         </button>
 
@@ -498,6 +502,44 @@ export function TodayView({
         </button>
       </section>
 
+      {/* Post-Spoiler Night Curated Priorities Strip */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display flex items-center gap-1.5 text-base font-bold uppercase">
+            <Flame className="light-amber-text h-4 w-4 fill-amber-400/30 text-amber-400" />
+            Vale a Visita • Pós-Spoiler Night (03/12)
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNavigate('explorar', 'ativacoes', 'worth')}
+            className="light-amber-text shrink-0 text-xs font-bold text-amber-400 hover:underline"
+          >
+            Ver destaques →
+          </button>
+        </div>
+        <div className="no-scrollbar -mx-3.5 flex gap-2.5 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:px-0">
+          {POST_SPOILER_PRIORITIES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onSelectDetail(item.target)}
+              className="surface-card flex w-64 shrink-0 flex-col justify-between rounded-2xl border border-amber-400/30 p-3.5 text-left transition hover:border-amber-400/70"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
+                    <Flame className="h-2.5 w-2.5 fill-current" /> {item.badge}
+                  </span>
+                </div>
+                <h3 className="mt-2 text-sm font-extrabold leading-snug">{item.title}</h3>
+                <p className="mt-1 line-clamp-3 text-[11px] leading-relaxed text-muted">{item.tip}</p>
+              </div>
+              <span className="mt-2.5 text-[11px] font-bold text-amber-400">Abrir detalhes →</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* Curated Day Highlights */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
@@ -517,6 +559,7 @@ export function TodayView({
           {highlights.map((s) => {
             const st = getStageStyle(s.local);
             const saved = planner.savedSessions.includes(s.id);
+            const worth = WORTH_VISITING_SESSIONS[s.id];
             return (
               <div
                 key={s.id}
@@ -531,9 +574,14 @@ export function TodayView({
                     <span className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${st.badgeClass}`}>
                       {st.shortName}
                     </span>
-                    <span className="font-mono-code text-xs font-bold text-sky-400">
-                      {formatTimeRange(s.inicio, s.fim)}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {worth && (
+                        <Flame className="h-3.5 w-3.5 fill-amber-400/30 text-amber-400" aria-label="Vale a visita" />
+                      )}
+                      <span className="font-mono-code text-xs font-bold text-sky-400">
+                        {formatTimeRange(s.inicio, s.fim)}
+                      </span>
+                    </div>
                   </div>
                   <h3 className="mt-2 line-clamp-2 text-sm font-extrabold leading-snug">{s.titulo}</h3>
                   {s.descricao && (

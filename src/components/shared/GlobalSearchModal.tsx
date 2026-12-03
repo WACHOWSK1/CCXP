@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, MapPin, Palette, Search, Sparkles, Store, User, X } from 'lucide-react';
+import { Calendar, Flame, MapPin, Palette, Search, Sparkles, Store, User, X } from 'lucide-react';
 import {
   ALL_ACTIVATIONS,
   ALL_ARTISTS,
@@ -13,6 +13,12 @@ import {
   normalizeText
 } from '../../data/ccxpData';
 import { getMapPinsForOrg, MAP_GROUP_META, OFFICIAL_MAP_PINS } from '../../data/map26';
+import {
+  WORTH_VISITING_ACTIVATIONS,
+  WORTH_VISITING_ARTISTS,
+  WORTH_VISITING_ORGS,
+  WORTH_VISITING_SESSIONS
+} from '../../data/worthVisiting';
 import type { DetailSelection } from './DetailSheet';
 
 interface GlobalSearchModalProps {
@@ -23,16 +29,16 @@ interface GlobalSearchModalProps {
 }
 
 const QUICK_SUGGESTIONS = [
-  'Senhor dos Anéis',
-  'Stallone',
+  'Vought Rising',
+  'Doutor Destino',
+  'Brian Bendis',
+  'Inio Asano',
   'Harry Potter',
-  'One Piece',
-  'Nintendo',
+  'Sketch Robot',
   'Capcom',
-  'Panini',
-  'Gincana do Carimbo',
-  'Sailor Moon',
-  'Inio Asano'
+  'Senhor dos Anéis',
+  'Pôster Absolute',
+  'Patties'
 ];
 
 export function GlobalSearchModal({
@@ -212,7 +218,12 @@ export function GlobalSearchModal({
                           className="surface-subtle flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-sky-400/50"
                         >
                           <div className="min-w-0">
-                            <div className="text-sm font-bold leading-snug">{s.titulo}</div>
+                            <div className="flex items-center gap-1.5 text-sm font-bold leading-snug">
+                              {WORTH_VISITING_SESSIONS[s.id] && (
+                                <Flame className="h-3.5 w-3.5 shrink-0 fill-amber-400/30 text-amber-400" />
+                              )}
+                              <span>{s.titulo}</span>
+                            </div>
                             <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted">
                               <span>{EVENT_DAYS[s.data].shortLabel}</span>
                               <span>•</span>
@@ -245,7 +256,12 @@ export function GlobalSearchModal({
                         className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-amber-400/50"
                       >
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-bold">{a.nome}</div>
+                          <div className="flex items-center gap-1.5 truncate text-sm font-bold">
+                            {WORTH_VISITING_ARTISTS[a.id] && (
+                              <Flame className="h-3.5 w-3.5 shrink-0 fill-amber-400/30 text-amber-400" />
+                            )}
+                            <span className="truncate">{a.nome}</span>
+                          </div>
                           <div className="truncate text-xs text-muted">
                             {a.descricao || `${a.isGuest ? 'Artista Convidado • ' : ''}${a.generos.slice(0, 3).join(', ') || `Fileira ${a.fileira}`}`}
                           </div>
@@ -279,8 +295,11 @@ export function GlobalSearchModal({
                         className="surface-subtle flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-emerald-400/50"
                       >
                         <div className="min-w-0">
-                          <div className="text-[11px] font-extrabold tracking-wide text-emerald-400 uppercase">
-                            {act.marca}
+                          <div className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-emerald-400 uppercase">
+                            <span>{act.marca}</span>
+                            {WORTH_VISITING_ACTIVATIONS[act.id] && (
+                              <Flame className="h-3 w-3 shrink-0 fill-amber-400/30 text-amber-400" />
+                            )}
                           </div>
                           <div className="text-sm font-bold leading-snug">{act.titulo}</div>
                           {act.local && (
@@ -316,7 +335,12 @@ export function GlobalSearchModal({
                           className="surface-subtle flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:border-purple-400/50"
                         >
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-bold">{o.nome}</div>
+                            <div className="flex items-center gap-1.5 truncate text-sm font-bold">
+                              {WORTH_VISITING_ORGS[o.id] && (
+                                <Flame className="h-3.5 w-3.5 shrink-0 fill-amber-400/30 text-amber-400" />
+                              )}
+                              <span className="truncate">{o.nome}</span>
+                            </div>
                             <div className="truncate text-xs text-muted">
                               {o.descricao || o.local || o.categoria}
                             </div>

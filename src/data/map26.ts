@@ -82,27 +82,27 @@ export const OFFICIAL_MAP_PINS: MapPinItem[] = [
   { id: 37, name: "Mentos", group: 'marcas', points: [{ x: 48.55, y: 45.96 }], orgId: "org-mentos", aliases: ["bala"] },
   { id: 38, name: "Nintendo", group: 'marcas', points: [{ x: 67.38, y: 34.32 }], orgId: "org-nintendo", aliases: ["switch", "switch 2", "mario", "zelda", "pokopia", "my nintendo", "games"] },
   { id: 39, name: "Pokémon GO", group: 'marcas', points: [{ x: 35.23, y: 34.32 }], orgId: "org-pokemon-go", aliases: ["pokemon go", "niantic", "10 anos"] },
-  { id: 40, name: "Prefeitura de São Paulo", group: 'marcas', points: [{ x: 36.44, y: 65.3 }], orgId: "org-prefeitura-de-sao-paulo-rede-ronaldo-games", aliases: ["sp", "prefeitura", "felipe folgosi", "sampa sky", "360", "vr"] },
+  { id: 40, name: "Prefeitura de São Paulo", group: 'marcas', points: [{ x: 36.44, y: 65.3 }], orgId: "org-prefeitura-de-sao-paulo-rede-ronaldo-games", aliases: ["sp", "prefeitura", "felipe folgosi", "sampa sky", "360", "vr", "sketch robot", "robo", "retrato"] },
   { id: 41, name: "Pringles", group: 'marcas', points: [{ x: 45.2, y: 29.01 }], orgId: "org-pringles", aliases: ["batata", "snack"] },
   { id: 42, name: "Rádio Disney | Rádio TMC", group: 'marcas', points: [{ x: 41.31, y: 34.32 }], orgId: "org-radio-disney", aliases: ["radio", "tmc"] },
   { id: 43, name: "Red Bull", group: 'marcas', points: [{ x: 25.94, y: 53.6 }, { x: 58.23, y: 29.01 }], orgId: "org-red-bull", aliases: ["energetico", "tetris", "games"] },
   { id: 44, name: "Redragon", group: 'marcas', points: [{ x: 38.55, y: 34.32 }], orgId: "org-red-dragon", aliases: ["perifericos", "gamer", "teclado"] },
   { id: 45, name: "Sato Company", group: 'marcas', points: [{ x: 47.97, y: 39.25 }], orgId: "org-sato-company", aliases: ["tokusatsu", "anime", "jaspion"] },
-  { id: 46, name: "Seara", group: 'marcas', points: [{ x: 41.89, y: 45.96 }], orgId: "org-seara", aliases: ["comida", "blast"] },
+  { id: 46, name: "Seara", group: 'marcas', points: [{ x: 41.89, y: 45.96 }], orgId: "org-seara", aliases: ["comida", "blast", "popeyes", "caca a crocancia"] },
   { id: 47, name: "Sebrae", group: 'marcas', points: [{ x: 44.67, y: 34.32 }], orgId: "org-sebrae" },
   { id: 48, name: "SESI - Custo Brasil", group: 'marcas', points: [{ x: 45.85, y: 34.32 }], orgId: "org-sesi", aliases: ["sesi"] },
   { id: 49, name: "SOS Mata Atlântica", group: 'marcas', points: [{ x: 61.39, y: 70.11 }], orgId: "org-sos-mata-atlantica" },
   { id: 50, name: "SP Invisível", group: 'marcas', points: [{ x: 44.78, y: 70.43 }], orgId: "org-sp-invisivel" },
   { id: 51, name: "TuzzyCards", group: 'marcas', points: [{ x: 41.36, y: 39.24 }], orgId: "org-tuzzycards", aliases: ["cards", "tcg", "pokemon tcg", "lorcana", "cofre"] },
   { id: 52, name: "Zona de Descanso T-Zombii da Audible", group: 'marcas', points: [{ x: 25.8, y: 34.32 }], orgId: "org-audible", aliases: ["audible", "zombie free zone", "descanso", "carregador"] },
-  { id: 53, name: "Amazon Prime", group: 'estudios', points: [{ x: 62.85, y: 34.32 }], orgId: "org-amazon-prime", aliases: ["prime video", "the boys", "vought", "fallout"] },
+  { id: 53, name: "Amazon Prime", group: 'estudios', points: [{ x: 62.85, y: 34.32 }], orgId: "org-amazon-prime", aliases: ["prime video", "the boys", "vought", "vought rising", "voltron", "rolou", "fallout"] },
   { id: 54, name: "Chiaroscuro Studios", group: 'estudios', points: [{ x: 47.97, y: 52.24 }], orgId: "org-chiaroscuro-studios", aliases: ["quadrinhos", "palco chiaroscuro", "jet", "powerbank", "cgc", "bau das hqs", "xppen", "overpower", "mythos", "mpeg", "ivan reis"] },
   { id: 55, name: "Crunchyroll", group: 'estudios', points: [{ x: 67.38, y: 45.96 }], orgId: "org-crunchyroll", aliases: ["anime", "crunchyroll station"] },
   { id: 56, name: "Free Fire", group: 'estudios', points: [{ x: 28.54, y: 39.25 }], orgId: "org-garena", aliases: ["garena", "free fire", "games"] },
   { id: 57, name: "Harry Potter e a Pedra Filosofal | HBO Max", group: 'estudios', points: [{ x: 69.6, y: 57.27 }], orgId: "org-hbo-max", aliases: ["hbo", "harry potter", "hogwarts", "max"] },
   { id: 58, name: "Paramount+", group: 'estudios', points: [{ x: 71.89, y: 45.96 }], orgId: "org-paramount-plus", aliases: ["paramount", "tulsa king", "bob esponja"] },
   { id: 59, name: "Pokémon - Qual é o seu Favorito? Experience", group: 'estudios', points: [{ x: 20.94, y: 47.18 }], orgId: "org-pokemon", aliases: ["pokemon", "pikachu"] },
-  { id: 60, name: "Warner Bros Pictures", group: 'estudios', points: [{ x: 71.87, y: 34.32 }], orgId: "org-warner-bros-pictures", aliases: ["warner", "duna", "dc", "cinema"] },
+  { id: 60, name: "Warner Bros Pictures", group: 'estudios', points: [{ x: 71.87, y: 34.32 }], orgId: "org-warner-bros-pictures", aliases: ["warner", "duna", "godzilla", "kong", "monarch", "supernova", "dc", "cinema"] },
   { id: 61, name: "Aleph", group: 'lojas', points: [{ x: 34.66, y: 60.92 }], orgId: "org-editora-aleph", aliases: ["editora aleph", "livros", "ficcao cientifica"] },
   { id: 62, name: "Big Head", group: 'lojas', points: [{ x: 32.46, y: 57.51 }], orgId: "org-big-head" },
   { id: 63, name: "Blokees", group: 'lojas', points: [{ x: 38.0, y: 50.86 }], orgId: "org-blokees", aliases: ["colecionaveis", "transformers"] },
@@ -115,7 +115,7 @@ export const OFFICIAL_MAP_PINS: MapPinItem[] = [
   { id: 70, name: "Heineken 0.0", group: 'lojas', points: [{ x: 40.76, y: 29.01 }], orgId: "org-heineken-zero", aliases: ["cerveja zero", "fotos e autografos"] },
   { id: 71, name: "Hello Kitty and Friends | Stories We Share", group: 'lojas', points: [{ x: 35.84, y: 45.96 }], orgId: "org-sanrio", aliases: ["sanrio", "hello kitty", "cinnamoroll", "kuromi"] },
   { id: 72, name: "Jambô Editora", group: 'lojas', points: [{ x: 39.18, y: 50.86 }], orgId: "org-editora-jambo", aliases: ["tormenta20", "rpg", "ordem paranormal"] },
-  { id: 73, name: "JBC - Mangá é Nossa Língua!", group: 'lojas', points: [{ x: 35.24, y: 39.25 }], orgId: "org-editora-jbc", aliases: ["editora jbc", "manga", "banzai"] },
+  { id: 73, name: "JBC - Mangá é Nossa Língua!", group: 'lojas', points: [{ x: 35.24, y: 39.25 }], orgId: "org-editora-jbc", aliases: ["editora jbc", "companhia das letras", "manga", "banzai", "inio asano", "mujina", "punpun", "stephen king", "fido nesti"] },
   { id: 74, name: "Krispy Kreme", group: 'lojas', points: [{ x: 46.27, y: 29.01 }, { x: 28.72, y: 29.01 }, { x: 66.51, y: 29.01 }], orgId: "org-krispy-kreme", aliases: ["donuts", "comida"] },
   { id: 75, name: "Loja Batman", group: 'lojas', points: [{ x: 32.78, y: 53.2 }], orgId: "org-loja-batman", aliases: ["batman", "dc", "warner"] },
   { id: 76, name: "Loja Harry Potter", group: 'lojas', points: [{ x: 63.96, y: 63.04 }], orgId: "org-loja-harry-potter", aliases: ["harry potter", "hogwarts", "warner"] },
@@ -223,10 +223,38 @@ export function getMapPinForActivation(marcaId: string | null | undefined, titul
   if (t.includes('cosplay') && t.includes('camarim')) return MAP_PIN_BY_ID[7];
   if (t.includes('dimensao rpg')) return MAP_PIN_BY_ID[9];
 
-  if (marcaId) {
+  if (marcaId && !MULTI_PIN_OR_VENUE_ORGS.has(marcaId)) {
     const pins = getMapPinsForOrg(marcaId);
     if (pins.length > 0) return pins[0];
   }
+  return null;
+}
+
+/**
+ * Resolves an official numbered pavilion map pin for a session venue string
+ * (e.g. Estande JBC Pin 73, Estande Panini Pin 80, Palco Magic Pin 12, etc.).
+ */
+export function getMapPinForSessionVenue(local: string | null | undefined): MapPinItem | null {
+  const n = normalizeText(local);
+  if (!n) return null;
+  const explicitPin = /\b(?:pin|ponto)\s+(\d{1,2})\b/.exec(n);
+  if (explicitPin) {
+    const pin = MAP_PIN_BY_ID[Number(explicitPin[1])];
+    if (pin) return pin;
+  }
+  if (n.includes('estande jbc')) return MAP_PIN_BY_ID[73] ?? null;
+  if (n.includes('estande panini')) return MAP_PIN_BY_ID[80] ?? null;
+  if (n.includes('estande warner')) return MAP_PIN_BY_ID[60] ?? null;
+  if (n.includes('estande chiaroscuro') || n.includes('palco chiaroscuro') || n.includes('bau das hqs')) {
+    return MAP_PIN_BY_ID[54] ?? null;
+  }
+  if (n.includes('estande red bull')) return MAP_PIN_BY_ID[43] ?? null;
+  if (n.includes('estande grok')) return MAP_PIN_BY_ID[68] ?? null;
+  if (n.includes('hasbro')) return MAP_PIN_BY_ID[69] ?? null;
+  if (n.includes('iron studios')) return MAP_PIN_BY_ID[32] ?? null;
+  if (n.includes('dimensao rpg') || n.includes('guilda')) return MAP_PIN_BY_ID[9] ?? null;
+  if (n.includes('palco magic')) return MAP_PIN_BY_ID[12] ?? null;
+  if (n.includes('palco universe')) return MAP_PIN_BY_ID[13] ?? null;
   return null;
 }
 

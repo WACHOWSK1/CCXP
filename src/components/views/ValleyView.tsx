@@ -3,6 +3,7 @@ import {
   ArrowDownAZ,
   Bookmark,
   CheckCircle2,
+  Flame,
   Image as ImageIcon,
   List,
   Map as MapIcon,
@@ -19,6 +20,7 @@ import {
   VALLEY_ROWS,
   VALLEY_TOP_GENRES
 } from '../../data/ccxpData';
+import { WORTH_VISITING_ARTISTS } from '../../data/worthVisiting';
 import type { PlannerState } from '../../store/usePlanner';
 import { ArtworkPreview } from '../shared/ArtworkPreview';
 import type { DetailSelection } from '../shared/DetailSheet';
@@ -381,11 +383,16 @@ export function ValleyView({
             {filteredArtists.slice(0, visibleLimit).map((a) => {
               const saved = planner.savedArtists.includes(a.id);
               const visited = planner.visitedArtists.includes(a.id);
+              const worth = WORTH_VISITING_ARTISTS[a.id];
               return (
                 <div
                   key={a.id}
                   className={`surface-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-3.5 transition ${
-                    visited ? 'border-emerald-400/35 opacity-75' : ''
+                    visited
+                      ? 'border-emerald-400/35 opacity-75'
+                      : worth
+                        ? 'border-amber-400/40'
+                        : ''
                   }`}
                 >
                   <button
@@ -408,6 +415,11 @@ export function ValleyView({
                         {a.isGuest && (
                           <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold text-amber-400">
                             <Star className="h-3 w-3 fill-current" /> Convidado
+                          </span>
+                        )}
+                        {worth && (
+                          <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
+                            <Flame className="h-2.5 w-2.5 fill-current" /> Destaque
                           </span>
                         )}
                         {a.isGincana && (

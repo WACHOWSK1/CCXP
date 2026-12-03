@@ -530,6 +530,30 @@ export function getStageStyle(local: string): {
       borderClass: 'border-l-yellow-400'
     };
   }
+  if (n.includes('estande jbc')) {
+    return {
+      shortName: 'Estande JBC • Pin 73',
+      color: '#F43F5E',
+      badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+      borderClass: 'border-l-rose-400'
+    };
+  }
+  if (n.includes('estande warner')) {
+    return {
+      shortName: 'Warner Bros. • Pin 60',
+      color: '#38BDF8',
+      badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
+      borderClass: 'border-l-sky-400'
+    };
+  }
+  if (n.includes('meet & greet') || n.includes('mesa f01')) {
+    return {
+      shortName: n.includes('mesa f01') ? 'Valley • Mesa F01-02' : 'Meet & Greet • Bendis',
+      color: '#F59E0B',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      borderClass: 'border-l-amber-400'
+    };
+  }
   if (n.includes('rpg')) {
     return {
       shortName: 'Dimensão RPG',
@@ -629,23 +653,44 @@ export const CONFIRMED_LANDMARKS: ConfirmedLandmark[] = [
   {
     name: 'Capcom',
     location: 'Pin 22 • Rua 4 × Rua F',
-    details: 'Demos jogáveis de Mega Man e Monster Hunter Wilds, Street Fighter 6 e Escape Room de Resident Evil.',
+    details: 'Tudo por ordem de chegada: Escape Room de Resident Evil (+18), Street Fighter 6 (+12) e demos de Monster Hunter Wilds e Mega Man.',
     orgId: 'org-capcom',
     mapPinId: 22
   },
   {
-    name: 'Cup Noodles',
-    location: 'Pin 25 • Epic Street & Praça Alim.',
-    details: 'Circuito Escape Room de copos gigantes em equipes de 4 com degustação ao final.',
-    orgId: 'org-cup-noodles',
-    mapPinId: 25
+    name: 'Prime Video (Vought Rising)',
+    location: 'Pin 53 • Estúdios',
+    details: 'Muito elogiado na Spoiler Night: percurso da Vought dá pin, pôster e retrato digital; também tem Voltron e Rolou! por chegada.',
+    orgId: 'org-amazon-prime',
+    mapPinId: 53
   },
   {
     name: 'Harry Potter | HBO Max',
     location: 'Pin 57 • Rua 1 / Estúdios',
-    details: 'Experiência imersiva de A Pedra Filosofal (agendamento oficial em hbomaxnaccxp.com.br).',
+    details: 'Grande Salão, trem e escadas móveis (~12–15 min) + pin. QR obrigatório em hbomaxnaccxp.com.br até na fila física (espera na prévia passou de 1h).',
     orgId: 'org-hbo-max',
     mapPinId: 57
+  },
+  {
+    name: 'Warner Bros. (Monarch & Duna)',
+    location: 'Pin 60 • Estúdios',
+    details: 'Godzilla e Kong: Supernova com vagas por hora em warnernaccxp.com.br; Duna com brinde na compra de ingresso e foto cosplay sáb 13h30.',
+    orgId: 'org-warner-bros-pictures',
+    mapPinId: 60
+  },
+  {
+    name: 'Editora JBC / Cia. das Letras',
+    location: 'Pin 73 • Lojas',
+    details: 'Lançamento Mujina into the Deep e senhas de Inio Asano (Sex 15h30 / Sáb 13h; 1 autógrafo/pessoa), Fido Nesti sáb 12h, Quiz e Roleta.',
+    orgId: 'org-editora-jbc',
+    mapPinId: 73
+  },
+  {
+    name: 'Cup Noodles',
+    location: 'Pin 25 • Epic Street & Praça Alim.',
+    details: 'Escape Room de copos gigantes em equipes de 4 com degustação + Cup Noodles a R$ 15 (referência de 02/12).',
+    orgId: 'org-cup-noodles',
+    mapPinId: 25
   },
   {
     name: 'Zona de Descanso Audible',
@@ -674,58 +719,66 @@ export interface ScheduleAlert {
 export const SCHEDULE_ALERTS: ScheduleAlert[] = [
   {
     id: 'alert-marvel-day',
-    title: 'Marvel Day no Palco Thunder — Horários Definidos! (Quinta 03/12)',
-    day: 'Quinta, 03/12 • Palco Thunder',
+    title: 'Marvel Day (Qui 03/12) — Novo Horário no Omelete às 20h!',
+    day: 'Quinta, 03/12 • Palcos Thunder, Omelete e Blast!',
     description:
-      'Grade atualizada em 01/12: 12h30–15h30 Vingadores: Ultimato Encore • 16h00–18h15 ASSEMBLE! Live Talk Show • 19h00–20h00 Marvel Studios: Vingadores – Doutor Destino (a faixa genérica de 12h15 saiu da grade).',
+      'Grade revista em 02/12: além de Vingadores: Doutor Destino no Thunder às 19h (fãs acampados desde a véspera; auditório não esvazia entre sessões), a Marvel ganhou apresentação no Palco Omelete às 20h. Anthony Mackie, Simu Liu, Letitia Wright e Rebecca Romijn desembarcaram em SP.',
+    severity: 'info'
+  },
+  {
+    id: 'alert-reservas-fila',
+    title: 'Reservas & Filas Pós-Spoiler Night (Hogwarts, Warner e Capcom)',
+    day: 'Todos os dias • Pins 57, 60 e 22',
+    description:
+      'Hogwarts (Pin 57) exige cadastro + QR Code mesmo na fila física e teve espera de 1h+ na prévia. Godzilla e Kong (Pin 60) libera vagas por hora em warnernaccxp.com.br. Capcom (Pin 22) opera toda por ordem de chegada.',
+    severity: 'warning'
+  },
+  {
+    id: 'alert-inio-asano',
+    title: 'Senhas de Inio Asano no Estande JBC (Pin 73)',
+    day: 'Sexta 04/12 (15h30) e Sábado 05/12 (13h00)',
+    description:
+      'Para autógrafos de Mujina into the Deep (1 por pessoa), retire senha no Pin 73: Sexta às 15h30 (sessão 18h30) e Sábado às 13h00 (sessão 16h30). Combine com os painéis no Omni (sex 17h) e Omelete (sáb 14h45).',
     severity: 'info'
   },
   {
     id: 'alert-sony-sexta',
-    title: 'Sony Pictures confirmada na Sexta (Aranhaverso & Jumanji)',
+    title: 'Sony Pictures na Sexta — Horário Ainda Pendente',
     day: 'Sexta, 04/12 • Palcos Thunder e Omelete',
     description:
-      'A Sony confirmou Homem-Aranha: Além do Aranhaverso e Jumanji: Mundo Real com os diretores Bob Persichetti e Justin K. Thompson. Os horários individuais seguem a confirmar (a faixa das 17h no Thunder segue como “Em Breve”).',
+      'Sony confirmou Homem-Aranha: Além do Aranhaverso e Jumanji: Mundo Real para 04/12, mas a grade de 02/12 ainda mantém “Em Breve” às 17h no Thunder. Acompanhe o App CCXP.',
     severity: 'info'
   },
   {
     id: 'alert-percy-jackson',
-    title: 'Screening Percy Jackson — Horário Divergente',
+    title: 'Screening Percy Jackson — Divergência Mantida (11h vs 12h30)',
     day: 'Sábado, 05/12 • Palco Thunder',
     description:
-      'A grade oficial da CCXP registra início às 12h30 (fim 12h45), mas o comunicado inicial do Disney+ de 25/11 indicava 11h. Confirme o horário exato e a duração no App CCXP no sábado de manhã!',
+      'O Disney+ repetiu 11h em comunicado de 02/12, enquanto a grade oficial da CCXP mantém 12h30–12h45 no Thunder. Confirme com a equipe ou no App CCXP logo na abertura do sábado!',
     severity: 'warning'
   },
   {
-    id: 'alert-magic-hadestown-sab',
-    title: 'Sábado: Conflitos de local/horário no Magic e Hadestown',
-    day: 'Sábado, 05/12 • Palcos Magic, Blast! e Omelete',
+    id: 'alert-hadestown-sab',
+    title: 'Sábado: Conferir Palco de Hadestown (Corrida do Dragão Resolvida)',
+    day: 'Sábado, 05/12 • Palcos Blast! e Omelete',
     description:
-      'A grade de 01/12 registra Musicaos e Corrida do Dragão ambos às 15h–15h45 no Palco Magic. Já Hadestown tem ficha no Blast! (17h) e uma ficha adicional no Omelete (18h25) cuja descrição cita o Blast!. Valide no dia.',
-    severity: 'warning'
-  },
-  {
-    id: 'alert-prime',
-    title: 'Painel Prime Video (Road House 2 & Vought Rising)',
-    day: 'Sábado, 05/12 • Palco Thunder',
-    description:
-      'A grade oficial mais recente marca 18h45 no Palco Thunder. O anúncio anterior indicava 18h30 — chegue na fila com antecedência!',
+      'Conflito do Magic resolvido (Corrida do Dragão foi para 15h45–16h05, após MusiCAOS). Já Hadestown segue no Blast! (17h) e no Omelete (18h25, citando o Blast! no texto) — confirme no dia.',
     severity: 'warning'
   },
   {
     id: 'alert-bento',
-    title: 'Fotos & Autógrafos: Bento e Totó',
+    title: 'Fotos & Autógrafos: Bento e Totó (18h vs 19h)',
     day: 'Sábado, 05/12 • Creators & Universe',
     description:
-      'Aparece às 18h na grade geral, mas às 19h no catálogo de fotos e autógrafos. Valide sempre o horário impresso na sua reserva.',
+      'Consta às 18h na grade geral e às 19h no catálogo de fotos e autógrafos. Valide sempre o horário impresso na sua reserva.',
     severity: 'warning'
   },
   {
     id: 'alert-hasbro',
-    title: 'Turnos antecipados (Hasbro e Chiaroscuro)',
-    day: 'Quinta, Sexta e Sábado • Estandes Pin 54 e 69',
+    title: 'Turnos Antecipados (Hasbro e Chiaroscuro)',
+    day: 'Quinta, Sexta e Sábado • Pins 54 e 69',
     description:
-      'O 1º turno de artistas da Chiaroscuro (11h qui/sex; 10h sáb) e algumas mesas da Hasbro começam 1h antes do público geral (acesso antecipado Epic Pass) ou passam das 21h. Confirme no local.',
+      'O 1º turno de artistas da Chiaroscuro (11h qui/sex; 10h sáb) e algumas mesas da Hasbro começam 1h antes do público geral (Epic Pass) ou passam das 21h.',
     severity: 'info'
   }
 ];
@@ -812,6 +865,7 @@ export const STARTER_ROUTES: StarterRoute[] = [
       { data: '2026-12-04', query: 'mashle' },
       { data: '2026-12-04', query: 'desfile cosplay - one piece' },
       { data: '2026-12-04', query: '30 anos de sailor moon' },
+      { data: '2026-12-04', query: 'retirada de senha autografos de inio asano' },
       { data: '2026-12-04', query: 'banzai jbc' },
       { data: '2026-12-04', query: 'banda santoryu' },
       { data: '2026-12-05', query: "artists' valley apresenta: inio asano" },
@@ -862,12 +916,16 @@ export const STARTER_ROUTES: StarterRoute[] = [
     artistTables: ['B11-12', 'B13', 'B23', 'B34', 'K35', 'K36'],
     activationKeywords: [
       'harry potter e a pedra filosofal',
+      'godzilla e kong: supernova',
+      'vought rising',
       'pokemon go',
       'bb visa spending',
       'crunchyroll station',
       'gincana do carimbo',
       'kawaii mission',
       'escape room de resident evil',
+      'sketch robot',
+      'poster a3 oficial',
       'cup noodles',
       'caca ao caramelo',
       'impressao de card personalizado'
@@ -914,11 +972,11 @@ export function resolveStarterRoute(route: StarterRoute): {
 export const DAY_HIGHLIGHTS: Record<EventDayId, string[]> = {
   '2026-12-03': [
     'VINGADORES – DOUTOR DESTINO',
+    'Marvel Studios apresenta Vingadores: Doutor Destino',
     'ASSEMBLE! CCXP Live Talk Show',
     'Vingadores: Ultimato Encore',
     "Artists' Valley apresenta Brian Michael Bendis",
-    'MEGA PAINEL DOS COLECIONÁVEIS - ESPECIAL CCXP MARVEL DAY',
-    'Mythos revela novidades com a participação de Howard Chaykin'
+    'De Quinta: Especial CCXP Marvel Day'
   ],
   '2026-12-04': [
     'FELLOWSHIP FOREVER, uma celebração de O Senhor dos Anéis',

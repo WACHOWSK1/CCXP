@@ -1,7 +1,7 @@
 {
   "metadados": {
     "edicao": "CCXP26 • São Paulo",
-    "versao": "2026-12-01",
+    "versao": "2026-12-03",
     "idioma": "pt-BR",
     "datas_do_recorte": [
       "2026-12-03",
@@ -24,7 +24,7 @@
         "fim": "21:00"
       }
     },
-    "ultima_atualizacao_grade_informada_pela_ccxp": "2026-12-01T22:43:00.000Z",
+    "ultima_atualizacao_grade_informada_pela_ccxp": "2026-12-02T22:18:00.000Z",
     "descricao_max_caracteres": 250,
     "contagens": {
       "artistas_com_mesa": 369,
@@ -34,12 +34,12 @@
       "artistas_valley_sabado": 364,
       "artistas_valley_sem_dia": 4,
       "artistas_valley_fora_do_recorte": 0,
-      "registros_grade_quinta": 100,
+      "registros_grade_quinta": 101,
       "registros_grade_sexta": 119,
       "registros_grade_sabado": 121,
-      "registros_grade_somente_palcos": 188,
-      "sessoes_complementares": 96,
-      "experiencias": 126,
+      "registros_grade_somente_palcos": 189,
+      "sessoes_complementares": 120,
+      "experiencias": 129,
       "organizacoes_total": 129,
       "vendas_documentadas": 41,
       "perfis_e_convidados_indexados": 307,
@@ -372,6 +372,86 @@
       "titulo": "My Nintendo QR Code — Check-in brinde na CCXP26",
       "url": "https://accounts.nintendo.com/qrcode",
       "consultado_em": "2026-12-01"
+    },
+    "novos04_suplemento": {
+      "titulo": "CCXP26 • Atualizações Pós-Spoiler Night (03/12/2026)",
+      "url": "https://ccxp.com.br/programacao/",
+      "consultado_em": "2026-12-03"
+    },
+    "warner_reserva": {
+      "titulo": "Warner Bros. na CCXP26 — Agendamento Oficial",
+      "url": "https://warnernaccxp.com.br/",
+      "consultado_em": "2026-12-03"
+    },
+    "hbo_regulamento": {
+      "titulo": "HBO Max • Regulamento de Os 4 Presentes de Hogwarts",
+      "url": "https://hbomaxnaccxp.com.br/regulation",
+      "consultado_em": "2026-12-03"
+    },
+    "precos_comida": {
+      "titulo": "Repórter Geek • Preços de alimentação e cardápios na CCXP26 (02/12)",
+      "url": "https://reportergeek.com.br/2026/12/02/precos-comidas-ccxp26-quanto-custa-comer/",
+      "consultado_em": "2026-12-02"
+    },
+    "jbc_agenda": {
+      "titulo": "JWave • Agenda do estande JBC/Companhia das Letras e senhas Inio Asano",
+      "url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "consultado_em": "2026-12-02"
+    },
+    "omelete_animes": {
+      "titulo": "Omelete • 10 estandes de anime na CCXP26 (Pedro Henrique Ribeiro)",
+      "url": "https://www.omelete.com.br/ccxp/ccxp-26-melhores-estandes-animes",
+      "consultado_em": "2026-12-02"
+    },
+    "folha_previa": {
+      "titulo": "Folha de S.Paulo • Prévia da CCXP26 (Hogwarts, Warner, Paramount+, One Piece)",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/ccxp-monta-megacenario-de-harry-potter-e-dedica-mais-de-seu-espaco-aos-animes.shtml",
+      "consultado_em": "2026-12-02"
+    },
+    "meugamer_brindes": {
+      "titulo": "MeUGamer • Guia de brindes e condições na CCXP26",
+      "url": "https://www.meugamer.com/cultura/guia-de-brindes-ccxp26/",
+      "consultado_em": "2026-12-02"
+    },
+    "disney_marvel_0212": {
+      "titulo": "Disney+ • Marvel Day, Arena, Percy Jackson e Rádio Disney na CCXP26",
+      "url": "https://www.disneyplus.com/pt-br/explore/articles/disney-ccxp26",
+      "consultado_em": "2026-12-02"
+    },
+    "sbt_elenco_marvel": {
+      "titulo": "SBT News • Desembarque do elenco de Vingadores: Doutor Destino em SP",
+      "url": "https://sbtnews.sbt.com.br/noticia/brasil/ccxp-26-elenco-de-vingadores-doutor-destino-chega-ao-brasil",
+      "consultado_em": "2026-12-02"
+    },
+    "popeyes_seara": {
+      "titulo": "Live MKT News • Ação Missão: Caça à Crocância (Popeyes e Seara)",
+      "url": "https://livemarketing.com.br/popeyes-e-seara-promovem-caca-ao-tesouro-na-ccxp26",
+      "consultado_em": "2026-12-02"
+    },
+    "itatiaia_redbull": {
+      "titulo": "Itatiaia • Red Bull na CCXP26: torneios e brindes por compra nos bares",
+      "url": "https://www.itatiaia.com.br/games/ccxp26-estande-da-red-bull-tera-torneios-de-games-e-distribuicao-de-controles-de-ps5/",
+      "consultado_em": "2026-12-02"
+    },
+    "jwave_patties": {
+      "titulo": "JWave • Patties Gotham Burger na CCXP26",
+      "url": "https://www.jwave.com.br/2026/12/ccxp26-patties-gotham-burger-wagyu-batman/",
+      "consultado_em": "2026-12-02"
+    },
+    "poster_absolute": {
+      "titulo": "CCXP • Pôster oficial Universo Absolute da DC e distribuição gratuita A3",
+      "url": "https://ccxp.com.br/imprensa/imprensa-122/",
+      "consultado_em": "2026-12-03"
+    },
+    "foradoplastico_dc": {
+      "titulo": "Fora do Plástico • Coletânea Heróis DC: Do Brasil para o Mundo (Panini)",
+      "url": "https://foradoplastico.com.br/panini-lanca-na-ccxp-coletanea-de-hqs-brasileiras-da-serie-o-mundoda-dc/",
+      "consultado_em": "2026-12-02"
+    },
+    "bendis_ig": {
+      "titulo": "Instagram oficial @brianmbendis e @baudashqs • Agenda de mesa F01 e Meet & Greet",
+      "url": "https://www.instagram.com/brianmbendis/",
+      "consultado_em": "2026-12-03"
     }
   },
   "agenda_oficial": [
@@ -1417,15 +1497,17 @@
       "temas": [
         "Quadrinhos"
       ],
-      "nota": null,
+      "nota": "Pôster A3 oficial do Universo Absolute da DC (layout de Ivan Reis, arte de Rafael Albuquerque e cores de Marcelo Maiolo) anunciado para distribuição gratuita em sessões diárias de autógrafos no Valley — confirme retirada e estoque na Mesa 1.",
       "fontes": [
-        "grade"
+        "grade",
+        "poster_absolute"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/aakxexrvgrnma6gffovzge6p/",
       "descricao": "Rafael Albuquerque, desenhista de O Vampiro Americano e All-Star Batman, recebe o público para autógrafos na mesa 1.",
       "pessoa_ids": [
         "p-rafael-albuquerque"
-      ]
+      ],
+      "ativacao_id": "at-nov04-poster-absolute"
     },
     {
       "id": "ag-wcjlh3y07wgkq4lqwoy7v1e8",
@@ -1471,22 +1553,48 @@
       "local": "Palco Blast! by Seara",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Em Breve",
-      "titulo_na_grade": "Em Breve",
-      "status": "a_anunciar",
-      "convidados": [],
+      "titulo": "Como Identificar Um Multiverso e Suas Variantes",
+      "titulo_na_grade": "Como Identificar Um Multiverso e Suas Variantes",
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Analu Pimenta",
+          "perfil_url": "https://ccxp.com.br/lineup/rngyjd8tvbkk2gbgedf1keyk/analu-pimenta"
+        },
+        {
+          "nome": "Amanda Vicente",
+          "perfil_url": "https://ccxp.com.br/lineup/nfq7qswaad7bkjq6469ebtfk/amanda-vicente"
+        },
+        {
+          "nome": "Bhener Carvalho",
+          "perfil_url": null
+        },
+        {
+          "nome": "Eddy Norole",
+          "perfil_url": "https://ccxp.com.br/lineup/x1tzucc6pffs4qxrdaerk7zr/eddy-norole"
+        }
+      ],
       "convidados_em_texto": null,
       "apresentadores": [],
       "apresentadores_em_texto": null,
       "mestre_rpg": null,
-      "temas": [],
-      "nota": null,
+      "temas": [
+        "Marvel",
+        "Marvel Day",
+        "Entretenimento"
+      ],
+      "nota": "Faixa identificada na atualização da grade de 02/12 (segunda sessão no mesmo palco às 18h).",
       "fontes": [
-        "grade"
+        "grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/fn58clgo523d3r7nmzvh74yi/",
-      "descricao": "Faixa reservada na grade do palco. A atração e os participantes seguem a anunciar na ficha oficial.",
-      "pessoa_ids": []
+      "descricao": "Analu Pimenta, Amanda Vicente, Bhener Carvalho e Eddy Norole levam a plateia para a Autoridade de Variância Temporal (AVT) da Marvel, entre variantes e linhas do tempo.",
+      "pessoa_ids": [
+        "p-analu-pimenta",
+        "p-amanda-vicente",
+        "p-eddy-norole"
+      ]
     },
     {
       "id": "ag-t8vtg0gr2lj2a54z9zxdz8z9",
@@ -2380,10 +2488,6 @@
           "perfil_url": null
         },
         {
-          "nome": "Fábio Azevedo",
-          "perfil_url": null
-        },
-        {
           "nome": "Luiz Feier Motta",
           "perfil_url": null
         },
@@ -2399,8 +2503,8 @@
           "perfil_url": null
         },
         {
-          "nome": "Isa Pagliari",
-          "perfil_url": null
+          "nome": "Isabela Pagliari",
+          "perfil_url": "https://ccxp.com.br/lineup/udmktxysymwxz8ox6n1adqaa/isabela-pagliari/"
         }
       ],
       "apresentadores_em_texto": null,
@@ -2411,14 +2515,15 @@
         "Quadrinhos",
         "Dublagem"
       ],
-      "nota": null,
+      "nota": "Créditos revistos em 02/12 (Isabela Pagliari vinculada; Fábio Azevedo saiu da ficha). O auditório permanece ocupado entre painéis. Segundo agenda de Brian Michael Bendis, o bloco de quadrinistas Marvel ocorre por volta das 17h45–18h30.",
       "fontes": [
         "grade",
         "marveldia",
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/xri1un6cqi7m3m20lx03sbl8/",
-      "descricao": "João Jedi e Isa Pagliari recebem quadrinistas e dubladores oficiais para um grande encontro sobre personagens, bastidores e as vozes do universo Marvel no Palco Thunder.",
+      "descricao": "João Jedi e Isabela Pagliari recebem quadrinistas e dubladores oficiais para um grande encontro sobre personagens, bastidores e as vozes do universo Marvel no Palco Thunder.",
       "pessoa_ids": [
         "p-lucas-werneck",
         "p-brian-michael-bendis",
@@ -2430,7 +2535,6 @@
         "p-sergio-cantu",
         "p-marco-ribeiro",
         "p-glauco-marques",
-        "p-fabio-azevedo",
         "p-luiz-feier-motta",
         "p-sylvia-salustti",
         "p-joao-jedi",
@@ -3426,8 +3530,8 @@
       "local": "Palco Omelete by BB Visa",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "O Julgamento de Steve Rogers com Guilda CCXP, Miguel Lokia e Good nerd",
-      "titulo_na_grade": "O Julgamento de Steve Rogers com Guilda CCXP, Miguel Lokia e Good nerd",
+      "titulo": "O Julgamento de Steve Rogers",
+      "titulo_na_grade": "O Julgamento de Steve Rogers",
       "status": "confirmado",
       "convidados": [
         {
@@ -3447,9 +3551,10 @@
         "Filmes",
         "Quadrinhos"
       ],
-      "nota": null,
+      "nota": "Título revisto em 02/12 (Good Nerd saiu do título). A Guilda e Miguel Lokia debatem decisões do Capitão América com a plateia.",
       "fontes": [
-        "grade"
+        "grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/cwwji8i300ytvqhhwy9c2p3a/",
       "descricao": "A Guilda e os convidados simulam um julgamento do Capitão América. A plateia ajuda a decidir o veredito sobre as escolhas de Steve Rogers no MCU.",
@@ -3502,22 +3607,48 @@
       "local": "Palco Blast! by Seara",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Em Breve",
-      "titulo_na_grade": "Em Breve",
-      "status": "a_anunciar",
-      "convidados": [],
+      "titulo": "Como Identificar Um Multiverso e Suas Variantes",
+      "titulo_na_grade": "Como Identificar Um Multiverso e Suas Variantes",
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Analu Pimenta",
+          "perfil_url": "https://ccxp.com.br/lineup/rngyjd8tvbkk2gbgedf1keyk/analu-pimenta"
+        },
+        {
+          "nome": "Amanda Vicente",
+          "perfil_url": "https://ccxp.com.br/lineup/nfq7qswaad7bkjq6469ebtfk/amanda-vicente"
+        },
+        {
+          "nome": "Bhener Carvalho",
+          "perfil_url": null
+        },
+        {
+          "nome": "Eddy Norole",
+          "perfil_url": "https://ccxp.com.br/lineup/x1tzucc6pffs4qxrdaerk7zr/eddy-norole"
+        }
+      ],
       "convidados_em_texto": null,
       "apresentadores": [],
       "apresentadores_em_texto": null,
       "mestre_rpg": null,
-      "temas": [],
-      "nota": null,
+      "temas": [
+        "Marvel",
+        "Marvel Day",
+        "Entretenimento"
+      ],
+      "nota": "Faixa identificada na atualização da grade de 02/12.",
       "fontes": [
-        "grade"
+        "grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/pefmm81n06q1aioy2mzhkn42/",
-      "descricao": "Faixa reservada na grade do palco. A atração e os participantes seguem a anunciar na ficha oficial.",
-      "pessoa_ids": []
+      "descricao": "Segunda faixa da experiência interativa da Autoridade de Variância Temporal (AVT) da Marvel, com a mesma equipe da sessão das 14h15.",
+      "pessoa_ids": [
+        "p-analu-pimenta",
+        "p-amanda-vicente",
+        "p-eddy-norole"
+      ]
     },
     {
       "id": "ag-jcm6dxz23djxpc2tfpbgcpnj",
@@ -3937,11 +4068,14 @@
         "Vingadores",
         "Doutor Destino"
       ],
-      "nota": null,
+      "nota": "Disney confirma artistas do filme ao vivo no Thunder (SBT News e gshow registraram o desembarque em SP de Anthony Mackie, Simu Liu, Letitia Wright e Rebecca Romijn; elenco nominal ainda pendente na ficha). Fãs acampados desde a semana anterior — o auditório não esvazia entre atividades. Alternativa para circular pelo pavilhão: há uma segunda apresentação no Palco Omelete às 20h.",
       "fontes": [
         "grade",
         "marveldia",
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento",
+        "sbt_elenco_marvel",
+        "disney_marvel_0212"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/cqbyoeiu2qk77kmzua5jtw86/",
       "descricao": "Painel oficial da Marvel Studios dedicado a Vingadores: Doutor Destino, encerrando o Marvel Day no Palco Thunder com novidades da turnê brasileira.",
@@ -3956,22 +4090,39 @@
       "local": "Palco Blast! by Seara",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Em Breve",
-      "titulo_na_grade": "Em Breve",
-      "status": "a_anunciar",
+      "titulo": "De Quinta: Especial CCXP Marvel Day",
+      "titulo_na_grade": "De Quinta: Especial CCXP Marvel Day",
+      "status": "confirmado",
       "convidados": [],
       "convidados_em_texto": null,
-      "apresentadores": [],
+      "apresentadores": [
+        {
+          "nome": "Thiago Romariz",
+          "perfil_url": "https://ccxp.com.br/lineup/x8hg0tc8k5b9xv91oatp45ur/thiago-romariz"
+        },
+        {
+          "nome": "Guilherme Jacobs",
+          "perfil_url": "https://ccxp.com.br/lineup/vtb9r7zop1p290x3e1om36ry/guilherme-jacobs"
+        }
+      ],
       "apresentadores_em_texto": null,
       "mestre_rpg": null,
-      "temas": [],
-      "nota": null,
+      "temas": [
+        "Marvel",
+        "Marvel Day",
+        "Filmes"
+      ],
+      "nota": "Faixa identificada na atualização da grade de 02/12.",
       "fontes": [
-        "grade"
+        "grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/qlx1u0azsk33jsy7v30ysvkl/",
-      "descricao": "Faixa reservada na grade do palco. A atração e os participantes seguem a anunciar na ficha oficial.",
-      "pessoa_ids": []
+      "descricao": "O Palco Blast! exibe uma conversa especial gravada em Londres com Thiago Romariz, Guilherme Jacobs e diretores convidados celebrando o Marvel Day.",
+      "pessoa_ids": [
+        "p-thiago-romariz",
+        "p-guilherme-jacobs"
+      ]
     },
     {
       "id": "ag-wi5sooff52tsghxei4n9g8se",
@@ -4301,8 +4452,8 @@
       "local": "Palco Blast! by Seara",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Paula e Hortência - O Filme",
-      "titulo_na_grade": "Paula e Hortência - O Filme",
+      "titulo": "O2 Play apresenta Paula e Hortência – A Última Chance",
+      "titulo_na_grade": "O2 Play apresenta Paula e Hortência – A Última Chance",
       "status": "confirmado",
       "convidados": [
         {
@@ -4311,6 +4462,18 @@
         },
         {
           "nome": "Hortência",
+          "perfil_url": null
+        },
+        {
+          "nome": "Juliana Didone",
+          "perfil_url": null
+        },
+        {
+          "nome": "Tainá Müller",
+          "perfil_url": null
+        },
+        {
+          "nome": "Joca Guerra-Peixe",
           "perfil_url": null
         }
       ],
@@ -4330,13 +4493,14 @@
       "nota": null,
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/r5e5te9ejluzdih50zuo7osq/",
       "pessoa_ids": [
         "p-marcelo-forlani"
       ],
-      "descricao": "Magic Paula e Hortência apresentam A Última Chance, filme sobre as duas lendas do basquete brasileiro, com as atrizes e a diretora Joca Guerra-Peixe."
+      "descricao": "Magic Paula e Hortência conversam com Juliana Didone, Tainá Müller e Joca Guerra-Peixe sobre o filme que revisita a trajetória das duas na seleção brasileira."
     },
     {
       "id": "ag-yv34jl2pifnumtvdrosi7a0u",
@@ -5111,17 +5275,19 @@
       "temas": [
         "Quadrinhos"
       ],
-      "nota": null,
+      "nota": "Pôster A3 oficial do Universo Absolute da DC (layout de Ivan Reis, arte de Rafael Albuquerque e cores de Marcelo Maiolo) anunciado para distribuição gratuita em sessões diárias de autógrafos no Valley — confirme retirada e estoque na Mesa 1.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "poster_absolute"
       ],
-      "fonte_url": "https://ccxp.com.br/programacao/czvalwejaer0h074yz1ut9kz/",
+      "fonte_url": "https://ccxp.com.br/programacao/x2v54xmuajvyr4ondgf9seqi/",
       "pessoa_ids": [
         "p-rafael-albuquerque",
         "p-marcelo-maiolo"
       ],
-      "descricao": "Sessão de autógrafos com a parceria de desenhista e colorista Rafael Albuquerque e Marcelo Maiolo na mesa 1."
+      "descricao": "Sessão de autógrafos com a parceria de desenhista e colorista Rafael Albuquerque e Marcelo Maiolo na mesa 1.",
+      "ativacao_id": "at-nov04-poster-absolute"
     },
     {
       "id": "ag-rlwflvq4tvgshjaw7je98van",
@@ -5554,10 +5720,19 @@
       "local": "Palco Omelete by BB Visa",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Audible apresenta T-Zombie e Irmão do Jorel",
-      "titulo_na_grade": "Audible apresenta T-Zombie e Irmão do Jorel",
+      "titulo": "Audible apresenta T-Zombii e Irmão do Jorel",
+      "titulo_na_grade": "Audible apresenta T-Zombii e Irmão do Jorel",
       "status": "confirmado",
-      "convidados": [],
+      "convidados": [
+        {
+          "nome": "Diogo Defante",
+          "perfil_url": "https://ccxp.com.br/lineup/uozb2hg60helhlexcbreptrv/diogo-defante/"
+        },
+        {
+          "nome": "Andrei Duarte",
+          "perfil_url": "https://ccxp.com.br/lineup/klubbmt8uot2thn114h1ndqb/andrei-duarte/"
+        }
+      ],
       "convidados_em_texto": null,
       "apresentadores": [
         {
@@ -5571,11 +5746,14 @@
       "nota": "A Audible detalhou duas partes neste intervalo. T-Zombii 2 às 14h50 e Irmão do Jorel às 15h05.",
       "fontes": [
         "grade",
-        "audible"
+        "audible",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/xvjdaczbaqq3cfo8zrmeom28/",
       "pessoa_ids": [
-        "p-joao-jedi"
+        "p-joao-jedi",
+        "p-diogo-defante",
+        "p-andrei-duarte"
       ],
       "descricao": "Azaghal e Diogo Defante comentam a audiossérie T-Zombii 2. Na sequência, Juliano Enrico e o elenco apresentam a aventura sonora Irmão do Jorel: Justiça Animal."
     },
@@ -6435,22 +6613,58 @@
       "local": "Palco Blast! by Seara",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Audible • T-Zombii 2 e Irmão do Jorel",
-      "titulo_na_grade": "Em Breve",
-      "status": "anuncio_complementar",
-      "convidados": [],
+      "titulo": "Audible apresenta T-Zombii 2 e Irmão do Jorel: Justiça Animal",
+      "titulo_na_grade": "Audible apresenta T-Zombii 2 e Irmão do Jorel: Justiça Animal",
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Azaghal",
+          "perfil_url": "https://ccxp.com.br/lineup/kdzazsit20acgdzb528sblk6/deive-azaghal/"
+        },
+        {
+          "nome": "Diogo Defante",
+          "perfil_url": "https://ccxp.com.br/lineup/uozb2hg60helhlexcbreptrv/diogo-defante/"
+        },
+        {
+          "nome": "Juliano Enrico",
+          "perfil_url": null
+        },
+        {
+          "nome": "Andrei Duarte",
+          "perfil_url": "https://ccxp.com.br/lineup/klubbmt8uot2thn114h1ndqb/andrei-duarte/"
+        },
+        {
+          "nome": "Hugo Picchi",
+          "perfil_url": "https://ccxp.com.br/lineup/tmdwtppfw2yukuzqwitdvs76/hugo-picchi"
+        },
+        {
+          "nome": "Mel Garcia",
+          "perfil_url": "https://ccxp.com.br/lineup/k3dmywk7k6be8236u8ox616f/mel-garcia/"
+        },
+        {
+          "nome": "Mari Moon",
+          "perfil_url": null
+        }
+      ],
       "convidados_em_texto": "Azaghal, Diogo Defante, Juliano Enrico, Andrei Duarte, Hugo Picchi, Mel Garcia, Mari Moon",
-      "apresentadores": [],
+      "apresentadores": [
+        {
+          "nome": "João Jedi",
+          "perfil_url": null
+        }
+      ],
       "apresentadores_em_texto": null,
       "mestre_rpg": null,
       "temas": [],
-      "nota": "A Audible informa T-Zombii 2 às 16h e Irmão do Jorel às 16h30. A grade ainda exibe a faixa como “Em Breve”.",
+      "nota": "Faixa oficial identificada na grade em 02/12.",
       "fontes": [
         "grade",
-        "audible"
+        "audible",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/s1hhh947qu6jr4acdxs39igr/",
       "pessoa_ids": [
+        "p-joao-jedi",
         "p-azaghal",
         "p-diogo-defante",
         "p-juliano-enrico",
@@ -6459,7 +6673,7 @@
         "p-mel-garcia",
         "p-mari-moon"
       ],
-      "descricao": "A Audible reúne criadores e dubladores para falar de duas produções em áudio. T-Zombii 2 ocupa a primeira parte e Irmão do Jorel: Justiça Animal, a segunda."
+      "descricao": "João Jedi recebe Azaghal, Diogo Defante, Juliano Enrico, Andrei Duarte, Hugo Picchi, Mel Garcia e Mari Moon para apresentar as duas audiosséries da Audible."
     },
     {
       "id": "ag-fn4w9xcjb28g2bifz2vv9opw",
@@ -7064,6 +7278,10 @@
         {
           "nome": "Carol Pardini",
           "perfil_url": "https://ccxp.com.br/lineup/gfq6y5joxkqwncrglhze6enh/carol-pardini"
+        },
+        {
+          "nome": "Letícia Cosmos",
+          "perfil_url": "https://ccxp.com.br/lineup/zb313pvvg9s07rke5jfidbu6/leticia-cosmos-1/"
         }
       ],
       "apresentadores_em_texto": null,
@@ -7074,10 +7292,11 @@
         "Homenagem",
         "Dublagem"
       ],
-      "nota": null,
+      "nota": "Mediação ampliada em 02/12: Letícia Cosmos divide a apresentação com Carol Pardini.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/x9f0ufjbqlfv5njo1o34zpx4/",
       "pessoa_ids": [
@@ -7087,7 +7306,8 @@
         "p-fernanda-bullara",
         "p-ursula-bezerra",
         "p-agatha-paulita",
-        "p-carol-pardini"
+        "p-carol-pardini",
+        "p-leticia-cosmos"
       ],
       "descricao": "O elenco de voz homenageia os 30 anos da dublagem brasileira de Sailor Moon e comenta a trajetória do anime no país."
     },
@@ -8737,27 +8957,43 @@
       "local": "Palco Blast! by Seara",
       "categoria": "palco",
       "mesa_sessao": null,
-      "titulo": "Transformers: O Filme • sessão de 40 anos",
-      "titulo_na_grade": "Em Breve",
-      "status": "anuncio_complementar",
-      "convidados": [],
+      "titulo": "Transformers 40 anos: uma celebração Hasbro",
+      "titulo_na_grade": "Transformers 40 anos: uma celebração Hasbro",
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Marcelo Matere",
+          "perfil_url": "https://ccxp.com.br/lineup/s64vm24kkem4qrho3k7ts09t/marcelo-matere/"
+        },
+        {
+          "nome": "Wagner Araújo",
+          "perfil_url": null
+        }
+      ],
       "convidados_em_texto": "Wagner Araújo, Marcelo Matere",
-      "apresentadores": [],
+      "apresentadores": [
+        {
+          "nome": "João Jedi",
+          "perfil_url": null
+        }
+      ],
       "apresentadores_em_texto": null,
       "mestre_rpg": null,
       "temas": [],
-      "nota": "Início anunciado pela Hasbro. A grade ainda reserva o intervalo sob “Em Breve”.",
+      "nota": "Faixa oficial identificada em 02/12. Anunciado pôster numerado comemorativo.",
       "fontes": [
         "grade",
         "transformers",
-        "hasbro"
+        "hasbro",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/iu6ocjfk3ro0nkmh11vi4ufz/",
       "pessoa_ids": [
-        "p-wagner-araujo",
-        "p-marcelo-matere"
+        "p-joao-jedi",
+        "p-marcelo-matere",
+        "p-wagner-araujo"
       ],
-      "descricao": "Exibição comemorativa de Transformers: O Filme, de 1986, com Marcelo Matere e Wagner Araújo. A Hasbro anunciou material extra e pôster aos espectadores."
+      "descricao": "João Jedi recebe Marcelo Matere e Wagner Araújo na celebração dos 40 anos de Transformers pela Hasbro, com anúncio de pôster numerado e show de encerramento da banda CINNER."
     },
     {
       "id": "ag-xs4fdqwtb0zosx3oyaphykcn",
@@ -9373,17 +9609,19 @@
       "temas": [
         "Quadrinhos"
       ],
-      "nota": null,
+      "nota": "Pôster A3 oficial do Universo Absolute da DC (layout de Ivan Reis, arte de Rafael Albuquerque e cores de Marcelo Maiolo) anunciado para distribuição gratuita em sessões diárias de autógrafos no Valley — confirme retirada e estoque na Mesa 1.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "poster_absolute"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/a5p87t35gl0rhbprh8xyoy9s/",
       "pessoa_ids": [
         "p-rafael-albuquerque",
         "p-marcelo-maiolo"
       ],
-      "descricao": "Sessão de autógrafos de sábado com Rafael Albuquerque e Marcelo Maiolo na mesa 1."
+      "descricao": "Sessão de autógrafos de sábado com Rafael Albuquerque e Marcelo Maiolo na mesa 1.",
+      "ativacao_id": "at-nov04-poster-absolute"
     },
     {
       "id": "ag-qq3nnwygb8udckkmymffdybt",
@@ -11277,11 +11515,12 @@
       "nota": "Pulseiras para as primeiras 50 compras da coletânea Heróis DC: Do Brasil para o Mundo no estande da Panini (Pin 80) no sábado, apresentando a nota fiscal à promotora na saída.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "foradoplastico_dc"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/f7phs6si88ullgjt22tz1r3q/",
       "pessoa_ids": [],
-      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Pedro Mauro, Mariane Gusmão e Fernanda Chiella na mesa 5."
+      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Pedro Mauro, Mariane Gusmão e Fernanda Chiella na mesa 5. Capa dura com a série O Mundo no Brasil, história inédita da Supergirl e capa de Greg Tocchini."
     },
     {
       "id": "ag-wxodf7qgri3xyn8t1flzsutc",
@@ -11315,11 +11554,12 @@
       "nota": "Pulseiras para as primeiras 50 compras da coletânea Heróis DC: Do Brasil para o Mundo no estande da Panini (Pin 80) no sábado, apresentando a nota fiscal à promotora na saída.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "foradoplastico_dc"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/wxodf7qgri3xyn8t1flzsutc/",
       "pessoa_ids": [],
-      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Felipe Castilho e Fabi Marques na mesa 6."
+      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Felipe Castilho e Fabi Marques na mesa 6. Capa dura com a série O Mundo no Brasil, história inédita da Supergirl e capa de Greg Tocchini."
     },
     {
       "id": "ag-zauezvfzxiobgunt8j73olf2",
@@ -11353,13 +11593,14 @@
       "nota": "Pulseiras para as primeiras 50 compras da coletânea Heróis DC: Do Brasil para o Mundo no estande da Panini (Pin 80) no sábado, apresentando a nota fiscal à promotora na saída.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "foradoplastico_dc"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/zauezvfzxiobgunt8j73olf2/",
       "pessoa_ids": [
         "p-jefferson-costa"
       ],
-      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Jefferson Costa e Tainan Rocha na mesa 7."
+      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Jefferson Costa e Tainan Rocha na mesa 7. Capa dura com a série O Mundo no Brasil, história inédita da Supergirl e capa de Greg Tocchini."
     },
     {
       "id": "ag-tza7u8nigi3u6avgti1mw0ye",
@@ -11393,11 +11634,12 @@
       "nota": "Pulseiras para as primeiras 50 compras da coletânea Heróis DC: Do Brasil para o Mundo no estande da Panini (Pin 80) no sábado, apresentando a nota fiscal à promotora na saída.",
       "fontes": [
         "grade",
-        "novos03_grade"
+        "novos03_grade",
+        "foradoplastico_dc"
       ],
       "fonte_url": "https://ccxp.com.br/programacao/tza7u8nigi3u6avgti1mw0ye/",
       "pessoa_ids": [],
-      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Greg Tocchini e Carlos Estefan na mesa 8."
+      "descricao": "Sessão de autógrafos da coletânea Heróis DC: Do Brasil para o Mundo (Panini) com Greg Tocchini e Carlos Estefan na mesa 8. Capa dura com a série O Mundo no Brasil, história inédita da Supergirl e capa de Greg Tocchini."
     },
     {
       "id": "ag-v3gsk2tifqtr3my0bhnywxwz",
@@ -12886,9 +13128,10 @@
         "Disney+",
         "Fantasia"
       ],
-      "nota": "Horário divergente: a grade da CCXP registra 12h30–12h45, enquanto o comunicado inicial do Disney+ de 25/11 indicava 11h. Confirme início e duração no App CCXP no dia.",
+      "nota": "Horário divergente: o Disney+ repetiu 11h em 02/12, mas a grade da CCXP mantém 12h30–12h45 no Palco Thunder. Confirme no App CCXP ou com a equipe logo na abertura do sábado.",
       "fontes": [
-        "novos03_grade"
+        "novos03_grade",
+        "disney_marvel_0212"
       ],
       "fonte_url": "https://www.ccxp.com.br/programacao/",
       "descricao": "Exibição antecipada do episódio 7 da 3ª temporada de Percy Jackson e os Olimpianos no Palco Thunder, com participação de Giovanna Pagano.",
@@ -12907,7 +13150,7 @@
       "mesa_sessao": null,
       "titulo": "Musicaos - Hitster by Asmodee",
       "titulo_na_grade": "Musicaos - Hitster by Asmodee",
-      "status": "horario_divergente",
+      "status": "confirmado",
       "convidados": [],
       "convidados_em_texto": null,
       "apresentadores": [
@@ -12927,9 +13170,10 @@
         "Música",
         "Quiz"
       ],
-      "nota": "Atenção: a grade oficial de 01/12 registra Musicaos e Corrida do Dragão no mesmo palco (Magic) e horário (15h–15h45). Confirme o local no dia.",
+      "nota": null,
       "fontes": [
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://www.ccxp.com.br/programacao/",
       "descricao": "Segunda edição do desafio de adivinhar músicas com o jogo Hitster e prêmios da Asmodee, apresentado por Rafa Studart e Didi Braguinha.",
@@ -12942,14 +13186,14 @@
       "id": "ag-nov03-corrida-dragao",
       "origem": "grade_oficial_01_12",
       "data": "2026-12-05",
-      "inicio": "15:00",
-      "fim": "15:45",
+      "inicio": "15:45",
+      "fim": "16:05",
       "local": "Palco Magic",
       "categoria": "palco",
       "mesa_sessao": null,
       "titulo": "Corrida do Dragão by Sunny Geek",
       "titulo_na_grade": "Corrida do Dragão by Sunny Geek",
-      "status": "horario_divergente",
+      "status": "confirmado",
       "convidados": [],
       "convidados_em_texto": null,
       "apresentadores": [],
@@ -12959,12 +13203,13 @@
         "Jogos de Tabuleiro",
         "Fantasia"
       ],
-      "nota": "Atenção: a grade oficial de 01/12 registra Corrida do Dragão e Musicaos no mesmo palco (Magic) e horário (15h–15h45). Confirme o local no dia.",
+      "nota": "Horário atualizado na revisão de 02/12: passou de 15h–15h45 para 15h45–16h05, logo após o MusiCAOS.",
       "fontes": [
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento"
       ],
-      "fonte_url": "https://www.ccxp.com.br/programacao/",
-      "descricao": "Na corrida da Sunny Geek, cada carta avança ou recua dragões no tabuleiro. A plateia participa das apostas no pódio concorrendo a prêmios.",
+      "fonte_url": "https://ccxp.com.br/programacao/lk591zupxqx2dmz56glc4uj7/",
+      "descricao": "Disputa de cartas em que dragões avançam e recuam no Palco Magic, apresentada pela Sunny Geek.",
       "pessoa_ids": []
     },
     {
@@ -12988,11 +13233,12 @@
         "Teatro Musical",
         "Entretenimento"
       ],
-      "nota": "A grade de 01/12 lista esta ficha às 18h25 no Palco Omelete, mas o texto cita o Palco Blast! (que mantém a sessão das 17h–17h45). Confirme no App CCXP.",
+      "nota": "A grade de 02/12 mantém esta ficha às 18h25 no Palco Omelete, mas o texto cita o Palco Blast! (que mantém a sessão das 17h–17h45). Confirme o palco no App CCXP.",
       "fontes": [
-        "novos03_grade"
+        "novos03_grade",
+        "novos04_suplemento"
       ],
-      "fonte_url": "https://www.ccxp.com.br/programacao/",
+      "fonte_url": "https://ccxp.com.br/programacao/hsk4gpeolipyad722engafh4/",
       "descricao": "Prévia da montagem brasileira do musical vencedor do Tony, com integrantes da produção e revelações do elenco.",
       "pessoa_ids": []
     },
@@ -13310,6 +13556,38 @@
         "p-azaghal",
         "p-leonel-caldela"
       ]
+    },
+    {
+      "id": "ag-nov04-marvel-omelete",
+      "origem": "grade_ccxp",
+      "data": "2026-12-03",
+      "inicio": "20:00",
+      "fim": "20:15",
+      "local": "Palco Omelete by BB Visa",
+      "categoria": "palco",
+      "mesa_sessao": null,
+      "titulo": "Marvel Studios apresenta Vingadores: Doutor Destino",
+      "titulo_na_grade": "Marvel Studios apresenta Vingadores: Doutor Destino",
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Marvel",
+        "Marvel Day",
+        "Filmes"
+      ],
+      "nota": "Nova ficha incluída em 02/12 (ainda sem sinopse nem elenco nominal). Ótima alternativa para ver a apresentação da Marvel sem encarar a fila do Palco Thunder. SBT News e gshow registraram Anthony Mackie, Simu Liu, Letitia Wright e Rebecca Romijn em SP.",
+      "fontes": [
+        "grade",
+        "novos04_suplemento",
+        "sbt_elenco_marvel"
+      ],
+      "fonte_url": "https://ccxp.com.br/programacao/?refinementList%5Bday%5D%5B0%5D=03%2F12+%28quinta-feira%29&refinementList%5Blocal%5D%5B0%5D=Palco+Omelete+by+BB+Visa",
+      "descricao": "Segunda apresentação oficial da Marvel Studios para Vingadores: Doutor Destino na quinta-feira, agora também no Palco Omelete às 20h.",
+      "pessoa_ids": []
     }
   ],
   "agenda_complementar": [
@@ -16311,6 +16589,868 @@
         "p-edu-souza"
       ],
       "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-quiz-03",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-03",
+      "inicio": "13:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Quiz JBC com Nati (Wasabi Manga)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [
+        {
+          "nome": "Nati (Wasabi Manga)",
+          "perfil_url": null
+        }
+      ],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Nati, do perfil Wasabi Manga, comanda perguntas de mangá para o público no estande da JBC / Companhia das Letras.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-hqs-03",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-03",
+      "inicio": "14:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Bate-papo sobre HQs nacionais",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Jonatas Carmona",
+          "perfil_url": null
+        },
+        {
+          "nome": "Daniel Bretas",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Jonatas Carmona, Daniel Bretas e convidados conversam sobre quadrinhos produzidos no Brasil.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-king-03",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-03",
+      "inicio": "16:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Ativação Stephen King • Caixa Secreta Suma",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Literatura",
+        "Terror",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "A Suma preparou uma caixa secreta inspirada em Stephen King no estande 73. Acompanhe o canal de transmissão do Instagram da editora para instruções.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-roleta-03",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-03",
+      "inicio": "20:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Roleta do Zodíaco • Brindes JBC",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Brindes",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Atividade de roleta no estande 73 com chance de ganhar brindes da editora.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-quiz-04",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "13:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Quiz JBC com Nati (Wasabi Manga)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [
+        {
+          "nome": "Nati (Wasabi Manga)",
+          "perfil_url": null
+        }
+      ],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Segunda rodada do quiz de mangá com Nati (Wasabi Manga) no estande da JBC / Companhia das Letras.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-roleta-04",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "14:30",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Roleta do Zodíaco • Brindes JBC",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Brindes",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Tentativa de brinde na atividade inspirada no Zodíaco no estande 73.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-asano-senha-04",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "15:30",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Retirada de Senha • Autógrafos de Inio Asano",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Inio Asano",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Autógrafos",
+        "JBC"
+      ],
+      "nota": "Senhas limitadas a 1 autógrafo por pessoa. Chegue antes no Pin 73 — às 17h Asano participa do painel no Palco Omni.",
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Distribuição de senhas limitadas no estande 73 para a sessão de autógrafos de Inio Asano (Mujina into the Deep) às 18h30.",
+      "pessoa_ids": [
+        "p-inio-asano"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-king-04",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "16:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Ativação Stephen King • Caixa Secreta Suma",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Literatura",
+        "Terror",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Segunda oportunidade no evento para participar da caixa secreta inspirada em Stephen King (instruções no canal do Instagram da Suma).",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-asano-aut-04",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "18:30",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Autógrafos de Inio Asano (Mujina into the Deep)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Inio Asano",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Autógrafos",
+        "JBC"
+      ],
+      "nota": "Exclusivo para quem retirou senha às 15h30 no estande 73 (1 autógrafo por pessoa).",
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Sessão de autógrafos de sexta com o mangaká Inio Asano (Boa Noite Punpun, Mujina into the Deep) no estande 73.",
+      "pessoa_ids": [
+        "p-inio-asano"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-fido-05",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "12:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Fido Nesti • Conversa sobre O Elemento e Autógrafos",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Fido Nesti",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [
+        {
+          "nome": "Marcel Kosugi",
+          "perfil_url": null
+        }
+      ],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Autógrafos",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Bate-papo sobre O Elemento e sessão de autógrafos com Fido Nesti (mesa J09-10 do Valley), com mediação de Marcel Kosugi.",
+      "pessoa_ids": [
+        "p-fido-nesti"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-asano-senha-05",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "13:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Retirada de Senha • Autógrafos de Inio Asano",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Inio Asano",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Autógrafos",
+        "JBC"
+      ],
+      "nota": "Senhas limitadas a 1 autógrafo por pessoa. Às 14h45 Asano concede entrevista no Palco Omelete.",
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Distribuição de senhas de sábado no estande 73 para os autógrafos de Inio Asano às 16h30.",
+      "pessoa_ids": [
+        "p-inio-asano"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-roleta-05a",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "13:30",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Roleta do Zodíaco • Brindes JBC (1ª sessão)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Brindes",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Primeira rodada de sábado da roleta de brindes no estande 73 (segunda rodada às 20h).",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-asano-aut-05",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "16:30",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Autógrafos de Inio Asano (Mujina into the Deep)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Inio Asano",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Autógrafos",
+        "JBC"
+      ],
+      "nota": "Exclusivo para quem retirou senha às 13h no estande 73 (1 autógrafo por pessoa).",
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Sessão de autógrafos de sábado com Inio Asano no estande 73 da JBC / Companhia das Letras.",
+      "pessoa_ids": [
+        "p-inio-asano"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-blgl-05",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "18:30",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Nova geração do BL e GL",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Patrícia Machado",
+          "perfil_url": null
+        },
+        {
+          "nome": "Caio Yo",
+          "perfil_url": null
+        },
+        {
+          "nome": "Leo (AfroNerd)",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Mangá",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Patrícia Machado, Caio Yo (mesa J13) e Leo (AfroNerd) conversam sobre romance e novas vozes dos quadrinhos.",
+      "pessoa_ids": [
+        "p-patricia-machado"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-jbc-roleta-05b",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "20:00",
+      "fim": null,
+      "local": "Estande JBC • Pin 73",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Roleta do Zodíaco • Brindes JBC (2ª sessão)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Mangá",
+        "Brindes",
+        "JBC"
+      ],
+      "nota": null,
+      "fontes": [
+        "jbc_agenda"
+      ],
+      "fonte_url": "https://www.jwave.com.br/2026/12/ccxp26-jbc-inio-asano/",
+      "descricao": "Última rodada de sábado da roleta de brindes no estande 73.",
+      "pessoa_ids": [],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-warner-duna-foto",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "13:30",
+      "fim": null,
+      "local": "Estande Warner Bros. • Pin 60",
+      "categoria": "encontro",
+      "mesa_sessao": null,
+      "titulo": "Duna: Parte Três • Foto Coletiva de Cosplayers e Sósias",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Filmes",
+        "Cosplay",
+        "Warner"
+      ],
+      "nota": "A Warner também publicou chamado geral a cosplayers para o auditório às 14h de sábado.",
+      "fontes": [
+        "novos04_suplemento"
+      ],
+      "fonte_url": "https://warnernaccxp.com.br/",
+      "descricao": "Encontro oficial convocado pela Warner Bros. para foto coletiva de cosplayers e sósias no cenário de deserto de Duna: Parte Três.",
+      "pessoa_ids": [],
+      "ativacao_id": "at-duna"
+    },
+    {
+      "id": "ext-nov04-bendis-mesa-03",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-03",
+      "inicio": "14:30",
+      "fim": "17:00",
+      "local": "Artists' Valley • Mesa F01-02",
+      "categoria": "autografos_valley",
+      "mesa_sessao": "F01-02",
+      "titulo": "Brian Michael Bendis • Autógrafos na Mesa F01-02",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Marvel",
+        "Artists' Valley"
+      ],
+      "nota": "Horário publicado por @brianmbendis e @baudashqs. Em seguida, Bendis participa do bloco Marvel Comics no Palco Thunder (~17h45–18h30).",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Sessão oficial de autógrafos de Brian Michael Bendis em sua mesa no Artists' Valley (logo após a entrevista no Palco Omelete das 13h30).",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mg-03",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-03",
+      "inicio": "19:00",
+      "fim": "21:00",
+      "local": "Meet & Greet • Baú das HQs / Bendis",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Brian Michael Bendis • Meet & Greet",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Marvel"
+      ],
+      "nota": "Confirme regras de acesso e local exato com a equipe do Baú das HQs (Estande Chiaroscuro • Pin 54) ou na mesa F01-02.",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Sessão de Meet & Greet de quinta-feira divulgada na agenda oficial de Brian Michael Bendis em parceria com o Baú das HQs.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mesa-04a",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "13:00",
+      "fim": "16:00",
+      "local": "Artists' Valley • Mesa F01-02",
+      "categoria": "autografos_valley",
+      "mesa_sessao": "F01-02",
+      "titulo": "Brian Michael Bendis • Autógrafos na Mesa F01-02 (1º turno)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Artists' Valley"
+      ],
+      "nota": "Horário publicado por @brianmbendis e @baudashqs (2º turno na mesa às 17h–18h).",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Primeiro turno de autógrafos de sexta-feira com Brian Michael Bendis em sua mesa no Artists' Valley.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mesa-04b",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "17:00",
+      "fim": "18:00",
+      "local": "Artists' Valley • Mesa F01-02",
+      "categoria": "autografos_valley",
+      "mesa_sessao": "F01-02",
+      "titulo": "Brian Michael Bendis • Autógrafos na Mesa F01-02 (2º turno)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Artists' Valley"
+      ],
+      "nota": "Horário publicado por @brianmbendis e @baudashqs.",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Segundo turno de autógrafos de sexta-feira com Brian Michael Bendis em sua mesa no Artists' Valley.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mg-04",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-04",
+      "inicio": "18:00",
+      "fim": "20:00",
+      "local": "Meet & Greet • Baú das HQs / Bendis",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Brian Michael Bendis • Meet & Greet",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos"
+      ],
+      "nota": "Confirme regras de acesso e local exato com a equipe do Baú das HQs (Estande Chiaroscuro • Pin 54) ou na mesa F01-02.",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Sessão de Meet & Greet de sexta-feira divulgada na agenda oficial de Brian Michael Bendis com o Baú das HQs.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mg-05",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "11:00",
+      "fim": "13:00",
+      "local": "Meet & Greet • Baú das HQs / Bendis",
+      "categoria": "estande",
+      "mesa_sessao": null,
+      "titulo": "Brian Michael Bendis • Meet & Greet",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos"
+      ],
+      "nota": "Confirme regras de acesso e local exato com a equipe do Baú das HQs (Estande Chiaroscuro • Pin 54) ou na mesa F01-02.",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Sessão de Meet & Greet de sábado de manhã divulgada na agenda oficial de Brian Michael Bendis com o Baú das HQs.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mesa-05a",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "15:00",
+      "fim": "17:00",
+      "local": "Artists' Valley • Mesa F01-02",
+      "categoria": "autografos_valley",
+      "mesa_sessao": "F01-02",
+      "titulo": "Brian Michael Bendis • Autógrafos na Mesa F01-02 (1º turno)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Artists' Valley"
+      ],
+      "nota": "Horário publicado por @brianmbendis e @baudashqs (2º turno na mesa às 18h–20h).",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Primeiro turno de autógrafos de sábado com Brian Michael Bendis na mesa F01-02 do Artists' Valley.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
+    },
+    {
+      "id": "ext-nov04-bendis-mesa-05b",
+      "origem": "programacao_complementar_03_12",
+      "data": "2026-12-05",
+      "inicio": "18:00",
+      "fim": "20:00",
+      "local": "Artists' Valley • Mesa F01-02",
+      "categoria": "autografos_valley",
+      "mesa_sessao": "F01-02",
+      "titulo": "Brian Michael Bendis • Autógrafos na Mesa F01-02 (2º turno)",
+      "titulo_na_grade": null,
+      "status": "confirmado",
+      "convidados": [
+        {
+          "nome": "Brian Michael Bendis",
+          "perfil_url": null
+        }
+      ],
+      "convidados_em_texto": null,
+      "apresentadores": [],
+      "apresentadores_em_texto": null,
+      "mestre_rpg": null,
+      "temas": [
+        "Quadrinhos",
+        "Artists' Valley"
+      ],
+      "nota": "Horário publicado por @brianmbendis e @baudashqs.",
+      "fontes": [
+        "bendis_ig"
+      ],
+      "fonte_url": "https://www.instagram.com/brianmbendis/",
+      "descricao": "Segundo turno de autógrafos de sábado com Brian Michael Bendis na mesa F01-02 do Artists' Valley.",
+      "pessoa_ids": [
+        "p-brian-michael-bendis"
+      ],
+      "ativacao_id": null
     }
   ],
   "artistas_valley": [
@@ -17901,7 +19041,7 @@
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "nota": null,
+      "nota": "Agenda oficial (@brianmbendis e @baudashqs): Mesa F01-02 (Autógrafos) — Qui 14h30–17h; Sex 13h–16h e 17h–18h; Sáb 15h–17h e 18h–20h. Meet & Greet (via Baú das HQs): Qui 19h–21h; Sex 18h–20h; Sáb 11h–13h. Palcos (Qui): Omelete 13h30–14h e bloco Marvel Comics no Thunder ~17h45–18h30.",
       "generos": [],
       "perfil_url": "https://ccxp.com.br/lineup-av/m6imb9999sb0rec91nm3p5h7/brian-michael-bendis",
       "mesa_url": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/CCXP_26_AV_lista_de_artistas_e_mesas_ORDEM_NUMERICA_e3fcce2a49.pdf#page=5",
@@ -17910,7 +19050,8 @@
       "fontes": [
         "mesas",
         "abc",
-        "valley"
+        "valley",
+        "bendis_ig"
       ],
       "descricao": "Cocriador de Miles Morales e roteirista de Ultimate Spider-Man, Demolidor e Powers. Levou elementos de investigação policial às HQs de super-heróis.",
       "status_imagem_trabalho": "obra_verificada",
@@ -18290,7 +19431,7 @@
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "nota": null,
+      "nota": "Participa também do bate-papo Nova geração do BL e GL no Estande JBC (Pin 73) no sábado 05/12 às 18h30.",
       "generos": [
         "Erótico",
         "Fantasia",
@@ -18307,7 +19448,8 @@
       "fontes": [
         "mesas",
         "abc",
-        "valley"
+        "valley",
+        "jbc_agenda"
       ],
       "descricao": "Ilustrador e autor de Cosmico, mangá brasileiro sobre o romance entre um aspirante a barista e um estudante de astrofísica.",
       "status_imagem_trabalho": "obra_verificada",
@@ -21085,7 +22227,7 @@
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "nota": null,
+      "nota": "Além da mesa J09-10, fala sobre O Elemento e autografa no Estande JBC (Pin 73) no sábado 05/12 às 12h.",
       "generos": [],
       "perfil_url": "https://ccxp.com.br/lineup-av/r862xxxi4ihn8olh3kr1kvqt/fido-nesti-1",
       "mesa_url": "https://ccxp-production-files.s3.us-east-1.amazonaws.com/CCXP_26_AV_lista_de_artistas_e_mesas_ORDEM_NUMERICA_e3fcce2a49.pdf#page=5",
@@ -21094,7 +22236,8 @@
       "fontes": [
         "mesas",
         "abc",
-        "valley"
+        "valley",
+        "jbc_agenda"
       ],
       "descricao": "Ilustrador da adaptação em quadrinhos de 1984, de George Orwell, e de Os Lusíadas em Quadrinhos. Também publica ilustrações na imprensa.",
       "status_imagem_trabalho": "obra_verificada",
@@ -25408,7 +26551,7 @@
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "nota": null,
+      "nota": "Listada como Amanda Freitas na agenda da JBC/Companhia das Letras e como Manda na mesa B05 da CCXP.",
       "generos": [
         "Fantasia",
         "LGBTQIAPN+",
@@ -25421,7 +26564,8 @@
       "fontes": [
         "mesas",
         "abc",
-        "valley"
+        "valley",
+        "jbc_agenda"
       ],
       "descricao": "Autora da webcomic The Flower Pot. Também publicou 2 Apartamentos, 1 Gatinho e Sunrise Boy com Barbara de Aguiar.",
       "status_imagem_trabalho": "obra_verificada",
@@ -26566,7 +27710,7 @@
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "nota": null,
+      "nota": "No Catarse, indica mesa N20 (agrupada como N19-20 no mapa) e prevê envio pela gráfica de O Bombástico Diário dos Heróis em 04/12 — confirme disponibilidade na mesa.",
       "generos": [
         "Adaptação literária",
         "Alternativo",
@@ -26590,7 +27734,8 @@
       "fontes": [
         "mesas",
         "abc",
-        "valley"
+        "valley",
+        "jbc_agenda"
       ],
       "descricao": "Desenhista de O Regresso de Jaspion, da JBC. Trabalha também com animação e ganhou o HQMix por Combo Rangers: Somos Iguais.",
       "status_imagem_trabalho": "obra_verificada",
@@ -27680,7 +28825,7 @@
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "nota": null,
+      "nota": "A agenda da JBC também cita Eduardo Ribas junto a M01-02 (a lista oficial atribui a mesa a Phellip Willian e Melissa Garabeli; Eduardo participa do Banzai JBC qui 17h no Universe).",
       "generos": [
         "Aventura",
         "Fantasia",
@@ -27697,7 +28842,8 @@
       "fontes": [
         "mesas",
         "abc",
-        "valley"
+        "valley",
+        "jbc_agenda"
       ],
       "descricao": "Roteirista de quadrinhos e pesquisador de literatura. Publica em parceria com Melissa Garabeli, com quem criou Saudade.",
       "status_imagem_trabalho": "obra_verificada",
@@ -30648,7 +31794,7 @@
       "marca_id": "org-amazon-prime",
       "marca": "Amazon Prime",
       "titulo": "Rolou! Uma Aventura Caótica - Adult Animation Prime Video",
-      "resumo": "Quatro duplas disputam um jogo de tabuleiro em LED inspirado nas animações do Prime Video. Idade mínima de 12 anos.",
+      "resumo": "Quatro duplas jogam em tabuleiro de LED das animações Prime Video: bóton e adesivo p/ participantes e baralho p/ a dupla vencedora (+12 anos).",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 53 do mapa",
@@ -30658,14 +31804,15 @@
         "Gincana interativa"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Rolou%21+Uma+Aventura+Ca%C3%B3tica+-+Adult+Animation+Prime+Video",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-17",
-      "descricao": "Quatro duplas disputam um jogo de tabuleiro em LED inspirado nas animações do Prime Video. Idade mínima de 12 anos.",
+      "descricao": "Quatro duplas disputam um jogo em tabuleiro de LED inspirado nas animações adultas do Prime Video. Participantes recebem bóton e adesivo; o baralho é prêmio da dupla vencedora. Fila por chegada (+12 anos).",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -30674,7 +31821,7 @@
       "marca_id": "org-amazon-prime",
       "marca": "Amazon Prime",
       "titulo": "Um Herói por um Dia- Vought Rising",
-      "resumo": "Percurso cenográfico da Vought com retrato temático e gravação de uma peça de propaganda fictícia. A partir de 12 anos.",
+      "resumo": "Muito elogiado na prévia: percurso cenográfico da Vought como candidato a Supe com pin, pôster e retrato digital garantidos ao concluir. Fila por chegada (+12 anos).",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 53 do mapa",
@@ -30684,14 +31831,16 @@
         "Gincana interativa"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "novos04_suplemento",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Um+Her%C3%B3i+por+um+Dia-+Vought+Rising",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-17",
-      "descricao": "Percurso cenográfico da Vought com retrato temático e gravação de uma peça de propaganda fictícia. A partir de 12 anos.",
+      "descricao": "Um dos espaços mais elogiados na Spoiler Night: você interpreta um candidato da Vought em percurso cenográfico e recebe pin, pôster físico e retrato digital de Supe ao concluir. Fila presencial por ordem de chegada (+12 anos).",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -30700,7 +31849,7 @@
       "marca_id": "org-amazon-prime",
       "marca": "Amazon Prime",
       "titulo": "Voltron - Voltron",
-      "resumo": "Cinco visitantes pilotam os Leões em um desafio de sincronização que forma Voltron.",
+      "resumo": "Cinco participantes pilotam os Leões juntos (~6 min). Prevê brinde ao concluir + recompensa adicional por desempenho. Ordem de chegada.",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 53 do mapa",
@@ -30710,14 +31859,15 @@
         "Imersão"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Voltron+-+Voltron",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-16",
-      "descricao": "Cinco visitantes pilotam os Leões em um desafio de sincronização que forma Voltron.",
+      "descricao": "Cinco participantes pilotam os Leões juntos em um percurso de cerca de 6 minutos que forma Voltron. A descrição prevê brinde ao concluir e recompensa extra por desempenho. Fila por ordem de chegada.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -30886,22 +32036,23 @@
       "marca_id": "org-capcom",
       "marca": "Capcom",
       "titulo": "Escape room de Resident Evil",
-      "resumo": "O grupo precisa solucionar enigmas dentro de uma sala temática.",
+      "resumo": "Sala temática de terror: o grupo resolve enigmas sob limite de tempo (sustos, pouca luz e sons altos). Fila por ordem de chegada (+18 anos).",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Rua 4 com Rua F",
-      "acesso": null,
+      "local": "Ponto 22 do mapa • Rua 4 com Rua F",
+      "acesso": "Ordem de chegada (+18 anos)",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "capcom"
+        "capcom",
+        "novos04_suplemento"
       ],
-      "fonte_url": "https://www.omelete.com.br/games/capcom-confirma-presenca-ccxp26-demos-monster-hunter-e-mega-man",
-      "descricao": "O grupo precisa solucionar enigmas dentro de uma sala temática.",
+      "fonte_url": "https://ccxp.com.br/experiencias/?s=Escape+Room+-+Resident+Evil",
+      "descricao": "O grupo resolve enigmas sob limite de tempo em uma sala inspirada nos jogos de terror de Resident Evil. A ficha oficial indica sustos, pouca luz e sons altos. Fila por ordem de chegada; classificação 18 anos.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -30910,22 +32061,23 @@
       "marca_id": "org-capcom",
       "marca": "Capcom",
       "titulo": "Mega Man: Dual Override",
-      "resumo": "Demonstração jogável do jogo de plataforma.",
+      "resumo": "Estações abertas da Capcom para testar Mega Man: Dual Override antes do lançamento. Fila por ordem de chegada (Rua 4 × Rua F).",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Rua 4 com Rua F",
-      "acesso": null,
+      "local": "Ponto 22 do mapa • Rua 4 com Rua F",
+      "acesso": "Ordem de chegada",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "capcom"
+        "capcom",
+        "novos04_suplemento"
       ],
-      "fonte_url": "https://www.omelete.com.br/games/capcom-confirma-presenca-ccxp26-demos-monster-hunter-e-mega-man",
-      "descricao": "Demonstração jogável do jogo de plataforma.",
+      "fonte_url": "https://ccxp.com.br/experiencias/?s=Games+para+testar+antes+do+lan%C3%A7amento%21",
+      "descricao": "Estações abertas de experimentação da Capcom para testar o jogo de plataforma Mega Man: Dual Override. Fila por ordem de chegada no estande 22 (Rua 4 com Rua F).",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -30934,22 +32086,23 @@
       "marca_id": "org-capcom",
       "marca": "Capcom",
       "titulo": "Monster Hunter Wilds: Ascendance",
-      "resumo": "Demonstração jogável da expansão.",
+      "resumo": "Estações abertas da Capcom para testar Monster Hunter Wilds: Ascendance antes do lançamento. Fila por ordem de chegada (Rua 4 × Rua F).",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Rua 4 com Rua F",
-      "acesso": null,
+      "local": "Ponto 22 do mapa • Rua 4 com Rua F",
+      "acesso": "Ordem de chegada",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "capcom"
+        "capcom",
+        "novos04_suplemento"
       ],
-      "fonte_url": "https://www.omelete.com.br/games/capcom-confirma-presenca-ccxp26-demos-monster-hunter-e-mega-man",
-      "descricao": "Demonstração jogável da expansão.",
+      "fonte_url": "https://ccxp.com.br/experiencias/?s=Games+para+testar+antes+do+lan%C3%A7amento%21",
+      "descricao": "Estações abertas de experimentação da Capcom para testar a expansão Monster Hunter Wilds: Ascendance. Fila por ordem de chegada no estande 22 (Rua 4 com Rua F).",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -30958,22 +32111,23 @@
       "marca_id": "org-capcom",
       "marca": "Capcom",
       "titulo": "Street Fighter 6",
-      "resumo": "Duelo em melhor de três, com narração e transmissão em telão.",
+      "resumo": "Um apresentador ensina golpes se necessário e a dupla encara uma melhor de três no palco do estande. Ordem de chegada (+12 anos).",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Rua 4 com Rua F",
-      "acesso": null,
+      "local": "Ponto 22 do mapa • Rua 4 com Rua F",
+      "acesso": "Ordem de chegada (+12 anos)",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "capcom"
+        "capcom",
+        "novos04_suplemento"
       ],
-      "fonte_url": "https://www.omelete.com.br/games/capcom-confirma-presenca-ccxp26-demos-monster-hunter-e-mega-man",
-      "descricao": "Duelo em melhor de três, com narração e transmissão em telão.",
+      "fonte_url": "https://ccxp.com.br/experiencias/?s=Street+Fighter+%E2%80%93+desafie+seu+amigo%21",
+      "descricao": "Um apresentador ensina golpes se necessário e a dupla encara uma melhor de três no palco do estande da Capcom com narração e telão. Fila por ordem de chegada; classificação 12 anos.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -31117,7 +32271,7 @@
       "marca_id": "org-crunchyroll",
       "marca": "Crunchyroll",
       "titulo": "Crunchyroll Station",
-      "resumo": "Tokens obtidos nas ações da Crunchyroll valem tentativas na máquina de brindes (chapéus, pins, bolsas e adesivos divulgados).",
+      "resumo": "Duas fichas válidas das atividades do estande (Dublagem, Witch Hat, Black Clover) liberam 1 jogada na máquina de brindes (pin, bolsa, adesivo ou chapéu conforme a bolinha).",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 55 do mapa",
@@ -31128,14 +32282,15 @@
       ],
       "fontes": [
         "exp",
-        "crunchy_acesso"
+        "crunchy_acesso",
+        "omelete_animes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Crunchyroll+Station",
       "agendamento_cadastrado": [
         "Misto (Agendamento ou Chegada)"
       ],
       "publicacao_ficha": "2026-11-27",
-      "descricao": "Tokens obtidos nas ações da Crunchyroll valem tentativas na máquina de brindes (chapéus, pins, bolsas e adesivos divulgados).",
+      "descricao": "Máquina de brindes da Crunchyroll: duas fichas válidas acumuladas nas ativações do estande liberam uma tentativa na Crunchyroll Station. A bolinha sorteada define o item (pin, bolsa, adesivo ou chapéu).",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -31144,7 +32299,7 @@
       "marca_id": "org-crunchyroll",
       "marca": "Crunchyroll",
       "titulo": "Estúdio de Dublagem",
-      "resumo": "Estúdio de dublagem com 3 cabines, catálogo ampliado de cenas de anime, orientação profissional e convidados. Reserva pelo QR Code do estande para assinantes.",
+      "resumo": "Grave sua voz e receba o vídeo em cenas de Attack on Titan, Frieren, MASHLE, Sentenced to Be a Hero e Witch Hat Atelier (3 cabines). Reserva via QR do estande.",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 55 do mapa",
@@ -31155,14 +32310,15 @@
       ],
       "fontes": [
         "exp",
-        "crunchy_acesso"
+        "crunchy_acesso",
+        "omelete_animes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Est%C3%BAdio+de+Dublagem",
       "agendamento_cadastrado": [
         "Sim, via APP"
       ],
       "publicacao_ficha": "2026-11-27",
-      "descricao": "Estúdio de dublagem com 3 cabines, catálogo ampliado de cenas de anime, orientação profissional e convidados. Reserva pelo QR Code do estande para assinantes.",
+      "descricao": "Destaque da curadoria Omelete de anime: duble cenas de Attack on Titan, Frieren, MASHLE, Sentenced to Be a Hero ou Witch Hat Atelier e receba acesso ao vídeo. O QR do estande concentra reservas; duas fichas válidas rendem 1 tentativa na Crunchyroll Station.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -31246,24 +32402,26 @@
       "marca_id": "org-dan-dan-dan",
       "marca": "Dan dan dan",
       "titulo": "DAN DA DAN - Máquina de garras",
-      "resumo": "Máquina de garra em que o visitante procura a bola dourada de Okarun.",
+      "resumo": "Máquina de garra sobre a bola dourada de DAN DA DAN com brinde anunciado após participar (sujeito a estoque). Fila por ordem de chegada.",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
-      "local": "Ponto 26 do mapa",
+      "local": "Ponto 26 do mapa • Rua K (esquina com av. principal)",
       "acesso": "Ordem de chegada",
       "horarios": [],
       "tipos": [
         "Imersão"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "omelete_animes",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=DAN+DA+DAN+-+M%C3%A1quina+de+garras",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-26",
-      "descricao": "Máquina de garra em que o visitante procura a bola dourada de Okarun.",
+      "descricao": "Destaque da curadoria de anime na Rua K: máquina de garra temática da bola dourada de DAN DA DAN com brinde anunciado ao fim do desafio (sujeito à operação e estoque). Fila por chegada.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -31272,24 +32430,26 @@
       "marca_id": "org-dan-dan-dan",
       "marca": "Dan dan dan",
       "titulo": "DAN DA DAN - Máquina de soco",
-      "resumo": "Máquina de soco temática do personagem Peeny Weeny com brinde anunciado.",
+      "resumo": "Máquina de soco de Peeny Weeny (DAN DA DAN) com brinde anunciado após participar (sujeito a estoque). Fila por ordem de chegada.",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
-      "local": "Ponto 26 do mapa",
+      "local": "Ponto 26 do mapa • Rua K (esquina com av. principal)",
       "acesso": "Ordem de chegada",
       "horarios": [],
       "tipos": [
         "Imersão"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "omelete_animes",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=DAN+DA+DAN+-+M%C3%A1quina+de+soco",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-26",
-      "descricao": "Máquina de soco temática do personagem Peeny Weeny com brinde anunciado.",
+      "descricao": "Destaque da curadoria de anime na Rua K: máquina de soco do Peeny Weeny com brinde anunciado após participar (sujeito à operação e estoque). Fila por chegada.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -31298,24 +32458,25 @@
       "marca_id": "org-disney-plus",
       "marca": "Disney+",
       "titulo": "Disney+ Apresenta: Ambulância Grey's Anatomy",
-      "resumo": "Massagem rápida em ambulância cenográfica de Grey’s Anatomy. Exclusiva para maiores de 18 anos com documento com foto.",
+      "resumo": "Massagem rápida gratuita em ambulância temática de Grey's Anatomy na entrada principal (+18 anos com documento). Confira fila e vagas na chegada.",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
-      "local": null,
+      "local": "Ambulância na entrada principal",
       "acesso": "Ordem de chegada",
       "horarios": [],
       "tipos": [
         "Imersão"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "disney_marvel_0212"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Disney%2B+Apresenta%3A+Ambul%C3%A2ncia+Grey%27s+Anatomy",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-27",
-      "descricao": "Massagem rápida em ambulância cenográfica de Grey’s Anatomy. Exclusiva para maiores de 18 anos com documento com foto.",
+      "descricao": "Ambulância temática de Grey's Anatomy posicionada na entrada principal oferecendo quick massage gratuita (+18 anos com documento com foto). Confira fila e disponibilidade na chegada.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -31710,23 +32871,25 @@
       "marca_id": "org-hbo-max",
       "marca": "HBO Max",
       "titulo": "Harry Potter e a Pedra Filosofal",
-      "resumo": "Percurso por Hogwarts com cenários, fotos e brinde temático conforme disponibilidade.",
+      "resumo": "Castelo, trem, Grande Salão e escadas móveis (~12–15 min, 20 pessoas/rodada) + pin ao concluir. QR obrigatório até na fila física; na prévia a espera passou de 1h.",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Estande HBO Max",
-      "acesso": "Reserva pelo site ou fila presencial",
+      "local": "Ponto 57 do mapa",
+      "acesso": "Cadastro + QR Code obrigatórios (reserva no site ou fila presencial)",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "hbo"
+        "hbo",
+        "folha_previa",
+        "hbo_regulamento"
       ],
       "fonte_url": "https://reportergeek.com.br/2026/11/28/ccxp26-harry-potter-hbo-max-como-agendar/",
       "reserva_url": "https://hbomaxnaccxp.com.br/",
-      "descricao": "Percurso por Hogwarts com cenários, fotos e brinde temático conforme disponibilidade.",
+      "descricao": "Megacenário com castelo, trem, Grande Salão e escadas móveis de Hogwarts (~12 min no regulamento / ~15 min na prévia; 20 pessoas por rodada). Regulamento prevê pin para quem termina (adesivos também vistos na prévia). Cadastro e QR Code obrigatórios inclusive para fila física; com reserva, chegue 10 min antes. Espera relatada na prévia passou de 1h.",
       "local_relacionado": null
     },
     {
@@ -32014,7 +33177,7 @@
       "marca_id": "org-mentos",
       "marca": "Mentos",
       "titulo": "MENTOS FRESH DIVE | SE JOGA",
-      "resumo": "Desafio de salto em dupla com alvo e piscina de bolinhas. Regra atualizada em 01/12: peso máximo ampliado de 100 kg para 160 kg (mínimo 6 anos e 1,20 m).",
+      "resumo": "Desafio em dupla na piscina de bolinhas — brinde divulgado para ambas as pessoas mesmo sem acertar o alvo (peso máx. 160 kg; mín. 6 anos e 1,20 m).",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 37 do mapa",
@@ -32025,14 +33188,15 @@
         "Infantil"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=MENTOS+FRESH+DIVE+%7C+SE+JOGA",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-11",
-      "descricao": "Desafio de salto em dupla com alvo e piscina de bolinhas. Regra atualizada em 01/12: peso máximo ampliado de 100 kg para 160 kg (mínimo 6 anos e 1,20 m).",
+      "descricao": "Duas pessoas encaram o salto na piscina de bolinhas. Foi divulgado brinde para ambos os participantes mesmo se o alvo não for acertado. Regra revisada: peso máximo 160 kg, mínimo 6 anos e 1,20 m.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -32813,7 +33977,7 @@
       "marca_id": "org-sato-company",
       "marca": "Sato Company",
       "titulo": "Uma viagem épica pelo universo Tokusatsu",
-      "resumo": "Exposição das armaduras de Jaspion, Jiban, Jiraiya, Gavan Infinity e Kamen Rider Zeztz, desenhos originais de Katsushi Murakami e cenário de Godzilla Minus Zero.",
+      "resumo": "Destaque Omelete p/ tokusatsu e fotos: linha do tempo Kamen Rider, armaduras originais (Jaspion, Jiban, Jiraiya, Gavan) e cenário Godzilla Minus Zero com Ghidorah.",
       "datas_confirmadas": [],
       "status": "edicao_sem_dia",
       "local": "Ponto 45 do mapa",
@@ -32825,14 +33989,15 @@
         "Exposição"
       ],
       "fontes": [
-        "exp"
+        "exp",
+        "omelete_animes"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/?s=Uma+viagem+%C3%A9pica+pelo+universo+Tokusatsu",
       "agendamento_cadastrado": [
         "Não"
       ],
       "publicacao_ficha": "2026-11-27",
-      "descricao": "Exposição das armaduras de Jaspion, Jiban, Jiraiya, Gavan Infinity e Kamen Rider Zeztz, desenhos originais de Katsushi Murakami e cenário de Godzilla Minus Zero.",
+      "descricao": "Exposição destacada pelo Omelete para quem curte tokusatsu e fotos rápidas de acervo: linha do tempo Kamen Rider, cenário Godzilla Minus Zero com Ghidorah, armaduras originais e pôsteres no Pin 45.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -33226,7 +34391,7 @@
       "marca_id": "org-toei-animation",
       "marca": "Toei Animation",
       "titulo": "ONE PIECE Grand Showcase",
-      "resumo": "Percurso de 500 m² com as formas Gear 2, Gear 4 e Gear 5 de Luffy em três balões, de até sete metros.",
+      "resumo": "Área de ~500 m² com 3 infláveis gigantes de Luffy (2ª Marcha, Boundman e Gear Five) + experiência de percurso. Dica: veja os infláveis para fotos antes de decidir a fila.",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
@@ -33234,14 +34399,16 @@
       ],
       "status": "datas_confirmadas",
       "local": "Ponto 17 do mapa",
-      "acesso": null,
+      "acesso": "Fotos livres nos infláveis • Ordem de chegada p/ percurso",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "onepiece"
+        "onepiece",
+        "omelete_animes",
+        "folha_previa"
       ],
       "fonte_url": "https://ccxp.com.br/imprensa/imprensa-114/",
-      "descricao": "Percurso de 500 m² com as formas Gear 2, Gear 4 e Gear 5 de Luffy em três balões, de até sete metros.",
+      "descricao": "ONE PIECE Grand Showcase (Pin 17, junto ao Palco Universe): área de cerca de 500 m² com três infláveis gigantes de Luffy representando Segunda Marcha, Boundman e Gear Five, além de percurso temático. Para quem quer só foto, vale ver os infláveis primeiro.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -33298,48 +34465,54 @@
       "marca_id": "org-warner-bros-pictures",
       "marca": "Warner Bros Pictures",
       "titulo": "Duna: Parte Três",
-      "resumo": "Espaço imersivo dedicado ao filme no estande da Warner.",
+      "resumo": "Jogos, cenário de deserto de Duna: Parte Três e brinde vinculado à compra de ingresso de cinema no estande. Foto coletiva de cosplayers sábado às 13h30.",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Estande Warner Bros.",
-      "acesso": null,
-      "horarios": [],
+      "local": "Ponto 60 do mapa",
+      "acesso": "Reserva no site da Warner ou fila presencial • Brinde c/ ingresso",
+      "horarios": [
+        "Sáb 05/12 às 13:30 — Foto coletiva de cosplayers e sósias"
+      ],
       "tipos": [],
       "fontes": [
-        "warner"
+        "warner",
+        "novos04_suplemento",
+        "warner_reserva"
       ],
       "fonte_url": "https://ccxp.com.br/imprensa/imprensa-120/",
-      "descricao": "Espaço imersivo dedicado ao filme no estande da Warner.",
+      "descricao": "Espaço com jogos e cenário de deserto de Duna: Parte Três. A Warner vende ingressos de cinema no estande com brinde vinculado à compra (consulte condições no balcão) e realiza foto coletiva de cosplayers e sósias no sábado 05/12 às 13h30.",
       "local_relacionado": null,
-      "reserva_url": null
+      "reserva_url": "https://warnernaccxp.com.br/"
     },
     {
       "id": "at-godzilla",
       "marca_id": "org-warner-bros-pictures",
       "marca": "Warner Bros Pictures",
       "titulo": "Godzilla e Kong: Supernova",
-      "resumo": "Atividade temática do filme no mesmo estande da Warner.",
+      "resumo": "Entre no universo Monarch, investigue uma ameaça e receba o crachá de agente com pista exclusiva sobre o filme. Vagas liberadas por hora em warnernaccxp.com.br ou fila (+12 anos).",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
       "status": "datas_confirmadas",
-      "local": "Estande Warner Bros.",
-      "acesso": null,
+      "local": "Ponto 60 do mapa",
+      "acesso": "Reserva por hora no site da Warner ou fila presencial (+12 anos)",
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "warner"
+        "warner",
+        "novos04_suplemento",
+        "warner_reserva"
       ],
-      "fonte_url": "https://ccxp.com.br/imprensa/imprensa-120/",
-      "descricao": "Atividade temática do filme no mesmo estande da Warner.",
+      "fonte_url": "https://ccxp.com.br/experiencias/?s=Godzilla+e+Kong%3A+Supernova",
+      "descricao": "Entre no universo Monarch, investigue uma ameaça e receba o crachá de agente. O percurso inclui pista exclusiva sobre o filme. Vagas liberadas de hora em hora em warnernaccxp.com.br ou fila presencial (classificação 12 anos).",
       "local_relacionado": null,
-      "reserva_url": null
+      "reserva_url": "https://warnernaccxp.com.br/"
     },
     {
       "id": "at-arena-vingadores",
@@ -33522,8 +34695,8 @@
       "marca_id": "org-red-bull",
       "marca": "Red Bull",
       "titulo": "Copos e cordão da CCXP",
-      "resumo": "Nos bares da marca, a compra de uma lata dá direito a cordão e duas ou três latas dão direito a copos diferentes, conforme estoque.",
-      "descricao": "Nos bares da marca, a compra de uma lata dá direito a cordão e duas ou três latas dão direito a copos diferentes, conforme estoque.",
+      "resumo": "Nos bares Red Bull: 1 lata = cordão, 2 latas = copo Wings Cup, 3 latas = copo metalizado (sujeito a estoque). Torneios do estande (EA FC 27 às 16h30) premiam bolas e controles PS5.",
+      "descricao": "Promoção nos bares da Red Bull: compra de 1 lata dá cordão, 2 latas dão copo Wings Cup e 3 latas dão copo metalizado (enquanto durar o estoque). Nos torneios do Pin 43 (EA FC 27 diariamente às 16h30), bolas e controles de PS5 dependem do resultado.",
       "datas_confirmadas": [
         "2026-12-03"
       ],
@@ -33533,7 +34706,8 @@
       "horarios": [],
       "tipos": [],
       "fontes": [
-        "redbull_03"
+        "redbull_03",
+        "itatiaia_redbull"
       ],
       "fonte_url": "https://reportergeek.com.br/2026/11/26/ccxp26-red-bull-tera-controles-de-ps5-como-premio-saiba-tudo/"
     },
@@ -33594,7 +34768,7 @@
       "marca_id": "org-pokemon-go",
       "marca": "Pokémon GO",
       "titulo": "Pokémon GO • 10 anos",
-      "resumo": "Mini-exposição das telas de carregamento, fotos com Professor Willow e líderes de time, vídeo em RA, arremesso e máquina de garra (pode render pôster comemorativo). Senhas em horários pré-definidos pela equipe.",
+      "resumo": "Comemoração de 10 anos de Pokémon GO (Pin 39): ao completar o percurso há 1 tentativa na garra (pôster de 10 anos é prêmio possível). Confira horários de senhas.",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
@@ -33610,12 +34784,13 @@
         "Foto"
       ],
       "fontes": [
-        "novos03_ativacoes"
+        "novos03_ativacoes",
+        "omelete_animes"
       ],
       "fonte_url": "https://www.ccxp.com.br/ativacoes/",
       "agendamento_cadastrado": null,
       "publicacao_ficha": "2026-12-01",
-      "descricao": "Mini-exposição das telas de carregamento, fotos com Professor Willow e líderes de time, vídeo em RA, arremesso e máquina de garra (pode render pôster comemorativo). Senhas em horários pré-definidos pela equipe.",
+      "descricao": "Espaço comemorativo de 10 anos de Pokémon GO (Pin 39). Ao completar o percurso, o visitante ganha uma tentativa na máquina de garra — o pôster de 10 anos é um dos prêmios possíveis. Confira os horários de distribuição de senha no estande.",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -33682,7 +34857,7 @@
       "marca_id": "org-bb-visa",
       "marca": "BB Visa",
       "titulo": "BB Visa Spending • Pelúcia Caramelo da Silva",
-      "resumo": "Compras acumuladas a partir de R$ 800 na feira usando cartão Banco do Brasil Visa dão direito a retirar uma pelúcia Caramelo da Silva levando o comprovante ao estande (estoque limitado).",
+      "resumo": "Compras a partir de R$ 800 com cartão BB Visa durante a feira dão direito à pelúcia do Caramelo da Silva no Pin 21 (leve o comprovante; sujeito a estoque).",
       "datas_confirmadas": [
         "2026-12-03",
         "2026-12-04",
@@ -33690,19 +34865,20 @@
       ],
       "status": "confirmado",
       "local": "Ponto 21 do mapa",
-      "acesso": "Compras na feira + fila por ordem de chegada",
+      "acesso": "Compras de R$ 800+ com BB Visa na feira + comprovante (enquanto houver estoque)",
       "horarios": [],
       "tipos": [
         "Brinde",
         "Benefício"
       ],
       "fontes": [
-        "novos03_ativacoes"
+        "novos03_ativacoes",
+        "meugamer_brindes"
       ],
       "fonte_url": "https://www.ccxp.com.br/ativacoes/",
       "agendamento_cadastrado": null,
       "publicacao_ficha": "2026-12-01",
-      "descricao": "Compras acumuladas a partir de R$ 800 na feira usando cartão Banco do Brasil Visa dão direito a retirar uma pelúcia Caramelo da Silva levando o comprovante ao estande (estoque limitado).",
+      "descricao": "Apresente comprovante de compras que somem R$ 800 ou mais feitas com cartão BB Visa durante a CCXP26 no estande Pin 21 para retirar a pelúcia exclusiva do Caramelo da Silva (enquanto houver estoque).",
       "local_relacionado": null,
       "reserva_url": null
     },
@@ -33941,6 +35117,97 @@
       "descricao": "Dentro do Pin 54: partidas de OverPower com cartas ilustradas, Ivan Reis & Ghost Machine (dia a divulgar), estátuas Blue Relic, colecionáveis personalizados Macro Toys, móveis Evolukit, Mythos Editora e Editora MPEG.",
       "local_relacionado": null,
       "reserva_url": null
+    },
+    {
+      "id": "at-nov04-sketch-robot",
+      "marca_id": "org-prefeitura-de-sao-paulo-rede-ronaldo-games",
+      "marca": "Prefeitura de São Paulo",
+      "titulo": "Sketch Robot",
+      "resumo": "Uma foto do visitante vira esboço digital e um braço robótico desenha o retrato no papel na hora para levar de brinde. Ordem de chegada no Pin 40.",
+      "descricao": "Nova ficha no catálogo oficial (estande da Prefeitura de São Paulo, Pin 40): tire uma foto e veja um braço robótico passar seu retrato em esboço para o papel na hora. Fila por ordem de chegada; confira horários individuais no estande.",
+      "datas_confirmadas": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "status": "confirmado",
+      "local": "Ponto 40 do mapa",
+      "local_relacionado": "Estande da Prefeitura de São Paulo",
+      "acesso": "Ordem de chegada",
+      "reserva_url": null,
+      "horarios": [],
+      "tipos": [
+        "Brinde / Produção no local",
+        "Tecnologia",
+        "Foto"
+      ],
+      "fontes": [
+        "exp",
+        "novos04_suplemento"
+      ],
+      "fonte_url": "https://ccxp.com.br/experiencias/?s=Sketch+Robot"
+    },
+    {
+      "id": "at-nov04-caca-crocancia",
+      "marca_id": "org-popeyes",
+      "marca": "Popeyes e Seara",
+      "titulo": "Missão: Caça à Crocância",
+      "resumo": "Caça ao tesouro nos corredores (estreou na Spoiler Night): ache pistas, monte a senha do desafio final e ganhe brindes limitados (<30 min) + degustação itinerante.",
+      "descricao": "Ação conjunta de Popeyes e Seara que estreou na Spoiler Night: comece com um promotor perto do Palco Blast!, encontre pistas pelos corredores e monte a senha para o desafio final (duração estimada abaixo de 30 min; vagas e brindes limitados). Também há degustação itinerante anunciada.",
+      "datas_confirmadas": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "status": "confirmado",
+      "local": "Promotores perto do Palco Blast!",
+      "local_relacionado": "Corredores do pavilhão • Seara Pin 46",
+      "acesso": "Ordem de chegada com promotor (vagas e brindes limitados)",
+      "reserva_url": null,
+      "horarios": [],
+      "tipos": [
+        "Caça ao tesouro",
+        "Brinde",
+        "Degustação"
+      ],
+      "fontes": [
+        "popeyes_seara",
+        "novos04_suplemento"
+      ],
+      "fonte_url": "https://livemarketing.com.br/popeyes-e-seara-promovem-caca-ao-tesouro-na-ccxp26"
+    },
+    {
+      "id": "at-nov04-poster-absolute",
+      "marca_id": "org-ccxp",
+      "marca": "CCXP • Artists' Valley",
+      "titulo": "Pôster A3 Oficial • Universo Absolute da DC",
+      "resumo": "Distribuição gratuita do pôster A3 oficial (Ivan Reis, Rafael Albuquerque e Marcelo Maiolo) durante sessões diárias de autógrafos no Valley (Mesa 1).",
+      "descricao": "Pôster A3 oficial da CCXP26 dedicado ao Universo Absolute da DC (layout de Ivan Reis, arte de Rafael Albuquerque e cores de Marcelo Maiolo). Anunciado para distribuição gratuita durante sessões diárias de autógrafos — confirme mesa, horário e estoque diretamente na área de autógrafos do Artists' Valley (sessões com Albuquerque e Maiolo sexta e sábado às 14h, Mesa 1).",
+      "datas_confirmadas": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "status": "confirmado",
+      "local": "Artists' Valley • Área de Autógrafos (Mesa 1)",
+      "local_relacionado": "Artists' Valley",
+      "acesso": "Distribuição gratuita em sessões diárias (confirme mesa e estoque)",
+      "reserva_url": null,
+      "horarios": [
+        "Qui 03/12 14:00 (Albuquerque)",
+        "Sex 04/12 14:00 (Mesa 1)",
+        "Sáb 05/12 14:00 (Mesa 1)"
+      ],
+      "tipos": [
+        "Brinde",
+        "Quadrinhos",
+        "Autógrafos"
+      ],
+      "fontes": [
+        "poster_absolute",
+        "novos04_suplemento"
+      ],
+      "fonte_url": "https://ccxp.com.br/imprensa/imprensa-122/"
     }
   ],
   "organizacoes": [
@@ -34164,11 +35431,12 @@
       "no_diretorio_ccxp": false,
       "venda_no_evento": "documentada",
       "local": "Praça de Alimentação 1",
-      "descricao": "Ponto de alimentação com a coleção Hello Kitty & Bakebun: Sweet Season. A parceria reúne itens gastronômicos e colecionáveis da Sanrio.",
+      "descricao": "Ponto de alimentação na Praça 1 com coleção Hello Kitty & Bakebun: Sweet Season. Preço divulgado em 02/12: soda italiana de 500 ml com copo temático Hello Kitty a R$ 38,50.",
       "site_marca": null,
       "datas_confirmadas": [],
       "fontes": [
-        "hello"
+        "hello",
+        "precos_comida"
       ],
       "fonte_url": "https://reportergeek.com.br/2026/11/27/ccxp26-hello-kitty-tera-encontros-com-fas-e-brindes-em-estande/",
       "ativacao_ids": []
@@ -34319,7 +35587,8 @@
         "at-mpjb09yunk4c9cvcc7y5xx3i",
         "at-batman",
         "at-arena-vingadores",
-        "at-terra-media"
+        "at-terra-media",
+        "at-nov04-poster-absolute"
       ]
     },
     {
@@ -34482,7 +35751,7 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": "Ponto 25 do mapa • Epic Street e Praça de Alimentação",
-      "descricao": "Estreia da linha Na Ousadia do Japão (4 produtos em copo e pacote, incluindo udon), circuito em estande de copos gigantes com degustação ao final e venda no estande e praça de alimentação.",
+      "descricao": "Estreia da linha Na Ousadia do Japão + circuito Escape Room de copos gigantes em equipes de 4 com degustação. Preço divulgado em 02/12: Cup Noodles tradicional ou Na Ousadia do Japão a R$ 15.",
       "site_marca": "https://www.nissin.com.br/produto/cn-noj-chili-tomato",
       "datas_confirmadas": [
         "2026-12-03",
@@ -34492,7 +35761,8 @@
       "fontes": [
         "marcas",
         "cup",
-        "mapa"
+        "mapa",
+        "precos_comida"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": [
@@ -34565,12 +35835,13 @@
       "vinculo": "Content Partners",
       "no_diretorio_ccxp": true,
       "venda_no_evento": "nao_verificada",
-      "local": null,
-      "descricao": "Estúdio listado entre os parceiros de conteúdo da edição. A grade e as fichas dos projetos detalham suas participações por franquia e plataforma.",
+      "local": "Pin 14 (Arena) e Pin 78 (Marvel Store)",
+      "descricao": "Arena Vingadores: Doutor Destino (Pin 14), Marvel Store (Pin 78) e lojas parceiras com licenciados e coleção de pôsteres vinculada a compras Disney nos estandes participantes.",
       "site_marca": "https://www.disney.com.br/",
       "datas_confirmadas": [],
       "fontes": [
-        "marcas"
+        "marcas",
+        "disney_marvel_0212"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": []
@@ -34694,13 +35965,14 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": "Ponto 73 do mapa",
-      "descricao": "Editora de mangás no festival. Além do catálogo de venda, apresenta lançamentos e conversa com Inio Asano no Palco Omni.",
+      "descricao": "Estande da JBC / Companhia das Letras (Pin 73): lançamentos Mujina into the Deep (Inio Asano), Yu Yu Hakusho edição definitiva, It, a Coisa especial e Capitão Cueca. Senhas p/ Inio Asano: Sex 15h30 e Sáb 13h (1 autógrafo/pessoa) + Quiz, Roleta do Zodíaco e Caixa Secreta Stephen King.",
       "site_marca": "https://editorajbc.com.br/",
       "datas_confirmadas": [],
       "fontes": [
         "marcas",
         "compras",
-        "mapa"
+        "mapa",
+        "jbc_agenda"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": []
@@ -34870,13 +36142,14 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": "Ponto 29 do mapa",
-      "descricao": "Funko / Candide: cerca de 400 modelos (~90 inéditos), linhas POP! Mystery de Sanrio e Harry Potter, cenários de Vingadores/Guerreiras do K-pop e 7 Event Edition (Stitch, Pompompurin, Anya, Feiticeira Escarlate, Vivi, Chopper e Beerus).",
+      "descricao": "Estande Candide / Funko (Pin 29): cerca de 400 modelos (~90 inéditos), colecionáveis Funko Event Edition e linhas POP! Mystery de Sanrio e Harry Potter. Confira estoque e preços dos exclusivos no balcão.",
       "site_marca": "https://www.funko.com.br/",
       "datas_confirmadas": [],
       "fontes": [
         "marcas",
         "funko",
-        "mapa"
+        "mapa",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": []
@@ -35054,8 +36327,8 @@
       "vinculo": "Content Partners",
       "no_diretorio_ccxp": true,
       "venda_no_evento": "nao_verificada",
-      "local": "Estande HBO Max",
-      "descricao": "Percurso imersivo com cenários de Hogwarts para divulgar Harry Potter e a Pedra Filosofal. A entrada combina agendamento e fila presencial.",
+      "local": "Ponto 57 do mapa",
+      "descricao": "Megacenário de Hogwarts (castelo, trem, Grande Salão e escadas móveis; ~12–15 min, 20 pessoas/rodada + pin no final). Cadastro e QR Code obrigatórios em hbomaxnaccxp.com.br até para fila física; na prévia a espera passou de 1h.",
       "site_marca": "https://www.hbomax.com/br/pt",
       "datas_confirmadas": [
         "2026-12-03",
@@ -35065,7 +36338,9 @@
       "fontes": [
         "marcas",
         "hbo",
-        "mapa"
+        "mapa",
+        "folha_previa",
+        "hbo_regulamento"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": [
@@ -35245,13 +36520,14 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": "Ponto 74 do mapa",
-      "descricao": "A rede de donuts estreia na CCXP26. Anunciou novidades para o público, com sabores e cardápio específicos ainda em aberto.",
+      "descricao": "Estreia da rede de donuts na CCXP26 (3 pontos na Praça de Alimentação / Pin 74). Preço divulgado em 02/12: caixa com 12 donuts temáticos de Harry Potter a R$ 114,90.",
       "site_marca": "https://linktr.ee/krispykremebrasil",
       "datas_confirmadas": [],
       "fontes": [
         "marcas",
         "guia",
-        "mapa"
+        "mapa",
+        "precos_comida"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": []
@@ -35609,7 +36885,7 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": "Ponto 80 do mapa • Setor 5E",
-      "descricao": "Castelo no Setor 5E com Cabine de Vento, >30 lançamentos (Jujutsu Kaisen Módulo 1, Astronauta Integral 2, Heróis DC, Batman: Gárgula de Gotham, Spawn 35 anos), 4 capas da feira, descontos (4 itens Marvel/DC por R$ 99,90; 40% boxes mangás; 20–50% álbuns) e brindes (Card do Pelé, amostra Star Wars/Marvel, ímãs).",
+      "descricao": "Castelo no Setor 5E (Pin 80) com Cabine de Vento, descontos até 80%, 4 capas exclusivas e Heróis DC: Do Brasil para o Mundo (capa dura c/ história inédita da Supergirl e capa de Greg Tocchini — 50 primeiras compras no sábado dão pulseira p/ autógrafos 18h–20h no Valley).",
       "site_marca": "https://panini.com.br/",
       "datas_confirmadas": [
         "2026-12-03",
@@ -35620,7 +36896,8 @@
         "marcas",
         "panini",
         "guia",
-        "mapa"
+        "mapa",
+        "foradoplastico_dc"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": [
@@ -35663,13 +36940,15 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": "Ponto 27 do mapa",
-      "descricao": "Leva o Gotham Burger, primeiro lanche de wagyu da rede, criado para celebrar O Cavaleiro das Trevas. Também anuncia um encontro com criadores.",
+      "descricao": "Hamburgueria temática com embalagem do Batman (perto do Portão 7). Preços divulgados em 02/12: Gotham City (Wagyu + queijo americano) R$ 50 e Cheeseburger avulso R$ 40 — confira combos no balcão.",
       "site_marca": "https://www.instagram.com/pattiesburger",
       "datas_confirmadas": [],
       "fontes": [
         "marcas",
         "guia",
-        "mapa"
+        "mapa",
+        "jwave_patties",
+        "precos_comida"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": [
@@ -35787,15 +37066,18 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "documentada",
       "local": null,
-      "descricao": "Estreia da rede de frango no evento, com baldes temáticos de coxinha e de tulipa anunciados para a feira.",
+      "descricao": "Estreia na CCXP26 com baldes temáticos e ação conjunta com a Seara — Missão: Caça à Crocância (promotores perto do Palco Blast!: encontre pistas nos corredores para brindes limitados + degustação itinerante).",
       "site_marca": "https://www.popeyesbrasil.com.br/",
       "datas_confirmadas": [],
       "fontes": [
         "marcas",
-        "guia"
+        "guia",
+        "popeyes_seara"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
-      "ativacao_ids": []
+      "ativacao_ids": [
+        "at-nov04-caca-crocancia"
+      ]
     },
     {
       "id": "org-poptopia",
@@ -35859,7 +37141,8 @@
       "fonte_url": "https://ccxp.com.br/experiencias/",
       "ativacao_ids": [
         "at-yg9vczamugyd74ja8q1xqcu8",
-        "at-nov03-sampa-sky"
+        "at-nov03-sampa-sky",
+        "at-nov04-sketch-robot"
       ]
     },
     {
@@ -35888,7 +37171,7 @@
       "no_diretorio_ccxp": false,
       "venda_no_evento": "nao_verificada",
       "local": "Ponto 43 do mapa",
-      "descricao": "Estande com Street Fighter 6, EA FC 27, simuladores de corrida, carro de Fórmula 1 em exposição e batalhas de dança.",
+      "descricao": "Estande Pin 43 com SF6, EA FC 27 (diário às 16h30), simuladores e carro de F1 (bolas e controles PS5 por desempenho). Nos bares Red Bull: 1 lata = cordão, 2 = copo Wings Cup, 3 = copo metalizado.",
       "site_marca": null,
       "datas_confirmadas": [
         "2026-12-03",
@@ -35898,7 +37181,8 @@
       "fontes": [
         "exp",
         "redbull",
-        "mapa"
+        "mapa",
+        "itatiaia_redbull"
       ],
       "fonte_url": "https://ccxp.com.br/experiencias/",
       "ativacao_ids": [
@@ -36015,12 +37299,13 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "nao_verificada",
       "local": "Ponto 42 do mapa",
-      "descricao": "Parceira de mídia que anuncia cobertura da feira durante os dias do evento. As novidades serão publicadas nas redes da emissora.",
+      "descricao": "Cobertura oficial da CCXP26 com boletins e flashes no rádio, YouTube e Disney+. Na entrada principal, a ambulância temática de Grey's Anatomy (Disney+) oferece massagem rápida (+18 anos).",
       "site_marca": "https://radiodisney.com.br/",
       "datas_confirmadas": [],
       "fontes": [
         "marcas",
-        "mapa"
+        "mapa",
+        "disney_marvel_0212"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": []
@@ -36484,7 +37769,7 @@
       "no_diretorio_ccxp": true,
       "venda_no_evento": "nao_verificada",
       "local": "Ponto 60 do mapa",
-      "descricao": "O estande da Warner oferece experiências cenográficas inspiradas em Duna: Parte Três e Godzilla e Kong: Supernova.",
+      "descricao": "Experiências de Duna: Parte Três (cenário de deserto, venda de ingressos de cinema com brinde no balcão e foto coletiva cosplay sáb 13h30) e Godzilla e Kong: Supernova (circuito Monarch com crachá de agente; vagas por hora em warnernaccxp.com.br).",
       "site_marca": "https://www.instagram.com/wbpictures_br/",
       "datas_confirmadas": [
         "2026-12-03",
@@ -36494,7 +37779,9 @@
       "fontes": [
         "marcas",
         "warner",
-        "mapa"
+        "mapa",
+        "warner_reserva",
+        "novos04_suplemento"
       ],
       "fonte_url": "https://ccxp.com.br/marcas/",
       "ativacao_ids": [
@@ -36629,7 +37916,9 @@
       "id": "p-abel",
       "nome": "Abel",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Artists' Valley - Autógrafos"
@@ -37105,6 +38394,7 @@
       "id": "p-analu-pimenta",
       "nome": "Analu Pimenta",
       "datas_confirmadas": [
+        "2026-12-03",
         "2026-12-04",
         "2026-12-05"
       ],
@@ -37123,7 +38413,8 @@
       "artista_valley_id": null,
       "fontes": [
         "lineup",
-        "grade"
+        "grade",
+        "novos04_suplemento"
       ],
       "origem": "lineup",
       "nota": null,
@@ -37135,7 +38426,8 @@
       "id": "p-andrei-bressan",
       "nome": "Andrei Bressan",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "locais": [
         "Artists' Valley - Autógrafos"
@@ -37164,13 +38456,17 @@
         "2026-12-04"
       ],
       "locais": [
-        "Palco Blast! by Seara"
+        "Palco Blast! by Seara",
+        "Palco Omelete by BB Visa"
       ],
       "categorias": [],
-      "perfis": [],
+      "perfis": [
+        "https://ccxp.com.br/lineup/klubbmt8uot2thn114h1ndqb/andrei-duarte/"
+      ],
       "artista_valley_id": null,
       "fontes": [
-        "audible"
+        "audible",
+        "novos04_suplemento"
       ],
       "origem": "anuncio_complementar",
       "nota": null,
@@ -37281,7 +38577,8 @@
       "nome": "Azaghal",
       "datas_confirmadas": [
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Blast! by Seara",
@@ -37289,16 +38586,19 @@
         "Hasbro • HUB Central"
       ],
       "categorias": [],
-      "perfis": [],
+      "perfis": [
+        "https://ccxp.com.br/lineup/kdzazsit20acgdzb528sblk6/deive-azaghal/"
+      ],
       "artista_valley_id": null,
       "fontes": [
         "audible",
         "grade",
         "marveldia",
-        "hasbro"
+        "hasbro",
+        "novos04_suplemento"
       ],
       "origem": "anuncio_complementar",
-      "nota": null,
+      "nota": "Creditado no line-up oficial da CCXP como Deive Azaghal.",
       "descricao": "Deive Pazos, cocriador do Jovem Nerd e coautor de T-Zombii. Na quinta, participa do De Quinta Podcast e do encontro no estande da Hasbro.",
       "status_imagem_trabalho": "obra_verificada",
       "imagem_trabalho": {
@@ -37630,10 +38930,11 @@
       "fontes": [
         "lineup",
         "grade",
-        "marveldia"
+        "marveldia",
+        "bendis_ig"
       ],
       "origem": "lineup",
-      "nota": null,
+      "nota": "Agenda oficial (@brianmbendis e @baudashqs): Mesa F01-02 (Autógrafos) — Qui 14h30–17h; Sex 13h–16h e 17h–18h; Sáb 15h–17h e 18h–20h. Meet & Greet (via Baú das HQs): Qui 19h–21h; Sex 18h–20h; Sáb 11h–13h. Palcos (Qui): Omelete 13h30–14h e bloco Marvel Comics no Thunder ~17h45–18h30.",
       "descricao": "Cocriador de Miles Morales e roteirista de Ultimate Spider-Man, Demolidor e Powers. Levou elementos de investigação policial às HQs de super-heróis.",
       "status_imagem_trabalho": "obra_verificada",
       "imagem_trabalho": {
@@ -37865,7 +39166,9 @@
       "id": "p-camilo-solano",
       "nome": "Camilo Solano",
       "datas_confirmadas": [
-        "2026-12-04"
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Omni"
@@ -38180,7 +39483,8 @@
       "id": "p-chico-barney",
       "nome": "Chico Barney",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "locais": [
         "Artists' Valley - Autógrafos"
@@ -38548,7 +39852,9 @@
       "id": "p-danilo-beyruth",
       "nome": "Danilo Beyruth",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Artists' Valley - Autógrafos"
@@ -38924,13 +40230,17 @@
         "2026-12-04"
       ],
       "locais": [
-        "Palco Blast! by Seara"
+        "Palco Blast! by Seara",
+        "Palco Omelete by BB Visa"
       ],
       "categorias": [],
-      "perfis": [],
+      "perfis": [
+        "https://ccxp.com.br/lineup/uozb2hg60helhlexcbreptrv/diogo-defante/"
+      ],
       "artista_valley_id": null,
       "fontes": [
-        "audible"
+        "audible",
+        "novos04_suplemento"
       ],
       "origem": "anuncio_complementar",
       "nota": null,
@@ -39141,7 +40451,9 @@
       "id": "p-edu-souza",
       "nome": "Edu Souza",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Magic"
@@ -39788,7 +41100,8 @@
       ],
       "locais": [
         "Artists' Valley",
-        "Mesa Artists' Valley"
+        "Mesa Artists' Valley",
+        "Estande JBC • Pin 73"
       ],
       "categorias": [
         "Quadrinhos"
@@ -39798,10 +41111,11 @@
       ],
       "artista_valley_id": "av-fido-nesti",
       "fontes": [
-        "lineup"
+        "lineup",
+        "jbc_agenda"
       ],
       "origem": "lineup",
-      "nota": null,
+      "nota": "Além da mesa J09-10 no Valley, participa de conversa sobre O Elemento e autógrafos no Estande JBC (Pin 73) no sábado 05/12 às 12h.",
       "descricao": "Ilustrador da adaptação em quadrinhos de 1984, de George Orwell, e de Os Lusíadas em Quadrinhos. Também publica ilustrações na imprensa.",
       "status_imagem_trabalho": "obra_verificada",
       "imagem_trabalho": {
@@ -39869,27 +41183,6 @@
         "legenda": "Trabalho exibido na galeria da CCXP",
         "fonte_tipo": "galeria_ccxp"
       }
-    },
-    {
-      "id": "p-fabio-azevedo",
-      "nome": "Fábio Azevedo",
-      "datas_confirmadas": [
-        "2026-12-03"
-      ],
-      "locais": [
-        "Palco Thunder"
-      ],
-      "categorias": [],
-      "perfis": [],
-      "artista_valley_id": null,
-      "fontes": [
-        "marveldia"
-      ],
-      "origem": "grade_ccxp",
-      "nota": null,
-      "descricao": "Dublador integrante do Assemble!, encontro que reúne vozes brasileiras e autores de quadrinhos da Marvel no Thunder.",
-      "status_imagem_trabalho": "sem_obra_localizada",
-      "imagem_trabalho": null
     },
     {
       "id": "p-fabio-moon",
@@ -40070,7 +41363,8 @@
       "id": "p-gaveta",
       "nome": "Gaveta",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "locais": [
         "Palco Blast! by Seara"
@@ -40715,7 +42009,8 @@
       "locais": [
         "Palco Omelete by BB Visa",
         "Palco Omni",
-        "Palco Omelete"
+        "Palco Omelete",
+        "Estande JBC • Pin 73"
       ],
       "categorias": [
         "Quadrinhos"
@@ -40726,10 +42021,11 @@
       "artista_valley_id": null,
       "fontes": [
         "lineup",
-        "grade"
+        "grade",
+        "jbc_agenda"
       ],
       "origem": "lineup",
-      "nota": null,
+      "nota": "Autógrafos no Estande JBC (Pin 73 — Mujina into the Deep): Sex 04/12 (retirada de senha 15h30 • sessão 18h30) e Sáb 05/12 (retirada de senha 13h • sessão 16h30). Senhas limitadas a 1 autógrafo por pessoa.",
       "descricao": "Mangaká japonês de Boa Noite Punpun, Solanin e A Garota à Beira-Mar. Sua obra explora juventude, relações e conflitos pessoais.",
       "status_imagem_trabalho": "obra_verificada",
       "imagem_trabalho": {
@@ -40770,7 +42066,7 @@
     },
     {
       "id": "p-isa-pagliari",
-      "nome": "Isa Pagliari",
+      "nome": "Isabela Pagliari",
       "datas_confirmadas": [
         "2026-12-03"
       ],
@@ -40778,13 +42074,16 @@
         "Palco Thunder"
       ],
       "categorias": [],
-      "perfis": [],
+      "perfis": [
+        "https://ccxp.com.br/lineup/udmktxysymwxz8ox6n1adqaa/isabela-pagliari/"
+      ],
       "artista_valley_id": null,
       "fontes": [
-        "marveldia"
+        "marveldia",
+        "novos04_suplemento"
       ],
       "origem": "grade_ccxp",
-      "nota": null,
+      "nota": "Também creditada como Isa Pagliari; perfil oficial incluído no line-up da CCXP em 02/12.",
       "descricao": "Apresenta com João Jedi o Assemble!, encontro ao vivo de artistas de quadrinhos da Marvel e representantes da dublagem brasileira.",
       "status_imagem_trabalho": "sem_obra_localizada",
       "imagem_trabalho": null
@@ -41269,7 +42568,8 @@
       "id": "p-jovem-nerd",
       "nome": "Jovem Nerd",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Omelete by BB Visa",
@@ -41880,7 +43180,8 @@
       "id": "p-leo-pereira",
       "nome": "Leo Pereira",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "locais": [
         "Palco Omelete",
@@ -41915,7 +43216,8 @@
       "id": "p-leonel-caldela",
       "nome": "Leonel Caldela",
       "datas_confirmadas": [
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Omni"
@@ -42408,11 +43710,14 @@
         "Hasbro • HUB Central"
       ],
       "categorias": [],
-      "perfis": [],
+      "perfis": [
+        "https://ccxp.com.br/lineup/s64vm24kkem4qrho3k7ts09t/marcelo-matere/"
+      ],
       "artista_valley_id": null,
       "fontes": [
         "hasbro",
-        "transformers"
+        "transformers",
+        "novos04_suplemento"
       ],
       "origem": "anuncio_complementar",
       "nota": null,
@@ -43002,10 +44307,13 @@
         "Palco Blast! by Seara"
       ],
       "categorias": [],
-      "perfis": [],
+      "perfis": [
+        "https://ccxp.com.br/lineup/k3dmywk7k6be8236u8ox616f/mel-garcia/"
+      ],
       "artista_valley_id": null,
       "fontes": [
-        "audible"
+        "audible",
+        "novos04_suplemento"
       ],
       "origem": "anuncio_complementar",
       "nota": null,
@@ -43022,7 +44330,8 @@
       "id": "p-miguel-fernandes",
       "nome": "Miguel Fernandes",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "locais": [
         "Palco Omelete",
@@ -43629,11 +44938,13 @@
       "id": "p-patricia-machado",
       "nome": "Patricia Machado",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Universe",
-        "Palco Universe by Universidade Cruzeiro do Sul"
+        "Palco Universe by Universidade Cruzeiro do Sul",
+        "Estande JBC • Pin 73"
       ],
       "categorias": [
         "Quadrinhos",
@@ -43645,7 +44956,8 @@
       "artista_valley_id": null,
       "fontes": [
         "lineup",
-        "grade"
+        "grade",
+        "jbc_agenda"
       ],
       "origem": "lineup",
       "nota": null,
@@ -44154,7 +45466,9 @@
       "id": "p-rafael-loureiro",
       "nome": "Rafael Loureiro",
       "datas_confirmadas": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
       ],
       "locais": [
         "Palco Magic"
@@ -45826,6 +47140,31 @@
       "descricao": "Ilustrador digital, quadrinista e professor do canal Brush Rush, com projetos autorais e arte para jogos como Hearthstone.",
       "status_imagem_trabalho": null,
       "imagem_trabalho": null
+    },
+    {
+      "id": "p-leticia-cosmos",
+      "nome": "Letícia Cosmos",
+      "datas_confirmadas": [
+        "2026-12-04"
+      ],
+      "locais": [
+        "Palco Universe by Universidade Cruzeiro do Sul"
+      ],
+      "categorias": [
+        "Apresentação",
+        "Dublagem"
+      ],
+      "perfis": [
+        "https://ccxp.com.br/lineup/zb313pvvg9s07rke5jfidbu6/leticia-cosmos-1/"
+      ],
+      "artista_valley_id": null,
+      "fontes": [
+        "grade",
+        "novos04_suplemento"
+      ],
+      "origem": "lineup",
+      "nota": "Incluída no line-up oficial em 02/12 dividindo a apresentação do Especial 30 anos de Sailor Moon no Brasil com Carol Pardini.",
+      "descricao": "Apresentadora convidada no Palco Universe, dividindo com Carol Pardini o painel Especial Dublagem: 30 anos de Sailor Moon no Brasil."
     }
   ],
   "fotos_autografos_valores": [

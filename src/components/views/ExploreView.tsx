@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  Flame,
   Image as ImageIcon,
   Info,
   MapPin,
@@ -19,6 +20,7 @@ import {
   Ticket,
   Trophy,
   User,
+  Utensils,
   X
 } from 'lucide-react';
 import {
@@ -51,13 +53,20 @@ import {
   OFFICIAL_SERVICES_MEZANINO,
   OFFICIAL_SERVICES_TERREO
 } from '../../data/map26';
+import {
+  FOOD_PRICES_SOURCE_URL,
+  PAVILION_BUDGET_REFS,
+  PAVILION_FOOD_PRICES,
+  WORTH_VISITING_ACTIVATIONS,
+  WORTH_VISITING_ORGS
+} from '../../data/worthVisiting';
 import type { PlannerState } from '../../store/usePlanner';
 import type { AccessCategory, ExploreSubTab } from '../../types/ccxp';
 import { OfficialVenueMap, type VenuePinFocusTarget } from '../map/OfficialVenueMap';
 import { ArtworkPreview } from '../shared/ArtworkPreview';
 import type { DetailSelection } from '../shared/DetailSheet';
 
-export type ActivationFilterValue = AccessCategory | 'all' | 'located';
+export type ActivationFilterValue = AccessCategory | 'all' | 'located' | 'worth';
 
 type RulesTab = 'proibido' | 'levar' | 'cosplay' | 'pcd' | 'servicos';
 
@@ -103,7 +112,7 @@ export function ExploreView({
   onOpenOrgFromMapFullscreen
 }: ExploreViewProps) {
   const [search, setSearch] = useState('');
-  const [onlySales, setOnlySales] = useState(true);
+  const [orgMode, setOrgMode] = useState<'sales' | 'worth' | 'all'>('sales');
   const [guestFilter, setGuestFilter] = useState<'all' | '03' | '04' | '05' | 'valley' | 'paid'>('all');
   const [showGuestArt, setShowGuestArt] = useState(false);
   const [rulesTab, setRulesTab] = useState<RulesTab>('proibido');
@@ -117,13 +126,26 @@ export function ExploreView({
     [guildaDayFilter]
   );
 
+  const worthActCount = useMemo(
+    () => ALL_ACTIVATIONS.filter((a) => Boolean(WORTH_VISITING_ACTIVATIONS[a.id])).length,
+    []
+  );
+
   const filteredActivations = useMemo(() => {
     const q = normalizeText(search);
     return ALL_ACTIVATIONS.filter((a) => {
+      if (accessFilter === 'worth' && !WORTH_VISITING_ACTIVATIONS[a.id]) {
+        return false;
+      }
       if (accessFilter === 'located' && !a.local && !getMapPinForActivation(a.marca_id, a.titulo)) {
         return false;
       }
-      if (accessFilter !== 'all' && accessFilter !== 'located' && a.accessCategory !== accessFilter) {
+      if (
+        accessFilter !== 'all' &&
+        accessFilter !== 'located' &&
+        accessFilter !== 'worth' &&
+        a.accessCategory !== accessFilter
+      ) {
         return false;
       }
       if (q && !a.searchBlob.includes(q)) return false;
@@ -136,13 +158,22 @@ export function ExploreView({
     []
   );
 
+  const worthOrgCount = useMemo(
+    () => ALL_ORGANIZATIONS.filter((o) => Boolean(WORTH_VISITING_ORGS[o.id])).length,
+    []
+  );
+
   const filteredOrgs = useMemo(() => {
     const q = normalizeText(search);
     return ALL_ORGANIZATIONS.filter((o) => {
-      if (onlySales && !o.hasSales) return false;
+      if (orgMode === 'sales' && !o.hasSales) return false;
+      if (orgMode === 'worth' && !WORTH_VISITING_ORGS[o.id]) return false;
       if (q && !o.searchBlob.includes(q)) return false;
       return true;
     }).sort((a, b) => {
+      const aWorth = WORTH_VISITING_ORGS[a.id] ? 1 : 0;
+      const bWorth = WORTH_VISITING_ORGS[b.id] ? 1 : 0;
+      if (orgMode !== 'sales' && aWorth !== bWorth) return bWorth - aWorth;
       const aPin = getMapPinsForOrg(a.id).length > 0 ? 1 : 0;
       const bPin = getMapPinsForOrg(b.id).length > 0 ? 1 : 0;
       if (aPin !== bPin) return bPin - aPin;
@@ -150,7 +181,7 @@ export function ExploreView({
       if (!a.local && b.local) return 1;
       return a.nome.localeCompare(b.nome);
     });
-  }, [search, onlySales]);
+  }, [search, orgMode]);
 
   const filteredGuests = useMemo(() => {
     const q = normalizeText(search);
@@ -227,6 +258,7 @@ export function ExploreView({
             {(
               [
                 { id: 'all', label: `Todas (${ALL_ACTIVATIONS.length})` },
+                { id: 'worth', label: `Vale a visita (${worthActCount})` },
                 { id: 'reserva', label: 'Reserva / QR / App' },
                 { id: 'senhas', label: 'Distribuição de Senhas' },
                 { id: 'chegada', label: 'Ordem de Chegada' },
@@ -238,12 +270,17 @@ export function ExploreView({
                 key={f.id}
                 type="button"
                 onClick={() => onChangeAccessFilter(f.id)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
                   accessFilter === f.id
-                    ? 'bg-sky-400 text-slate-950'
-                    : 'surface-card border text-muted hover:text-current'
+                    ? f.id === 'worth'
+                      ? 'bg-amber-400 text-slate-950 shadow'
+                      : 'bg-sky-400 text-slate-950'
+                    : f.id === 'worth'
+                      ? 'surface-card border border-amber-400/40 text-amber-400 hover:bg-amber-500/10'
+                      : 'surface-card border text-muted hover:text-current'
                 }`}
               >
+                {f.id === 'worth' && <Flame className="h-3.5 w-3.5 fill-current" />}
                 {f.label}
               </button>
             ))}
@@ -272,11 +309,16 @@ export function ExploreView({
               const saved = planner.savedActivations.includes(act.id);
               const done = planner.doneActivations.includes(act.id);
               const mapPin = getMapPinForActivation(act.marca_id, act.titulo);
+              const worth = WORTH_VISITING_ACTIVATIONS[act.id];
               return (
                 <div
                   key={act.id}
                   className={`surface-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-4 transition ${
-                    done ? 'border-emerald-400/35 opacity-70' : ''
+                    done
+                      ? 'border-emerald-400/35 opacity-70'
+                      : worth
+                        ? 'border-amber-400/40'
+                        : ''
                   }`}
                 >
                   <button
@@ -285,9 +327,16 @@ export function ExploreView({
                     className="text-left"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="text-[11px] font-extrabold tracking-wide text-sky-400 uppercase">
-                        {act.marca}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-extrabold tracking-wide text-sky-400 uppercase">
+                          {act.marca}
+                        </span>
+                        {worth && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
+                            <Flame className="h-2.5 w-2.5 fill-current" /> Vale a visita
+                          </span>
+                        )}
+                      </div>
                       {act.acesso && (
                         <span className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${accessBadgeStyle(act.accessCategory)}`}>
                           {act.acesso}
@@ -375,21 +424,30 @@ export function ExploreView({
                 {salesOrgCount} pontos com venda documentada + diretório completo de {ALL_ORGANIZATIONS.length} marcas com descrições e nº no mapa.
               </p>
             </div>
-            <div className="surface-subtle flex rounded-xl border p-0.5 text-xs font-bold">
+            <div className="surface-subtle flex flex-wrap rounded-xl border p-0.5 text-xs font-bold">
               <button
                 type="button"
-                onClick={() => setOnlySales(true)}
-                className={`rounded-lg px-3 py-1.5 transition ${
-                  onlySales ? 'bg-emerald-400 text-slate-950' : 'text-muted'
+                onClick={() => setOrgMode('sales')}
+                className={`rounded-lg px-2.5 py-1.5 transition ${
+                  orgMode === 'sales' ? 'bg-emerald-400 text-slate-950' : 'text-muted'
                 }`}
               >
-                Lojas / Vendas ({salesOrgCount})
+                Lojas ({salesOrgCount})
               </button>
               <button
                 type="button"
-                onClick={() => setOnlySales(false)}
-                className={`rounded-lg px-3 py-1.5 transition ${
-                  !onlySales ? 'bg-sky-400 text-slate-950' : 'text-muted'
+                onClick={() => setOrgMode('worth')}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition ${
+                  orgMode === 'worth' ? 'bg-amber-400 text-slate-950' : 'text-amber-400'
+                }`}
+              >
+                <Flame className="h-3 w-3 fill-current" /> Vale a visita ({worthOrgCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setOrgMode('all')}
+                className={`rounded-lg px-2.5 py-1.5 transition ${
+                  orgMode === 'all' ? 'bg-sky-400 text-slate-950' : 'text-muted'
                 }`}
               >
                 Todas ({ALL_ORGANIZATIONS.length})
@@ -417,8 +475,14 @@ export function ExploreView({
             {filteredOrgs.map((org) => {
               const saved = planner.savedOrgs.includes(org.id);
               const pins = getMapPinsForOrg(org.id);
+              const worth = WORTH_VISITING_ORGS[org.id];
               return (
-                <div key={org.id} className="surface-card flex min-w-0 items-start justify-between gap-3 overflow-hidden rounded-2xl border p-4">
+                <div
+                  key={org.id}
+                  className={`surface-card flex min-w-0 items-start justify-between gap-3 overflow-hidden rounded-2xl border p-4 ${
+                    worth ? 'border-amber-400/40' : ''
+                  }`}
+                >
                   <div className="min-w-0 flex-1">
                     <button
                       type="button"
@@ -429,6 +493,11 @@ export function ExploreView({
                         <span className="surface-subtle rounded-md border px-2 py-0.5 text-[10px] font-bold text-muted">
                           {org.categoria}
                         </span>
+                        {worth && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
+                            <Flame className="h-2.5 w-2.5 fill-current" /> Vale a visita
+                          </span>
+                        )}
                         {org.hasSales && (
                           <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">
                             <ShoppingBag className="h-2.5 w-2.5" /> Loja / Venda
@@ -478,6 +547,23 @@ export function ExploreView({
                 </div>
               );
             })}
+            {filteredOrgs.length === 0 && (
+              <div className="surface-card col-span-full rounded-2xl border py-8 text-center text-xs">
+                <p className="font-bold">
+                  Nenhum resultado em {orgMode === 'sales' ? 'Lojas com venda' : orgMode === 'worth' ? 'Vale a visita' : 'Todas as marcas'}
+                  {search ? ` para “${search}”` : ''}.
+                </p>
+                {orgMode !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setOrgMode('all')}
+                    className="mt-2.5 inline-flex items-center gap-1 rounded-xl bg-sky-400 px-3.5 py-2 text-xs font-extrabold text-slate-950"
+                  >
+                    Buscar em todas as {ALL_ORGANIZATIONS.length} marcas e estandes
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -1086,6 +1172,70 @@ export function ExploreView({
             </div>
           </section>
 
+          {/* Pavilion Food Prices Reference (02/12 Spoiler Night survey) */}
+          <section className="surface-card rounded-3xl border p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 className="font-display flex items-center gap-2 text-lg font-bold">
+                  <Utensils className="h-5 w-5 text-amber-400" /> Preços de Alimentação no Pavilhão
+                </h2>
+                <p className="mt-0.5 text-xs text-muted">
+                  Referência dos cardápios fotografados em 02/12 (Repórter Geek). Dica: leve garrafa plástica (não squeeze) para os pontos gratuitos de hidratação!
+                </p>
+              </div>
+              <a
+                href={FOOD_PRICES_SOURCE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="surface-subtle inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold text-sky-400 hover:border-sky-400"
+              >
+                Cardápios completos <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {PAVILION_BUDGET_REFS.map((b) => (
+                <div key={b.label} className="surface-subtle rounded-2xl border p-2.5 text-center">
+                  <div className="text-[10px] font-extrabold tracking-wide text-muted uppercase">
+                    {b.label}
+                  </div>
+                  <div className="font-mono-code mt-0.5 text-base font-black text-amber-400">
+                    {b.total}
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-tight text-muted">{b.combo}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {PAVILION_FOOD_PRICES.map((row) => (
+                <div
+                  key={`${row.vendor}-${row.item}`}
+                  className="surface-subtle flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 font-extrabold">
+                      <span>{row.vendor}</span>
+                      {row.pinId && (
+                        <button
+                          type="button"
+                          onClick={() => onJumpToVenuePin(row.pinId!)}
+                          className="font-mono-code rounded-full bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-black text-sky-400 hover:bg-sky-500/30"
+                        >
+                          Pin {row.pinId}
+                        </button>
+                      )}
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-snug text-muted">{row.item}</div>
+                  </div>
+                  <span className="font-mono-code shrink-0 text-sm font-black text-amber-400">
+                    {row.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* Paid Photos & Autographs Pricing + Free Rules */}
           <section className="surface-card rounded-3xl border p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1190,17 +1340,21 @@ export function ExploreView({
             </p>
             <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {Object.entries(FONTES)
-                .slice(0, 14)
+                .sort((a, b) => (b[1].consultado_em || '').localeCompare(a[1].consultado_em || ''))
+                .slice(0, 20)
                 .map(([key, info]) => (
                   <a
                     key={key}
                     href={info.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between rounded-lg bg-slate-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-sky-400 hover:underline"
+                    className="flex items-center justify-between gap-2 rounded-lg bg-slate-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-sky-400 hover:underline"
                   >
                     <span className="truncate">{info.titulo}</span>
-                    <ExternalLink className="ml-2 h-3 w-3 shrink-0" />
+                    <span className="flex shrink-0 items-center gap-1 text-[10px] text-muted">
+                      {info.consultado_em ? info.consultado_em.slice(5).split('-').reverse().join('/') : ''}
+                      <ExternalLink className="h-3 w-3" />
+                    </span>
                   </a>
                 ))}
             </div>

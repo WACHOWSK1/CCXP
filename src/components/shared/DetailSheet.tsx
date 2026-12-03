@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  Flame,
   MapPin,
   ShoppingBag,
   Sparkles,
@@ -32,7 +33,18 @@ import {
   SESSIONS_BY_ACTIVATION_ID,
   SESSIONS_BY_ID
 } from '../../data/ccxpData';
-import { getMapPinForActivation, getMapPinsForOrg, MAP_GROUP_META } from '../../data/map26';
+import {
+  getMapPinForActivation,
+  getMapPinForSessionVenue,
+  getMapPinsForOrg,
+  MAP_GROUP_META
+} from '../../data/map26';
+import {
+  WORTH_VISITING_ACTIVATIONS,
+  WORTH_VISITING_ARTISTS,
+  WORTH_VISITING_ORGS,
+  WORTH_VISITING_SESSIONS
+} from '../../data/worthVisiting';
 import type { PlannerState } from '../../store/usePlanner';
 import { ArtworkPreview } from './ArtworkPreview';
 
@@ -175,6 +187,10 @@ export function DetailSheet({
               !pricing &&
               (s.local.includes('Creators') || normalizeText(s.titulo).includes('todd mcfarlane'));
             const linkedAct = s.ativacao_id ? ACTIVATIONS_BY_ID[s.ativacao_id] : null;
+            const worthMeta = WORTH_VISITING_SESSIONS[s.id];
+            const sessionPin = getMapPinForSessionVenue(s.local);
+            const sessionValleyTable =
+              s.mesa_sessao && ARTISTS_BY_TABLE[s.mesa_sessao] ? s.mesa_sessao : null;
             const conflicts = planner.savedSessions
               .filter((id) => id !== s.id)
               .map((id) => SESSIONS_BY_ID[id])
@@ -227,6 +243,16 @@ export function DetailSheet({
                     <p className="mt-3 text-sm leading-relaxed text-muted">{s.descricao}</p>
                   )}
                 </div>
+
+                {worthMeta && (
+                  <div className="rounded-2xl border border-amber-400/35 bg-gradient-to-r from-amber-500/12 via-orange-500/10 to-rose-500/10 p-3.5 text-xs leading-relaxed">
+                    <div className="mb-1 flex flex-wrap items-center gap-1.5 font-extrabold text-amber-400 uppercase">
+                      <Flame className="h-3.5 w-3.5 fill-amber-400/30" />
+                      Vale a visita • {worthMeta.tag}
+                    </div>
+                    <p className="opacity-95">{worthMeta.reason}</p>
+                  </div>
+                )}
 
                 {pricing && (
                   <div className="rounded-2xl border border-amber-400/35 bg-amber-500/10 p-3.5 text-xs">
@@ -391,6 +417,26 @@ export function DetailSheet({
                   </button>
                 )}
 
+                {sessionValleyTable && (
+                  <button
+                    type="button"
+                    onClick={() => onJumpToValleyTable(sessionValleyTable)}
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#152E96] py-2.5 text-xs font-extrabold text-white shadow transition hover:brightness-110"
+                  >
+                    <MapPin className="h-4 w-4 text-amber-300" /> Localizar Mesa {sessionValleyTable} no Mapa do Valley
+                  </button>
+                )}
+
+                {sessionPin && (
+                  <button
+                    type="button"
+                    onClick={() => onJumpToVenuePin(sessionPin.id)}
+                    className="surface-subtle flex w-full items-center justify-center gap-2 rounded-2xl border border-sky-400/40 py-2.5 text-xs font-extrabold text-sky-400 transition hover:bg-sky-400/10"
+                  >
+                    <MapPin className="h-4 w-4" /> Ver Pin {sessionPin.id} ({sessionPin.name}) no Mapa Oficial CCXP26
+                  </button>
+                )}
+
                 {s.temas.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {s.temas.map((t) => (
@@ -468,7 +514,7 @@ export function DetailSheet({
                     </button>
                   </div>
                   <p className="text-sm text-muted">
-                    Esta mesa consta como <strong>RESERVADO</strong> na lista oficial do Artists’ Valley, sem expositor divulgado até 01/12/2026.
+                    Esta mesa consta como <strong>RESERVADO</strong> na lista oficial do Artists’ Valley, sem expositor divulgado até 03/12/2026.
                   </p>
                 </div>
               );
@@ -537,6 +583,7 @@ export function DetailSheet({
                     const saved = planner.savedArtists.includes(artist.id);
                     const visited = planner.visitedArtists.includes(artist.id);
                     const linkedGuest = artist.guestId ? GUESTS_BY_ID[artist.guestId] : null;
+                    const artistWorth = WORTH_VISITING_ARTISTS[artist.id];
                     return (
                       <div key={artist.id} className="surface-subtle space-y-3 rounded-2xl border p-4">
                         <div className="flex items-start justify-between gap-2">
@@ -564,6 +611,16 @@ export function DetailSheet({
 
                         {artist.descricao && (
                           <p className="text-xs leading-relaxed text-muted sm:text-sm">{artist.descricao}</p>
+                        )}
+
+                        {artistWorth && (
+                          <div className="rounded-xl border border-amber-400/35 bg-amber-500/10 p-2.5 text-xs leading-relaxed">
+                            <div className="mb-0.5 flex items-center gap-1 font-extrabold text-amber-400 uppercase">
+                              <Flame className="h-3 w-3 fill-amber-400/30" />
+                              Vale a visita • {artistWorth.tag}
+                            </div>
+                            <p className="opacity-95">{artistWorth.reason}</p>
+                          </div>
                         )}
 
                         <ArtworkPreview artwork={artist.imagem_trabalho} subjectName={artist.nome} />
@@ -658,6 +715,7 @@ export function DetailSheet({
             const bookingUrl =
               act.reserva_url || (normalizeText(act.marca) === 'hbo max' ? FONTES.hboreserva.url : null);
             const mapPin = getMapPinForActivation(act.marca_id, act.titulo);
+            const actWorth = WORTH_VISITING_ACTIVATIONS[act.id];
             const isGincana = act.id === 'at-carimbo';
             const isCacaArtes = act.id === 'at-lwgot7ng6qulnwdy34wzngx1';
 
@@ -706,6 +764,16 @@ export function DetailSheet({
 
                 <h2 className="font-display text-xl font-bold leading-tight">{act.titulo}</h2>
                 <p className="text-sm leading-relaxed text-muted">{act.descricao || act.resumo}</p>
+
+                {actWorth && (
+                  <div className="rounded-2xl border border-amber-400/35 bg-gradient-to-r from-amber-500/12 via-orange-500/10 to-rose-500/10 p-3.5 text-xs leading-relaxed">
+                    <div className="mb-1 flex flex-wrap items-center gap-1.5 font-extrabold text-amber-400 uppercase">
+                      <Flame className="h-3.5 w-3.5 fill-amber-400/30" />
+                      Vale a visita • {actWorth.tag}
+                    </div>
+                    <p className="opacity-95">{actWorth.reason}</p>
+                  </div>
+                )}
 
                 <div className="space-y-2 rounded-2xl border border-slate-500/20 p-3.5 text-xs">
                   <div className="flex items-start gap-2">
@@ -845,6 +913,7 @@ export function DetailSheet({
             const saved = planner.savedOrgs.includes(org.id);
             const brandActs = ALL_ACTIVATIONS.filter((a) => a.marca_id === org.id);
             const orgPins = getMapPinsForOrg(org.id);
+            const orgWorth = WORTH_VISITING_ORGS[org.id];
 
             return (
               <div className="space-y-4">
@@ -890,6 +959,16 @@ export function DetailSheet({
                 </div>
 
                 {org.descricao && <p className="text-sm leading-relaxed text-muted">{org.descricao}</p>}
+
+                {orgWorth && (
+                  <div className="rounded-2xl border border-amber-400/35 bg-gradient-to-r from-amber-500/12 via-orange-500/10 to-rose-500/10 p-3.5 text-xs leading-relaxed">
+                    <div className="mb-1 flex flex-wrap items-center gap-1.5 font-extrabold text-amber-400 uppercase">
+                      <Flame className="h-3.5 w-3.5 fill-amber-400/30" />
+                      Vale a visita • {orgWorth.tag}
+                    </div>
+                    <p className="opacity-95">{orgWorth.reason}</p>
+                  </div>
+                )}
 
                 {orgPins.length > 0 && (
                   <div className="flex flex-wrap gap-2">

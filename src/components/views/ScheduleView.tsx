@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Filter,
+  Flame,
   LayoutList,
   Layers,
   Search,
@@ -19,6 +20,7 @@ import {
   SESSIONS_BY_ID,
   UNDATED_ATTRACTIONS
 } from '../../data/ccxpData';
+import { WORTH_VISITING_SESSIONS } from '../../data/worthVisiting';
 import type { LiveClock, PlannerState } from '../../store/usePlanner';
 import type { EventDayId, SessionGroup, SessionItem } from '../../types/ccxp';
 import type { DetailSelection } from '../shared/DetailSheet';
@@ -55,6 +57,7 @@ export function ScheduleView({
   const [stageFilter, setStageFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [onlySaved, setOnlySaved] = useState(false);
+  const [onlyWorth, setOnlyWorth] = useState(false);
   const [hideTba, setHideTba] = useState(false);
   const [viewMode, setViewMode] = useState<'timeline' | 'stage'>('timeline');
 
@@ -82,11 +85,12 @@ export function ScheduleView({
       if (category !== 'all' && s.group !== category) return false;
       if (stageFilter !== 'all' && s.local !== stageFilter) return false;
       if (onlySaved && !planner.savedSessions.includes(s.id)) return false;
+      if (onlyWorth && !WORTH_VISITING_SESSIONS[s.id]) return false;
       if (hideTba && s.status === 'a_anunciar') return false;
       if (q && !s.searchBlob.includes(q)) return false;
       return true;
     });
-  }, [daySessions, category, stageFilter, onlySaved, hideTba, search, planner.savedSessions]);
+  }, [daySessions, category, stageFilter, onlySaved, onlyWorth, hideTba, search, planner.savedSessions]);
 
   // Conflict lookup for saved sessions on selectedDay
   const conflictIds = useMemo(() => {
@@ -139,6 +143,7 @@ export function ScheduleView({
     const saved = planner.savedSessions.includes(s.id);
     const done = planner.doneSessions.includes(s.id);
     const hasConflict = saved && conflictIds.has(s.id);
+    const worth = WORTH_VISITING_SESSIONS[s.id];
     const isLive =
       clock.nowDay === s.data &&
       s.startMinutes !== null &&
@@ -168,6 +173,11 @@ export function ScheduleView({
               {s.mesa_sessao && (
                 <span className="rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-400">
                   Mesa {s.mesa_sessao}
+                </span>
+              )}
+              {worth && (
+                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-400">
+                  <Flame className="h-2.5 w-2.5 fill-current" /> Vale a visita
                 </span>
               )}
               {isLive && (
@@ -378,6 +388,19 @@ export function ScheduleView({
 
           <button
             type="button"
+            onClick={() => setOnlyWorth((v) => !v)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition ${
+              onlyWorth
+                ? 'bg-amber-400 text-slate-950'
+                : 'surface-subtle border border-amber-400/35 text-amber-400 hover:bg-amber-500/10'
+            }`}
+          >
+            <Flame className="h-3 w-3 fill-current" />
+            Vale a visita
+          </button>
+
+          <button
+            type="button"
             onClick={() => setHideTba((v) => !v)}
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
               hideTba
@@ -388,7 +411,7 @@ export function ScheduleView({
             Ocultar “Em Breve”
           </button>
 
-          {(category !== 'all' || stageFilter !== 'all' || search || onlySaved || hideTba) && (
+          {(category !== 'all' || stageFilter !== 'all' || search || onlySaved || onlyWorth || hideTba) && (
             <button
               type="button"
               onClick={() => {
@@ -396,6 +419,7 @@ export function ScheduleView({
                 setStageFilter('all');
                 setSearch('');
                 setOnlySaved(false);
+                setOnlyWorth(false);
                 setHideTba(false);
               }}
               className="ml-auto text-xs font-bold text-[#EC3986] hover:underline"

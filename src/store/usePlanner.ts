@@ -36,7 +36,7 @@ const DEFAULT_CHECKLIST: ChecklistItem[] = [
   {
     id: 'credencial',
     label: 'Credencial CCXP26 + Documento com foto',
-    tip: 'Obrigatório na entrada e em ativações +18 (ex: Grey’s Anatomy).',
+    tip: 'Obrigatório na entrada e em ativações +18 (ex: Resident Evil e Grey’s Anatomy).',
     done: false
   },
   {
@@ -60,13 +60,13 @@ const DEFAULT_CHECKLIST: ChecklistItem[] = [
   {
     id: 'pagamento',
     label: 'Cartão BB Visa / Pix / Dinheiro trocado',
-    tip: 'BB Visa dá 10% na CCXP Store; alguns artistas preferem Pix/dinheiro.',
+    tip: 'BB Visa dá 10% na CCXP Store e pelúcia Caramelo em compras de R$ 800+; artistas aceitam Pix.',
     done: false
   },
   {
     id: 'reservas',
-    label: 'Prints das reservas (Mundo Ticket / HBO Max)',
-    tip: 'Sinal de celular oscila lá dentro — salve os QR Codes offline!',
+    label: 'Prints das reservas e QR Codes (Mundo Ticket / HBO / Warner / My Nintendo)',
+    tip: 'Sinal de celular oscila lá dentro — salve seus QR Codes e cadastros offline (Hogwarts exige QR até na fila física)!',
     done: false
   },
   {

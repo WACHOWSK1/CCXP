@@ -133,7 +133,10 @@ html.light .text-muted {
 /* Ensure soft pastel dark-mode badge text stays crisp and high-contrast on light surfaces */
 html.light .surface-card .text-amber-200,
 html.light .surface-card .text-amber-300,
-html.light .surface-card .text-amber-400 {
+html.light .surface-card .text-amber-400,
+html.light .surface-card.text-amber-400,
+html.light .surface-subtle .text-amber-400,
+html.light .light-amber-text {
   color: #B45309;
 }
 

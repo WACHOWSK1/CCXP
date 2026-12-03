@@ -145,7 +145,7 @@ export default function App() {
     (
       tab: MainTab,
       exploreSub?: ExploreSubTab,
-      actFilter?: 'reserva' | 'senhas',
+      actFilter?: ActivationFilterValue,
       itinerarySub?: ItinerarySubTab
     ) => {
       if (tab === 'hoje') {
